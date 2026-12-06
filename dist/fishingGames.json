@@ -1,0 +1,273 @@
+[
+  {
+    "category": "FishingGames",
+    "game_list": [
+      {
+        "Game Name": "Ocean King Jackpot",
+        "Game UID": "564c48d53fcddd2bcf0bf3602d86c958",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_289 Ocean King Jackpot.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon II",
+        "Game UID": "bbae6016f79f3df74e453eda164c08a4",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_212 Dinosaur Tycoon II.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Happy Fishing",
+        "Game UID": "71c68a4ddb63bdc8488114a08e603f1c",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_82 Happy Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Mega Fishing",
+        "Game UID": "caacafe3f64a6279e10a378ede09ff38",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_74 Mega Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "All-star Fishing",
+        "Game UID": "9ec2a18752f83e45ccedde8dfeb0f6a7",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_119 All-star Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Boom Legend",
+        "Game UID": "f02ede19c5953fce22c6098d860dadf4",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_71 Boom Legend.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dragon Fortune",
+        "Game UID": "1200b82493e4788d038849bca884d773",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_60 Dragon Fortune.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon",
+        "Game UID": "eef3e28f0e3e7b72cbca61e7924d00f1",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_42 Dinosaur Tycoon.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Jackpot Fishing",
+        "Game UID": "3cf4a85cb6dcf4d8836c982c359cd72d",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_32 Jackpot Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Bombing Fishing",
+        "Game UID": "e333695bcff28acdbecc641ae6ee2b23",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_20 Bombing Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Ocean Hunter",
+        "Game UID": "a2ed3777470366dc21a6aa7c169a5b3a",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/TADAgaming/code_470 Ocean Hunter.webp",
+        "provider": "TADA"
+      },
+      {
+        "Game Name": "Happy Fishing Lightning",
+        "Game UID": "225037e2cfddd102fe66849b13329e47",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/TADAgaming/code_468 Happy Fishing Lightning.webp",
+        "provider": "TADA"
+      },
+      {
+        "Game Name": "Fortune king jackpot",
+        "Game UID": "f2b04833d555ef9989748f9ecabd5249",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_464 Fortune King Jackpot.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Royal Fishing",
+        "Game UID": "e794bf5717aca371152df192341fe68b",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_1 Royal Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Bombing Fishing",
+        "Game UID": "e333695bcff28acdbecc641ae6ee2b23",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_20 Bombing Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon",
+        "Game UID": "eef3e28f0e3e7b72cbca61e7924d00f1",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_42 Dinosaur Tycoon.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Jackpot Fishing",
+        "Game UID": "3cf4a85cb6dcf4d8836c982c359cd72d",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_32 Jackpot Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dragon Fortune",
+        "Game UID": "1200b82493e4788d038849bca884d773",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_60 Dragon Fortune.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Mega Fishing",
+        "Game UID": "caacafe3f64a6279e10a378ede09ff38",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_74 Mega Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Boom Legend",
+        "Game UID": "f02ede19c5953fce22c6098d860dadf4",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_71 Boom Legend.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Happy Fishing",
+        "Game UID": "71c68a4ddb63bdc8488114a08e603f1c",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_82 Happy Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "All-star Fishing",
+        "Game UID": "9ec2a18752f83e45ccedde8dfeb0f6a7",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_119 All-star Fishing.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon II",
+        "Game UID": "bbae6016f79f3df74e453eda164c08a4",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_212 Dinosaur Tycoon II.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Ocean King Jackpot",
+        "Game UID": "564c48d53fcddd2bcf0bf3602d86c958",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_289 Ocean King Jackpot.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Fortune King Jackpot",
+        "Game UID": "f2b04833d555ef9989748f9ecabd5249",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_464 Fortune King Jackpot.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Fish Prawn Crab",
+        "Game UID": "a231addcfef742c0c55049a0cde6e674",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_389 Fish Prawn Crab.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "FORTUNE ZOMBIE",
+        "Game UID": "3d1d559874bb0e282580ac6415fde13f",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_531 FORTUNE ZOMBIE.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Jackpot Fishing 2",
+        "Game UID": "b8e1e1eb06f840517980f96164bc3ccd",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/JILI/code_736 Jackpot Fishing 2.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Win Win Fish Prawn Crab",
+        "Game UID": "9b344f0b2a9bda427684be60597d2fc6",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/PgSoft/Win Win Fish Prawn Crab.webp",
+        "provider": "PGSoft"
+      },
+      {
+        "Game Name": "Big Bass Mission Fishin'",
+        "Game UID": "e302e6030d750c678a0ddd351d6d8ec9",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/PragmaticPlay/BigBassMissionFishin.webp",
+        "provider": "PragmaticPlay"
+      },
+      {
+        "Game Name": "Fish Eye",
+        "Game UID": "8666f814f931135eb824726af1217bcd",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/PragmaticPlay/FishEye.webp",
+        "provider": "PragmaticPlay"
+      },
+      {
+        "Game Name": "Lucky Fishing Megaways",
+        "Game UID": "9a0b02afcb79b9cc0bf01cc5990014cb",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/PragmaticPlay/LuckyFishingMegaways.webp",
+        "provider": "PragmaticPlay"
+      },
+      {
+        "Game Name": "Goldfish",
+        "Game UID": "b62f93a6efed5e0f125212d8cb9eaf5c",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/PlayAce(AG)/XG04_ Goldfish.webp",
+        "provider": "AGGaming"
+      },
+      {
+        "Game Name": "Fishing Club",
+        "Game UID": "1a6331cb34de981ca1e88592ef06c752",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/BGaming/Fishing Club.webp",
+        "provider": "BGaming"
+      },
+      {
+        "Game Name": "Fish Road",
+        "Game UID": "1a88ab411dbaac5efe06c6b400456956",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/Inout/io_fish-road.webp",
+        "provider": "InOut"
+      },
+      {
+        "Game Name": "Fish Boom",
+        "Game UID": "7363e5d571eb41c8931ceadb4405a1fb",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/Inout/io_fish-boom.webp",
+        "provider": "InOut"
+      },
+      {
+        "Game Name": "Ocean Journey",
+        "Game UID": "ada4f4e4da43db2c93fa6b12d2ae6047",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/Amigo/A 089_ Ocean Journey.webp",
+        "provider": "Amigo"
+      },
+      {
+        "Game Name": "Fisher King",
+        "Game UID": "f407701c4d8c8f616dca60428ff9d4e7",
+        "Game Type": "Fish Game",
+        "icon": "/assets/api_images/Endorphina/ENDOR 074_ Fisher King.webp",
+        "provider": "Endorphina"
+      }
+    ]
+  }
+]

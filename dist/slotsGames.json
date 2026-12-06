@@ -1,0 +1,70 @@
+[
+  {
+    "category": "Slots",
+    "game_list": [
+      {
+        "Game Name": "Fortune Gems",
+        "Game UID": "a990de177577a2e6a889aaac5f57b429",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/JILI/code_109 Fortune Gems.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Fruit Party 2",
+        "Game UID": "6be857d19ef7b4fac0ba9c375538a7d9",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PragmaticPlay/FruitParty2.webp"
+      },
+      {
+        "Game Name": "Pharaoh Royals",
+        "Game UID": "a2a051eb7a3b098da94f2849a2c89bb2",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PgSoft/Pharaoh Royals.webp"
+      },
+      {
+        "Game Name": "Money Coming",
+        "Game UID": "db249defce63610fccabfa829a405232",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/JILI/code_51 Money Coming.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Kraken Gold Rush",
+        "Game UID": "22b189b05dd3095a12f862d64fe88847",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PgSoft/Kraken Gold Rush.webp"
+      },
+      {
+        "Game Name": "Starlight Princess",
+        "Game UID": "be6b6890587ed84289fad941d99a3613",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PragmaticPlay/StarlightPrincess.webp"
+      },
+      {
+        "Game Name": "Majestic Empire",
+        "Game UID": "1c0cb279305d27c79869490bf38eb5be",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PgSoft/Majestic Empire.webp"
+      },
+      {
+        "Game Name": "Golden Temple",
+        "Game UID": "976c5497256c020ac012005f6bb166ad",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/JILI/code_191 Golden Temple.webp",
+        "provider": "JILI"
+      },
+      {
+        "Game Name": "Galaxy Miner",
+        "Game UID": "fa4fe0c5a06d857bae0aaf727fc863f3",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PgSoft/Galaxy Miner.webp"
+      },
+      {
+        "Game Name": "Big Bass Bonanza Megaways",
+        "Game UID": "96810fa8cb383014cda377b5a04b829a",
+        "Game Type": "Slot Game",
+        "icon": "/assets/api_images/PragmaticPlay/BigBassBonanzaMegaways.webp"
+      }
+    ]
+  }
+]

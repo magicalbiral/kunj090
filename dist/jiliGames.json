@@ -1,0 +1,1687 @@
+[
+  {
+    "category": "JILI",
+    "game_list": [
+      {
+        "Game Name": "Royal Fishing",
+        "Game UID": "e794bf5717aca371152df192341fe68b",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_1 Royal Fishing.webp"
+      },
+      {
+        "Game Name": "Bombing Fishing",
+        "Game UID": "e333695bcff28acdbecc641ae6ee2b23",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_20 Bombing Fishing.webp"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon",
+        "Game UID": "eef3e28f0e3e7b72cbca61e7924d00f1",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_42 Dinosaur Tycoon.webp"
+      },
+      {
+        "Game Name": "Jackpot Fishing",
+        "Game UID": "3cf4a85cb6dcf4d8836c982c359cd72d",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_32 Jackpot Fishing.webp"
+      },
+      {
+        "Game Name": "Dragon Fortune",
+        "Game UID": "1200b82493e4788d038849bca884d773",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_60 Dragon Fortune.webp"
+      },
+      {
+        "Game Name": "Mega Fishing",
+        "Game UID": "caacafe3f64a6279e10a378ede09ff38",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_74 Mega Fishing.webp"
+      },
+      {
+        "Game Name": "Boom Legend",
+        "Game UID": "f02ede19c5953fce22c6098d860dadf4",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_71 Boom Legend.webp"
+      },
+      {
+        "Game Name": "Happy Fishing",
+        "Game UID": "71c68a4ddb63bdc8488114a08e603f1c",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_82 Happy Fishing.webp"
+      },
+      {
+        "Game Name": "All-star Fishing",
+        "Game UID": "9ec2a18752f83e45ccedde8dfeb0f6a7",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_119 All-star Fishing.webp"
+      },
+      {
+        "Game Name": "Dinosaur Tycoon II",
+        "Game UID": "bbae6016f79f3df74e453eda164c08a4",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_212 Dinosaur Tycoon II.webp"
+      },
+      {
+        "Game Name": "Ocean King Jackpot",
+        "Game UID": "564c48d53fcddd2bcf0bf3602d86c958",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_289 Ocean King Jackpot.webp"
+      },
+      {
+        "Game Name": "Chin Shi Huang",
+        "Game UID": "24da72b49b0dd0e5cbef9579d09d8981",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_2 Chin Shi Huang.webp"
+      },
+      {
+        "Game Name": "God Of Martial",
+        "Game UID": "21ef8a7ddd39836979170a2e7584e333",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_4 God Of Martial.webp"
+      },
+      {
+        "Game Name": "Hot Chilli",
+        "Game UID": "c845960c81d27d7880a636424e53964d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_5 Hot Chilli.webp"
+      },
+      {
+        "Game Name": "Fortune Tree",
+        "Game UID": "6a7e156ceec5c581cd6b9251854fe504",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_6 Fortune Tree.webp"
+      },
+      {
+        "Game Name": "War Of Dragons",
+        "Game UID": "4b1d7ffaf9f66e6152ea93a6d0e4215b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_9 War Of Dragons.webp"
+      },
+      {
+        "Game Name": "Gem Party",
+        "Game UID": "756cf3c73a323b4bfec8d14864e3fada",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/\u4e0d\u5bf9\u5916 Gem Party.webp"
+      },
+      {
+        "Game Name": "Lucky Ball",
+        "Game UID": "893669898cd25d9da589a384f1d004df",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_13 Lucky Ball.webp"
+      },
+      {
+        "Game Name": "Hyper Burst",
+        "Game UID": "a47b17970036b37c1347484cf6956920",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_14 Hyper Burst.webp"
+      },
+      {
+        "Game Name": "Shanghai Beauty",
+        "Game UID": "795d0cae623cbf34d7f1aa93bbcded28",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_17 Shanghai Beauty.webp"
+      },
+      {
+        "Game Name": "Fa Fa Fa",
+        "Game UID": "54c41adcf43fdb6d385e38bc09cd77ca",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_21 Fa Fa Fa.webp"
+      },
+      {
+        "Game Name": "Hawaii Beauty",
+        "Game UID": "6409b758471b6df30c6b137b49f4d92e",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_26 Hawaii Beauty.webp"
+      },
+      {
+        "Game Name": "SevenSevenSeven",
+        "Game UID": "61d46add6841aad4758288d68015eca6",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_27 SevenSevenSeven.webp"
+      },
+      {
+        "Game Name": "Bubble Beauty",
+        "Game UID": "a78d2ed972aab8ba06181cc43c54a425",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_30 Bubble Beauty.webp"
+      },
+      {
+        "Game Name": "FortunePig",
+        "Game UID": "8488c76ee2afb8077fbd7eec62721215",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_33 FortunePig.webp"
+      },
+      {
+        "Game Name": "Crazy777",
+        "Game UID": "8c62471fd4e28c084a61811a3958f7a1",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_35 Crazy777.webp"
+      },
+      {
+        "Game Name": "Bao boon chin",
+        "Game UID": "8c4ebb3dc5dcf7b7fe6a26d5aadd2c3d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_36 Bao boon chin.webp"
+      },
+      {
+        "Game Name": "Night City",
+        "Game UID": "78e29705f7c6084114f46a0aeeea1372",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_37 Night City.webp"
+      },
+      {
+        "Game Name": "Fengshen",
+        "Game UID": "09699fd0de13edbb6c4a194d7494640b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_38 Fengshen.webp"
+      },
+      {
+        "Game Name": "Crazy FaFaFa",
+        "Game UID": "a57a8d5176b54d4c825bd1eee8ab34df",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_40 Crazy FaFaFa.webp"
+      },
+      {
+        "Game Name": "XiYangYang",
+        "Game UID": "5a962d0e31e0d4c0798db5f331327e4f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_43 XiYangYang.webp"
+      },
+      {
+        "Game Name": "DiamondParty",
+        "Game UID": "48d598e922e8c60643218ccda302af08",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_44 DiamondParty.webp"
+      },
+      {
+        "Game Name": "Golden Bank",
+        "Game UID": "c3f86b78938eab1b7f34159d98796e88",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_45 Golden Bank.webp"
+      },
+      {
+        "Game Name": "Dragon Treasure",
+        "Game UID": "c6955c14f6c28a6c2a0c28274fec7520",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_46 Dragon Treasure.webp"
+      },
+      {
+        "Game Name": "Charge Buffalo",
+        "Game UID": "984615c9385c42b3dad0db4a9ef89070",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_47 Charge Buffalo.webp"
+      },
+      {
+        "Game Name": "Lucky Goldbricks",
+        "Game UID": "d84ef530121953240116e3b2e93f6af4",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_48 Lucky Goldbricks.webp"
+      },
+      {
+        "Game Name": "Super Ace",
+        "Game UID": "bdfb23c974a2517198c5443adeea77a8",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_49 Super Ace.webp"
+      },
+      {
+        "Game Name": "Money Coming",
+        "Game UID": "db249defce63610fccabfa829a405232",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_51 Money Coming.webp"
+      },
+      {
+        "Game Name": "Golden Queen",
+        "Game UID": "8de99455c2f23f6827666fd798eb80ef",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_58 Golden Queen.webp"
+      },
+      {
+        "Game Name": "Jungle King",
+        "Game UID": "4db0ec24ff55a685573c888efed47d7f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_16 Jungle King.webp"
+      },
+      {
+        "Game Name": "Monkey Party",
+        "Game UID": "fd369a4a7486ff303beea267ec5c8eff",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/\u4e0d\u5bf9\u5916 Monkey Party.webp"
+      },
+      {
+        "Game Name": "Boxing King",
+        "Game UID": "981f5f9675002fbeaaf24c4128b938d7",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_77 Boxing King.webp"
+      },
+      {
+        "Game Name": "Secret Treasure",
+        "Game UID": "1d1f267e3a078ade8e5ccd56582ac94f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_78 Secret Treasure.webp"
+      },
+      {
+        "Game Name": "Pharaoh Treasure",
+        "Game UID": "c7a69ab382bd1ff0e6eb65b90a793bdd",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_85 Pharaoh Treasure.webp"
+      },
+      {
+        "Game Name": "Lucky Coming",
+        "Game UID": "ba858ec8e3b5e2b4da0d16b3a2330ca7",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_91 Lucky Coming.webp"
+      },
+      {
+        "Game Name": "Super Rich",
+        "Game UID": "b92f491a63ac84b106b056e9d46d35c5",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_100 Super Rich.webp"
+      },
+      {
+        "Game Name": "Roma X",
+        "Game UID": "e5ff8e72418fcc608d72ea21cc65fb70",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_102 Roma X.webp"
+      },
+      {
+        "Game Name": "Golden Empire",
+        "Game UID": "490096198e28f770a3f85adb6ee49e0f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_103 Golden Empire.webp"
+      },
+      {
+        "Game Name": "Fortune Gems",
+        "Game UID": "a990de177577a2e6a889aaac5f57b429",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_109 Fortune Gems.webp"
+      },
+      {
+        "Game Name": "Crazy Hunter",
+        "Game UID": "69082f28fcd46cbfd10ce7a0051f24b6",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_92 Crazy Hunter.webp"
+      },
+      {
+        "Game Name": "Party Night",
+        "Game UID": "d505541d522aa5ca01fc5e97cfcf2116",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_76 Party Night.webp"
+      },
+      {
+        "Game Name": "Magic Lamp",
+        "Game UID": "582a58791928760c28ec4cef3392a49f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_108 Magic Lamp.webp"
+      },
+      {
+        "Game Name": "Agent Ace",
+        "Game UID": "8a4b4929e796fda657a2d38264346509",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_115 Agent Ace.webp"
+      },
+      {
+        "Game Name": "TWIN WINS",
+        "Game UID": "c74b3cbda5d16f77523e41c25104e602",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_106 TWIN WINS.webp"
+      },
+      {
+        "Game Name": "Ali Baba",
+        "Game UID": "cc686634b4f953754b306317799f1f39",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_110 Ali Baba.webp"
+      },
+      {
+        "Game Name": "Mega Ace",
+        "Game UID": "eba92b1d3abd5f0d37dfbe112abdf0e2",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_134 Mega Ace.webp"
+      },
+      {
+        "Game Name": "Medusa",
+        "Game UID": "2c17b7c4e2ce5b8bebf4bd10e3e958d7",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_101 Medusa.webp"
+      },
+      {
+        "Game Name": "Book of Gold",
+        "Game UID": "6b283c434fd44250d83b7c2420f164f9",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_87 Book of Gold.webp"
+      },
+      {
+        "Game Name": "Thor X",
+        "Game UID": "7e6aa773fa802aaa9cb1f2fac464736e",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_130 Thor X.webp"
+      },
+      {
+        "Game Name": "Happy Taxi",
+        "Game UID": "1ed896aae4bdc78c984021307b1dd177",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_116 Happy Taxi.webp"
+      },
+      {
+        "Game Name": "Gold Rush",
+        "Game UID": "2a5d731e0fd60f52873a24ece11f2c0b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_137 Gold Rush.webp"
+      },
+      {
+        "Game Name": "Mayan Empire",
+        "Game UID": "5c2383ef253f9c36dacec4b463d61622",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_135 Mayan Empire.webp"
+      },
+      {
+        "Game Name": "Crazy Pusher",
+        "Game UID": "00d92d5cec10cf85623938222a6c2bb6",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_153 Crazy Pusher.webp"
+      },
+      {
+        "Game Name": "Bone Fortune",
+        "Game UID": "aab3048abc6a88e0759679fbe26e6a8d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_126 Bone Fortune.webp"
+      },
+      {
+        "Game Name": "JILI CAISHEN",
+        "Game UID": "11e330c2b23f106815f3b726d04e4316",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_144 JILI CAISHEN.webp"
+      },
+      {
+        "Game Name": "Bonus Hunter",
+        "Game UID": "39775cdc4170e56c5f768bdee8b4fa00",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_142 Bonus Hunter.webp"
+      },
+      {
+        "Game Name": "World Cup",
+        "Game UID": "28374b7ad7c91838a46404f1df046e5a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_146 World Cup.webp"
+      },
+      {
+        "Game Name": "Samba",
+        "Game UID": "6d35789b2f419c1db3926350d57c58d8",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_136 Samba.webp"
+      },
+      {
+        "Game Name": "Neko Fortune",
+        "Game UID": "9a391758f755cb30ff973e08b2df6089",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_145 Neko Fortune.webp"
+      },
+      {
+        "Game Name": "Wild Racer",
+        "Game UID": "2f0c5f96cda3c6e16b3929dd6103df8e",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_166 Wild Racer.webp"
+      },
+      {
+        "Game Name": "Pirate Queen",
+        "Game UID": "70999d5bcf2a1d1f1fb8c82e357317f4",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_164 Pirate Queen.webp"
+      },
+      {
+        "Game Name": "Golden Joker",
+        "Game UID": "f301fe0b22d1540b1f215d282b20c642",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_183 Golden Joker.webp"
+      },
+      {
+        "Game Name": "Wild Ace",
+        "Game UID": "9a3b65e2ae5343df349356d548f3fc4b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_181 Wild Ace.webp"
+      },
+      {
+        "Game Name": "Master Tiger",
+        "Game UID": "d2b48fe98ac2956eeefd2bc4f7e0335a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_176 Master Tiger.webp"
+      },
+      {
+        "Game Name": "Fortune Gems 2",
+        "Game UID": "664fba4da609ee82b78820b1f570f4ad",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_223 Fortune Gems 2.webp"
+      },
+      {
+        "Game Name": "Sweet Land",
+        "Game UID": "91250a55f75a3c67ed134b99bf587225",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_198 Sweet Land.webp"
+      },
+      {
+        "Game Name": "Cricket King 18",
+        "Game UID": "dcf220f4e3ecca0278911a55e6f11c77",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_225 Cricket King 18.webp"
+      },
+      {
+        "Game Name": "Elf Bingo",
+        "Game UID": "5cec2b309a8845b38f8e9b4e6d649ea2",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_172 Elf Bingo.webp"
+      },
+      {
+        "Game Name": "Cricket Sah 75",
+        "Game UID": "6720a0ce1d06648ff390fbea832798a9",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_230 Cricket Sah 75.webp"
+      },
+      {
+        "Game Name": "Golden Temple",
+        "Game UID": "976c5497256c020ac012005f6bb166ad",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_191 Golden Temple.webp"
+      },
+      {
+        "Game Name": "Devil Fire",
+        "Game UID": "1b4c5865131b4967513c1ee90cba4472",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_193 Devil Fire.webp"
+      },
+      {
+        "Game Name": "Bangla Beauty",
+        "Game UID": "6b60d159f0939a45f7b4c88a9b57499a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_238 Bangla Beauty.webp"
+      },
+      {
+        "Game Name": "Aztec Priestess",
+        "Game UID": "6acff19b2d911a8c695ba24371964807",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_209 Aztec Priestess.webp"
+      },
+      {
+        "Game Name": "Fortune Monkey",
+        "Game UID": "add95fc40f1ef0d56f5716ce45a56946",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_303 Fortune Monkey.webp"
+      },
+      {
+        "Game Name": "Dabanggg",
+        "Game UID": "5404a45b06826911c3537fdf935c281f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_239 Dabanggg.webp"
+      },
+      {
+        "Game Name": "Sin City",
+        "Game UID": "830cac2f5da6cc1fb91cfae04b85b1e2",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_171 Sin City.webp"
+      },
+      {
+        "Game Name": "King Arthur",
+        "Game UID": "fafab1a17a237d0fc0e50c20d2c2bf4c",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_214 King Arthur.webp"
+      },
+      {
+        "Game Name": "Charge Buffalo Ascent",
+        "Game UID": "28bc4a33c985ddce6acd92422626b76f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_259 Charge Buffalo Ascent.webp"
+      },
+      {
+        "Game Name": "Witches Night",
+        "Game UID": "82c5c404cf4c0790deb42a2b5653533c",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_226 Witches Night.webp"
+      },
+      {
+        "Game Name": "Dragon & Tiger",
+        "Game UID": "dc76761a9dd2b423da6df25a6b65eab1",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_123 Dragon & Tiger.webp"
+      },
+      {
+        "Game Name": "Dice",
+        "Game UID": "1f3869a4761544f68ce8c9ff04c18adf",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_515 Thor Dice.webp"
+      },
+      {
+        "Game Name": "Big Small",
+        "Game UID": "25822eb4d6459cc8b39c4f7b69b1bf2c",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/\u4e0d\u5bf9\u5916 Big Small.webp"
+      },
+      {
+        "Game Name": "Number King",
+        "Game UID": "36d20c24669dca7630715f2e0a7c18be",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_111 Number King.webp"
+      },
+      {
+        "Game Name": "Journey West M",
+        "Game UID": "0d0a5a1731a6a05ffeb0e0f9d1948f80",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_112 Journey West M.webp"
+      },
+      {
+        "Game Name": "Poker King",
+        "Game UID": "a9b13010273fcb0284c9ef436c5fe2ff",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_113 Poker King.webp"
+      },
+      {
+        "Game Name": "Dragon & Tiger",
+        "Game UID": "e7ac92d2fdd2aedca92a3521b4416f47",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_123 Dragon & Tiger.webp"
+      },
+      {
+        "Game Name": "iRich Bingo",
+        "Game UID": "a53e46bf1e31f7a960ae314dc188e8b3",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_122 iRich Bingo.webp"
+      },
+      {
+        "Game Name": "7up7down",
+        "Game UID": "3aca3084a5c1a8c77c52d6147ee3d2ab",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_124 7up7down.webp"
+      },
+      {
+        "Game Name": "Baccarat",
+        "Game UID": "b9c7c5f589cdaa63c4495e69eaa6dbbf",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_152 Baccarat.webp"
+      },
+      {
+        "Game Name": "Fortune Bingo",
+        "Game UID": "2fd70535a3c838a438b4b8003ecce49d",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_139 Fortune Bingo.webp"
+      },
+      {
+        "Game Name": "Sic Bo",
+        "Game UID": "de0dc8a7fd369bd39a2d5747be87825c",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_125 Sic Bo.webp"
+      },
+      {
+        "Game Name": "Super Bingo",
+        "Game UID": "c934e67c2a84f52ef4fb598b56f3e7ba",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_151 Super Bingo.webp"
+      },
+      {
+        "Game Name": "Bingo Carnaval",
+        "Game UID": "d419ec9ab6a23590770fd77b036aed16",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_148 Bingo Carnaval.webp"
+      },
+      {
+        "Game Name": "Win Drop",
+        "Game UID": "8211bc6e55e84d266bef9a6960940183",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_179 Win Drop.webp"
+      },
+      {
+        "Game Name": "Lucky Bingo",
+        "Game UID": "c9f2470e285f3580cd761ba2e1f067e1",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_150 Lucky Bingo.webp"
+      },
+      {
+        "Game Name": "Jackpot Bingo",
+        "Game UID": "780d43c0a98bc8f6a0705976605608c3",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_174 Jackpot Bingo.webp"
+      },
+      {
+        "Game Name": "Color Game",
+        "Game UID": "2ac4917fbc8b2034307b0c3cdd90d416",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_197 Color Game.webp"
+      },
+      {
+        "Game Name": "Go Goal BIngo",
+        "Game UID": "4e5ddaa644badc5f68974a65bf7af02a",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_178 Go Goal BIngo.webp"
+      },
+      {
+        "Game Name": "Calaca Bingo",
+        "Game UID": "b2f05dae5370035a2675025953d1d115",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_149 Calaca Bingo.webp"
+      },
+      {
+        "Game Name": "PAPPU",
+        "Game UID": "e5091890bbb65a5f9ceb657351fa73c1",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_200 PAPPU.webp"
+      },
+      {
+        "Game Name": "West Hunter Bingo",
+        "Game UID": "8d2c1506dc4ae4c47d23f9359d71c360",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_173 West Hunter Bingo.webp"
+      },
+      {
+        "Game Name": "Bingo Adventure",
+        "Game UID": "2303867628a9a62272da7576665bbc65",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_177 Bingo Adventure.webp"
+      },
+      {
+        "Game Name": "Golden Land",
+        "Game UID": "05fc951a633d4c6b4bbe8c429cd63658",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_182 Golden Land.webp"
+      },
+      {
+        "Game Name": "Candyland Bingo",
+        "Game UID": "711acbdf297ce40a09dd0e9023b63f50",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_216 Candyland Bingo.webp"
+      },
+      {
+        "Game Name": "Color Prediction",
+        "Game UID": "4a64504353c2304a3061bfd31cd9a62e",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_204 Color Prediction.webp"
+      },
+      {
+        "Game Name": "Magic Lamp Bingo",
+        "Game UID": "848ac1703885d5a86b54fbbf094b3b63",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_217 Magic Lamp Bingo.webp"
+      },
+      {
+        "Game Name": "Pearls of Bingo",
+        "Game UID": "0995142f4685f66dfdd1a54fffa66ffa",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_195 Pearls of Bingo.webp"
+      },
+      {
+        "Game Name": "European Roulette",
+        "Game UID": "d4fc911a31b3a61edd83bdd95e36f3bf",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_114 European Roulette.webp"
+      },
+      {
+        "Game Name": "Go Rush",
+        "Game UID": "edef29b5eda8e2eaf721d7315491c51d",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_224 Go Rush.webp"
+      },
+      {
+        "Game Name": "Mines",
+        "Game UID": "72ce7e04ce95ee94eef172c0dfd6dc17",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_229 Mines.webp"
+      },
+      {
+        "Game Name": "Tower",
+        "Game UID": "8e939551b9e785001fcb5b0a32f88aba",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_232 Tower.webp"
+      },
+      {
+        "Game Name": "HILO",
+        "Game UID": "bd8a2bb2dd63503b93cf6ac9492786ce",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_233 HILO.webp"
+      },
+      {
+        "Game Name": "Limbo",
+        "Game UID": "eabf08253165b6bb2646e403de625d1a",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_235 Limbo.webp"
+      },
+      {
+        "Game Name": "Wheel",
+        "Game UID": "6e19e03c50f035ddd9ffd804c30f8c80",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_236 Wheel.webp"
+      },
+      {
+        "Game Name": "Mines Gold",
+        "Game UID": "4bceeb28b1a88c87d1ef518d7af2bba9",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_254 Mines Gold.webp"
+      },
+      {
+        "Game Name": "Keno",
+        "Game UID": "a54e3f5e231085c7d8ba99e8ed2261fc",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_241 Keno.webp"
+      },
+      {
+        "Game Name": "Plinko",
+        "Game UID": "e3b71c6844eb8c30f5ef210ad92725a6",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_242 Plinko.webp"
+      },
+      {
+        "Game Name": "Crash Bonus",
+        "Game UID": "a7f3e5f210523a989a7c6b32f2f1ad42",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_261 Crash Bonus.webp"
+      },
+      {
+        "Game Name": "TeenPatti",
+        "Game UID": "f743cb55c2c4b737727ef144413937f4",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_72 TeenPatti.webp"
+      },
+      {
+        "Game Name": "Andar Bahar",
+        "Game UID": "6f48b3aa0b64c79a2dc320ea021148b5",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_79 Andar Bahar.webp"
+      },
+      {
+        "Game Name": "Rummy",
+        "Game UID": "ae632f32c3a1e6803f9a6fbec16be28e",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_94 Rummy.webp"
+      },
+      {
+        "Game Name": "Callbreak",
+        "Game UID": "9092b5a56e001c60850c4c1184c53e07",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_127 Callbreak.webp"
+      },
+      {
+        "Game Name": "TeenPatti Joker",
+        "Game UID": "1a4eaca67612e65fdcae43f4c8a667a4",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_159 TeenPatti Joker.webp"
+      },
+      {
+        "Game Name": "Callbreak Quick",
+        "Game UID": "aa9a9916d6e48ba50afa3c2246b6dacb",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_160 Callbreak Quick.webp"
+      },
+      {
+        "Game Name": "TeenPatti 20-20",
+        "Game UID": "1afa7db588d05de7b9abca4664542765",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_72 TeenPatti.webp"
+      },
+      {
+        "Game Name": "Ludo Quick",
+        "Game UID": "bb1f14d788d37b06dc8f6701ed57ed0d",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_163 Ludo Quick.webp"
+      },
+      {
+        "Game Name": "Tongits Go",
+        "Game UID": "26fbfab92a3837b7dbf767e783b173af",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_199 Tongits Go.webp"
+      },
+      {
+        "Game Name": "Pusoy Go",
+        "Game UID": "f2879a3f20f305eadad13448e11c052e",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_211 Pusoy Go.webp"
+      },
+      {
+        "Game Name": "Blackjack",
+        "Game UID": "3b502aee6c9e1ef0f698332ee1b76634",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_219 Blackjack.webp"
+      },
+      {
+        "Game Name": "Blackjack Lucky Ladies",
+        "Game UID": "d0d1c20062e28493e1750f27a1730c48",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_220 Blackjack Lucky Ladies.webp"
+      },
+      {
+        "Game Name": "MINI FLUSH",
+        "Game UID": "07afefc388ab6af8cf26f85286f83fae",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_221 MINI FLUSH.webp"
+      },
+      {
+        "Game Name": "Pool Rummy",
+        "Game UID": "43e7df819bf57722a8917bb328640b30",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_132 Pool Rummy.webp"
+      },
+      {
+        "Game Name": "Caribbean Stud Poker",
+        "Game UID": "04c9784b0b1b162b2c86f9ce353da8b7",
+        "Game Type": "India Poker",
+        "icon": "/assets/api_images/JILI/code_231 Caribbean Stud Poker.webp"
+      },
+      {
+        "Game Name": "Fortune Gems 3",
+        "Game UID": "63927e939636f45e9d6d0b3717b3b1c1",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_300 Fortune Gems 3.webp"
+      },
+      {
+        "Game Name": "Super Ace Deluxe",
+        "Game UID": "80aad2a10ae6a95068b50160d6c78897",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_403 Super Ace Deluxe.webp"
+      },
+      {
+        "Game Name": "3 Coin Treasures",
+        "Game UID": "69c1b4586b5060eefcb45bb479f03437",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_399 3 Coin Treasures.webp"
+      },
+      {
+        "Game Name": "3 Lucky Piggy",
+        "Game UID": "e09d4c9612ea540bc0afabf76e4f9148",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_400 3 Lucky Piggy.webp"
+      },
+      {
+        "Game Name": "Poseidon",
+        "Game UID": "50a1bcbc2ef4a5f761e0e4d338a41699",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_375 Poseidon.webp"
+      },
+      {
+        "Game Name": "3 Pot Dragons",
+        "Game UID": "921dce2d616e5d0577135bb2d9214946",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_372 3 Pot Dragons.webp"
+      },
+      {
+        "Game Name": "Money Pot",
+        "Game UID": "a5acbbb7ae534d303f67cb447dc8723d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_379 Money Pot.webp"
+      },
+      {
+        "Game Name": "Nightfall Hunting",
+        "Game UID": "ced5e3de03293fc6fb111298a504cfeb",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_324 Nightfall Hunting.webp"
+      },
+      {
+        "Game Name": "Shogun",
+        "Game UID": "68724804a3cd30c749e460256b462f00",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_376 Sho\u0304gun.webp"
+      },
+      {
+        "Game Name": "Ultimate Texas Holdem",
+        "Game UID": "82fa04ccbbf20291128408c014092bce",
+        "Game Type": "Card",
+        "icon": "/assets/api_images/JILI/code_404 Ultimate Texas Hold_em.webp"
+      },
+      {
+        "Game Name": "Devil Fire 2",
+        "Game UID": "0426ba674c9dd29de6fa023afcf0640d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_258 Devil Fire 2.webp"
+      },
+      {
+        "Game Name": "Legacy of Egypt",
+        "Game UID": "1310248a5eab24b4bf113a6e0ee7962a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_180 Legacy of Egypt.webp"
+      },
+      {
+        "Game Name": "Lucky Jaguar",
+        "Game UID": "731e642b1fee94725e7313f3dfba8f45",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_421 Lucky Jaguar.webp"
+      },
+      {
+        "Game Name": "Jackpot Joker",
+        "Game UID": "7ed860eef313538545ff7aa2b9290cf9",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_301 Jackpot Joker.webp"
+      },
+      {
+        "Game Name": "Fortune King Jackpot",
+        "Game UID": "f2b04833d555ef9989748f9ecabd5249",
+        "Game Type": "fish",
+        "icon": "/assets/api_images/JILI/code_464 Fortune King Jackpot.webp"
+      },
+      {
+        "Game Name": "Arena Fighter",
+        "Game UID": "71468f38b1fa17379231d50635990c31",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_228 Arena Fighter.webp"
+      },
+      {
+        "Game Name": "Trial of Phoenix",
+        "Game UID": "d11ea63b63ec615ae6df589f0b0d53e1",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_208 Trial of Phoenix.webp"
+      },
+      {
+        "Game Name": "Zeus",
+        "Game UID": "4e7c9f4fbe9b5137f21ebd485a9cfa5c",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_252 Zeus.webp"
+      },
+      {
+        "Game Name": "Potion Wizard",
+        "Game UID": "fba154365cdf8fad07565cf93bae3521",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_299 Potion Wizard.webp"
+      },
+      {
+        "Game Name": "Crazy Hunter 2",
+        "Game UID": "68880d1fcbd274f6b2bf7168276af51d",
+        "Game Type": "slot/arcade",
+        "icon": "/assets/api_images/JILI/code_420 Crazy Hunter 2.webp"
+      },
+      {
+        "Game Name": "The Pig House",
+        "Game UID": "824736d3e6abff8a0b7e79d784c7b113",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_263 The Pig House.webp"
+      },
+      {
+        "Game Name": "Money Coming Expand Bets",
+        "Game UID": "3a557646c3abb12201c0b8810a8c0966",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_302 Money Coming Expand Bets.webp"
+      },
+      {
+        "Game Name": "Party Star",
+        "Game UID": "bfde2986a4eb3a5a559ac8a8c64df461",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_240 Party Star.webp"
+      },
+      {
+        "Game Name": "Egypts Glow",
+        "Game UID": "ddac017cb273a590b7aa0e1ad6a52bef",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_264 Egypt_s Glow.webp"
+      },
+      {
+        "Game Name": "Lucky Doggy",
+        "Game UID": "4bf1d6a75d91c725f89aa5985544a087",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_374 Lucky Doggy.webp"
+      },
+      {
+        "Game Name": "Golden Bank 2",
+        "Game UID": "3a72a27c8851be5a396f51a19654c7c3",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_378 Golden Bank 2.webp"
+      },
+      {
+        "Game Name": "Fruity Wheel",
+        "Game UID": "921cf987632d65b5e41ab5dffe16d95a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_422 Fruity Wheel.webp"
+      },
+      {
+        "Game Name": "Safari Mystery",
+        "Game UID": "56dad0ca19e96dc6ee1038d374712767",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_377 Safari Mystery.webp"
+      },
+      {
+        "Game Name": "Treasure Quest",
+        "Game UID": "6bb74b0a57a66850b79ab5c93864cac3",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_307 Treasure Quest.webp"
+      },
+      {
+        "Game Name": "Coin Tree",
+        "Game UID": "ca72a7ad1ca4fa2cdc9a1c49c8bb3332",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_392 Coin Tree.webp"
+      },
+      {
+        "Game Name": "3 Coin Wild Horse",
+        "Game UID": "25bff08b69ccd31c238a627b53afff36",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_485 3 Coin Wild Horse.webp"
+      },
+      {
+        "Game Name": "Jogo do Bicho",
+        "Game UID": "29149ed003ec05873fc164fc139b5606",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_297 Jogo do Bicho.webp"
+      },
+      {
+        "Game Name": "Speed Baccarat",
+        "Game UID": "9e969a7e77e8f61dbe94575e6c96272f",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_262 Speed Baccarat.webp"
+      },
+      {
+        "Game Name": "Fish Prawn Crab",
+        "Game UID": "a231addcfef742c0c55049a0cde6e674",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_389 Fish Prawn Crab.webp"
+      },
+      {
+        "Game Name": "Super Ace Scratch",
+        "Game UID": "0ec0aeb7aad8903bb6ee6b9b9460926a",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_439 Super Ace Scratch.webp"
+      },
+      {
+        "Game Name": "Jhandi Munda",
+        "Game UID": "3a2f7e03e9e86c925ab8c8612f2ea259",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_397 Jhandi Munda.webp"
+      },
+      {
+        "Game Name": "Boxing Extravaganza",
+        "Game UID": "2469a7a4bdf296f841f59d0a42bba1a8",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_440 Boxing Extravaganza.webp"
+      },
+      {
+        "Game Name": "Thai Hilo",
+        "Game UID": "db89731adb091f081381d77eb5a06162",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_427 Thai Hilo.webp"
+      },
+      {
+        "Game Name": "Super E-Sabong",
+        "Game UID": "706342709fa0e5f40068e4e6d81f7358",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_305 Super E-Sabong.webp"
+      },
+      {
+        "Game Name": "Cricket Roulette",
+        "Game UID": "b761552c4191ee73c2c323e34883b57a",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_462 Cricket Roulette.webp"
+      },
+      {
+        "Game Name": "Fortune Roulette",
+        "Game UID": "858afeefec569d30eb8a041b335e7507",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_436 Fortune Roulette.webp"
+      },
+      {
+        "Game Name": "Go For Champion",
+        "Game UID": "45a2a090dd3f8c5e51a20e5f7c24830b",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_442 Go For Champion.webp"
+      },
+      {
+        "Game Name": "Fortune Gems Scratch",
+        "Game UID": "d528913b832aba97654b6393b3a915b4",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_441 Fortune Gems Scratch.webp"
+      },
+      {
+        "Game Name": "Crash Goal",
+        "Game UID": "a8a5f7f458c8507c311ed7e396fdddd8",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_407 Crash Goal.webp"
+      },
+      {
+        "Game Name": "Crash Cricket",
+        "Game UID": "2b3e6d31620ceabbe44d3edb6fd10af3",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_469 Crash Cricket.webp"
+      },
+      {
+        "Game Name": "Keno Bonus Number",
+        "Game UID": "7a24f38a556e6c0682d9ad4f22f60452",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_272 Keno Bonus Number.webp"
+      },
+      {
+        "Game Name": "Video Poker",
+        "Game UID": "28d459e6b8bba9a375e65e1f25e8d316",
+        "Game Type": "card",
+        "icon": "/assets/api_images/JILI/code_253 Video Poker.webp"
+      },
+      {
+        "Game Name": "Super Ace Joker",
+        "Game UID": "29c66f73e3916b8eb18c2bf78886927d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_409 Super Ace Joker.webp"
+      },
+      {
+        "Game Name": "Pirate Queen 2",
+        "Game UID": "4702eb871271aa62ef3f3d78f5d968c1",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_461 Pirate Queen 2.webp"
+      },
+      {
+        "Game Name": "Coin Infinity Surge Reel",
+        "Game UID": "a1ea10a6b30f260b6d6ff17028d38913",
+        "Game Type": "slot",
+        "icon": "/assets/api_images/JILI/code_458 Coin Infinity Surge Reel.webp"
+      },
+      {
+        "Game Name": "Sweet Magic",
+        "Game UID": "ae88afcb58415b7802e2c02c40816f17",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_394 Sweet Magic.webp"
+      },
+      {
+        "Game Name": "3 Charge Buffalo",
+        "Game UID": "3ea8ed5f8ba2239e6cd49366afb743f8",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_460 3 Charge Buffalo.webp"
+      },
+      {
+        "Game Name": "3 Rich pigies",
+        "Game UID": "472f684f667e272e0ccc7ac1529170ca",
+        "Game Type": "slot",
+        "icon": "/assets/api_images/JILI/code_467 3 Rich pigies.webp"
+      },
+      {
+        "Game Name": "Roma X Deluxe",
+        "Game UID": "b4fe8cea772a7643551a12de806472e8",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_517 Roma X Deluxe.webp"
+      },
+      {
+        "Game Name": "3 LUCKY LION",
+        "Game UID": "7af6be9d29bb593fa0f6516b14b02103",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_463 3 LUCKY LION.webp"
+      },
+      {
+        "Game Name": "Bikini Lady",
+        "Game UID": "702565a827764d10e470a0f76398a978",
+        "Game Type": "slot",
+        "icon": "/assets/api_images/JILI/code_423 Bikini Lady.webp"
+      },
+      {
+        "Game Name": "Fortune Coins",
+        "Game UID": "d6d14943efe13dd3bcf1428d0f702024",
+        "Game Type": "slot",
+        "icon": "/assets/api_images/JILI/code_523 Fortune Coins.webp"
+      },
+      {
+        "Game Name": "Cricket War",
+        "Game UID": "a4224fdff8b66bd55ab891e2fd879ac1",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_473 Cricket War.webp"
+      },
+      {
+        "Game Name": "Keno Super Chance",
+        "Game UID": "8f0ea9429cab15f2a48d9f4972d30b52",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_273 Keno Super Chance.webp"
+      },
+      {
+        "Game Name": "Crash Touchdown",
+        "Game UID": "014c49675e1c22c76352b8047ae6d8eb",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_459 Crash Touchdown.webp"
+      },
+      {
+        "Game Name": "Keno Extra Bet",
+        "Game UID": "191d02a6e852cd18ce1dd4d175e96cd6",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_274 Keno Extra Bet.webp"
+      },
+      {
+        "Game Name": "3 Coin Treasures 2",
+        "Game UID": "7b4308e95fa25021bae874f9e128c8c3",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_472 3 Coin Treasures 2.webp"
+      },
+      {
+        "Game Name": "Penalty Kick",
+        "Game UID": "446de3502193f08cdf0c17bf0791eb41",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_419 Penalty Kick.webp"
+      },
+      {
+        "Game Name": "Golden Treasure",
+        "Game UID": "a76a2dcbdcf5d09628aaba4c61dee9c5",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_554 Golden Treasure.webp"
+      },
+      {
+        "Game Name": "Color Game Extreme",
+        "Game UID": "718882c8ef5afd15e5a2eced2fa76044",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_479 Color Game Extreme.webp"
+      },
+      {
+        "Game Name": "Mines Grand",
+        "Game UID": "05b10f6b1b5055e4f86c97c717304602",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_546 Mines Grand.webp"
+      },
+      {
+        "Game Name": "Golden Empire 2",
+        "Game UID": "8cbb88bc0bc1f7be4379cf75abc6095f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_424 Golden Empire 2.webp"
+      },
+      {
+        "Game Name": "Super Ace II",
+        "Game UID": "083a2fbb35612d3f7925acedece5904f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_542 Super Ace II.webp"
+      },
+      {
+        "Game Name": "Money Coming 2",
+        "Game UID": "b4a3e54cabeecd94ebbd1cc217a5b069",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_543 Money Coming 2.webp"
+      },
+      {
+        "Game Name": "FORTUNE ZOMBIE",
+        "Game UID": "3d1d559874bb0e282580ac6415fde13f",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_531 FORTUNE ZOMBIE.webp"
+      },
+      {
+        "Game Name": "Circus Joker 4096",
+        "Game UID": "1ab23c1fda76ec10778b458fac552e37",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_518 Circus Joker 4096.webp"
+      },
+      {
+        "Game Name": "Domino Go",
+        "Game UID": "06ad05bdbfafec916c5eb313c50a949c",
+        "Game Type": "card",
+        "icon": "/assets/api_images/JILI/code_327 Domino Go.webp"
+      },
+      {
+        "Game Name": "Crazy777 2",
+        "Game UID": "c7a3c072d2330f0eb602ccc6016cff4b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_504 Crazy777 2.webp"
+      },
+      {
+        "Game Name": "Crystal 777 DELUXE",
+        "Game UID": "ee14a5ddeadf31a98419bd20cc88da85",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_447 Crystal 777 DELUXE.webp"
+      },
+      {
+        "Game Name": "Crash Puck",
+        "Game UID": "31c202fc6941acbd3ef7ce1a8c88e5c0",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_512 Crash Puck.webp"
+      },
+      {
+        "Game Name": "Chicken Dash",
+        "Game UID": "7b373d897e2e7990222ed0a33b47ffba",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_690 Chicken Dash.webp"
+      },
+      {
+        "Game Name": "Rapid Gems 777",
+        "Game UID": "ea2fe9a169ff7b23a58ceb35ac33c52e",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_448 Rapid Gems 777.webp"
+      },
+      {
+        "Game Name": "Jackpot Joker FEVER",
+        "Game UID": "397a27f0042be1a6f6a3e09c0ae6c057",
+        "Game Type": "SLot",
+        "icon": "/assets/api_images/JILI/code_605 Jackpot Joker FEVER.webp"
+      },
+      {
+        "Game Name": "Plinko of Mine",
+        "Game UID": "f0d6e8440312da5294412a7b5424ddc8",
+        "Game Type": "casino",
+        "icon": "/assets/api_images/JILI/code_551 Plinko of Mine.webp"
+      },
+      {
+        "Game Name": "Safari King",
+        "Game UID": "230032b5b7eb29148358a03a3fbda3fb",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_408 Safari King.webp"
+      },
+      {
+        "Game Name": "Drop Ball",
+        "Game UID": "1814ea2ba78b125f3ac1c5f35d6ad341",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_604 Drop Ball.webp"
+      },
+      {
+        "Game Name": "Frog Dash",
+        "Game UID": "0074a83d2b9d825f796e9b62a9431a16",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_698 Frog Dash.webp"
+      },
+      {
+        "Game Name": "Joker Coins",
+        "Game UID": "25d960a93c7a78c6c46619acce6d032e",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_529 Joker Coins.webp"
+      },
+      {
+        "Game Name": "Cash Coin",
+        "Game UID": "fe942e56d8f33522e4084e8e3aaa3523",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_583 Cash Coin.webp"
+      },
+      {
+        "Game Name": "Boxing King Title Match",
+        "Game UID": "2d91fb4cdd53d47367369ad85b271500",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_495 Boxing King Title Match.webp"
+      },
+      {
+        "Game Name": "Royal Quest",
+        "Game UID": "5cd64819ef0c45a6d4a39226036e9f42",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_571 Royal Quest.webp"
+      },
+      {
+        "Game Name": "Fortune Coins 2",
+        "Game UID": "007f5afeab86a47d96038324438c0c1f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_573 Fortune Coins 2.webp"
+      },
+      {
+        "Game Name": "Circus Jackpot",
+        "Game UID": "d95070382efcbe621f3bdb77a4ecfab8",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_667 Circus Jackpot.webp"
+      },
+      {
+        "Game Name": "10 Sparkling Crown",
+        "Game UID": "2eb2879a2e4f3c5e5d297925283c37c9",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_526 10 Sparkling Crown.webp"
+      },
+      {
+        "Game Name": "Clover Coins 3x3",
+        "Game UID": "3836fb2d7549281c8d339b2bce8c9086",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_545 Clover Coins 3x3.webp"
+      },
+      {
+        "Game Name": "Gallina Fortunata",
+        "Game UID": "2b96d66e9b4e0993b83d1bbc7f779c76",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_633 Gallina Fortunata.webp"
+      },
+      {
+        "Game Name": "3 Coin Golden Ox",
+        "Game UID": "308056114f3ce33b00053b56daf26376",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_547 3 Coin Golden Ox.webp"
+      },
+      {
+        "Game Name": "Chicken Dash 10000",
+        "Game UID": "ea98d263c8273da2c1770dce03d7cd8e",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_748 Chicken Dash 10000.webp"
+      },
+      {
+        "Game Name": "3 Witchs Lamp",
+        "Game UID": "0d25213b568fb728dce8de7ac323b7eb",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_505 3 Witch_s Lamp.webp"
+      },
+      {
+        "Game Name": "Golden Treasure Lightning",
+        "Game UID": "8c5ec97124bbd493d58f7cf34352b4cf",
+        "Game Type": "Casino",
+        "icon": "/assets/api_images/JILI/code_626 Golden Treasure Lightning.webp"
+      },
+      {
+        "Game Name": "Cash Stack",
+        "Game UID": "80504fd96c793e3c10848178cdcf87fa",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_645 Cash Stack.webp"
+      },
+      {
+        "Game Name": "3 Lucky Baozhu",
+        "Game UID": "f3d07ae1502dd42fdaf2d4266feb0e44",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_563 3 Lucky Baozhu.webp"
+      },
+      {
+        "Game Name": "20 Blazing Clover",
+        "Game UID": "0c5683f2c3829fc0a24c3a49921c76e0",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_591 20 Blazing Clover.webp"
+      },
+      {
+        "Game Name": "3 Coin Wild Tiger",
+        "Game UID": "0ee6cd486b84ebf78d25208fa6633d55",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_622 3 Coin Wild Tiger.webp"
+      },
+      {
+        "Game Name": "Amar Akbar Anthony",
+        "Game UID": "e5a087326b37c4f66228e6aad00b2cd2",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_474 Amar Akbar Anthony.webp"
+      },
+      {
+        "Game Name": "Lucky Jaguar 2",
+        "Game UID": "a59ed6269fce1ef1bcb4fccc4fc764f2",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_536 Lucky Jaguar 2.webp"
+      },
+      {
+        "Game Name": "Mines Cricket",
+        "Game UID": "e2c663fd545ff7bd50275bd225dd2cfb",
+        "Game Type": "Mines",
+        "icon": "/assets/api_images/JILI/code_613 Mines Cricket.webp"
+      },
+      {
+        "Game Name": "Party Ape",
+        "Game UID": "7aa1635aee7c4ea68ce61fd988fa136d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_586 Party Ape.webp"
+      },
+      {
+        "Game Name": "Jackpot Fishing 2",
+        "Game UID": "b8e1e1eb06f840517980f96164bc3ccd",
+        "Game Type": "Fish",
+        "icon": "/assets/api_images/JILI/code_736 Jackpot Fishing 2.webp"
+      },
+      {
+        "Game Name": "40 Sparkling Crown",
+        "Game UID": "00aa0630c427f1b2e14152e81e82a446",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_589 40 Sparkling Crown.webp"
+      },
+      {
+        "Game Name": "Lucky Roulette",
+        "Game UID": "56bddae2d3f68f347d4d8c5400ad89fd",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_624 Lucky Roulette.webp"
+      },
+      {
+        "Game Name": "Fortune Garuda 500",
+        "Game UID": "ddfbe3b51c60ab9166310916a43cb17f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_696 Fortune Garuda 500.webp"
+      },
+      {
+        "Game Name": "3 Super Ace",
+        "Game UID": "235f4f7018673ec8312abc6564577d29",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_588 3 Super Ace.webp"
+      },
+      {
+        "Game Name": "Crash Trader",
+        "Game UID": "513dd6d37eeb05766c50a61b15342c93",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_662 Crash Trader.webp"
+      },
+      {
+        "Game Name": "Coin of Lightning",
+        "Game UID": "f3f6a4035f5c1f672167047b2d7b3f18",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_623 Coin of Lightning.webp"
+      },
+      {
+        "Game Name": "Fortune Gems Legend",
+        "Game UID": "9b0e726a171b2ca972ba8f18329ee4a4",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_812 Fortune Gems Legend.webp"
+      },
+      {
+        "Game Name": "Crash Cricket Legend",
+        "Game UID": "fb101b629053239fdf2309f9b7e04cf2",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_813 Crash Cricket Legend.webp"
+      },
+      {
+        "Game Name": "Fortune Gems 500",
+        "Game UID": "ba4d09d169e657737e0e656555acc2a5",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_540 Fortune Gems 500.webp"
+      },
+      {
+        "Game Name": "Lucky Jaguar 500",
+        "Game UID": "0ba18faee15269054c1bb9ad1d177beb",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_664 Lucky Jaguar 500.webp"
+      },
+      {
+        "Game Name": "Big Small Casino Royale",
+        "Game UID": "2c7df7e23d28cac9e5b8a689d3e0f2ca",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_524 Big Small Casino Royale.webp"
+      },
+      {
+        "Game Name": "Clover Coins 4x4",
+        "Game UID": "50a7a1e34f846352e02cb22c4c48293a",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_590 Clover Coins 4x4.webp"
+      },
+      {
+        "Game Name": "Money Pot Deluxe",
+        "Game UID": "c9399799a63f69f51bbef6a3aabf5878",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_541 Money Pot Deluxe.webp"
+      },
+      {
+        "Game Name": "Lucky Macaw",
+        "Game UID": "d62f077c3e20565351566b55a96447cc",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_598 Lucky Macaw.webp"
+      },
+      {
+        "Game Name": "100 Blazing Clover",
+        "Game UID": "949cebe251fe69676f45518c48ff558c",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_591 100 Blazing Clover.webp"
+      },
+      {
+        "Game Name": "Fortune Hook Boom",
+        "Game UID": "7d6b65a9060a6567ab62753186999c9f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_594 Fortune Hook Boom.webp"
+      },
+      {
+        "Game Name": "Crash Fruit",
+        "Game UID": "ecff53b0354a37b4e15b1a2ae669a30d",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_653 Crash Fruit.webp"
+      },
+      {
+        "Game Name": "Football Golden Cup",
+        "Game UID": "21c3fec4740d9391a61f5676abd56165",
+        "Game Type": "Crash",
+        "icon": "/assets/api_images/JILI/code_786 Football Golden Cup.webp"
+      },
+      {
+        "Game Name": "Supernova",
+        "Game UID": "b9077af17f7d4d457670bd625cb3e605",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_597 Supernova.webp"
+      },
+      {
+        "Game Name": "Devil Fire Twins",
+        "Game UID": "1ff51e343278663c8e492e3b0cf0c224",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_593 Devil Fire Twins.webp"
+      },
+      {
+        "Game Name": "Mines football",
+        "Game UID": "e39d34825e046404f8c63d13a3941d6d",
+        "Game Type": "Mines",
+        "icon": "/assets/api_images/JILI/code_229 Mines.webp"
+      },
+      {
+        "Game Name": "Super Ace SPEED",
+        "Game UID": "07a87a7d92b07abc9ee79a19b902a5d5",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_539 Super Ace SPEED.webp"
+      },
+      {
+        "Game Name": "Plinko Football",
+        "Game UID": "5e5d7f8d026d6d738c989c71fe78f18f",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_731 Plinko Football.webp"
+      },
+      {
+        "Game Name": "Jackpot Football",
+        "Game UID": "0081d4f7fc32ce8219ac0c9848d13028",
+        "Game Type": "Instant",
+        "icon": "/assets/api_images/JILI/code_737 Jackpot Football.webp"
+      },
+      {
+        "Game Name": "Crown of Fortune",
+        "Game UID": "c157504317babd375f9858dc34415621",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_621 Crown of Fortune.webp"
+      },
+      {
+        "Game Name": "Storm of Seth 2",
+        "Game UID": "af78fd1cf8e2b4687a7cf3c0c380a1c9",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_705 Storm of Seth 2.webp"
+      },
+      {
+        "Game Name": "Lucky Caramelo",
+        "Game UID": "4e9a41644175379c9dac2ee2703f3116",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_709 Lucky Caramelo.webp"
+      },
+      {
+        "Game Name": "Cash Balloon",
+        "Game UID": "a1e38fe660289b22fb04d0420ccd6f8b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_695 Cash Balloon.webp"
+      },
+      {
+        "Game Name": "Dice & Drop",
+        "Game UID": "53dbcdaead53aebeb1031e7901522860",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_595 Dice & Drop.webp"
+      },
+      {
+        "Game Name": "Chicken Dash Jackpot",
+        "Game UID": "223981d288fecf67dd90c7f3686ce6b8",
+        "Game Type": "Instant",
+        "icon": "/assets/api_images/JILI/code_794 Chicken Dash Jackpot .webp"
+      },
+      {
+        "Game Name": "Speed AndarBahar",
+        "Game UID": "00309fea5437cf447a5fe94e11bd43a0",
+        "Game Type": "Table",
+        "icon": "/assets/api_images/JILI/code_652 Speed AndarBahar.webp"
+      },
+      {
+        "Game Name": "Jokers Fortune",
+        "Game UID": "3c478c1318e3b5e2902bb13f21108a3b",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_635 Joker_s Fortune.webp"
+      },
+      {
+        "Game Name": "Thor Dice",
+        "Game UID": "72923903a1f475236dc18ae6edf8cfbd",
+        "Game Type": "Slot",
+        "icon": "/assets/api_images/JILI/code_515 Thor Dice.webp"
+      }
+    ]
+  }
+]
