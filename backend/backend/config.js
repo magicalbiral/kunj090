@@ -3,7 +3,7 @@ const developer = true;
 //DEVELOPER
 let port = process.env.PORT || 3095;
 // let postgresDB = "postgres://harsh:Harsh@123@82.112.226.190:5432/games_testing_db";
-let postgresDB = process.env.DATABASE_URL || "postgres://harsh:Harsh%40123@127.0.0.1:5432/gutti009"
+let postgresDB = process.env.DATABASE_URL || "postgres://harsh:Harsh%40123@85.121.176.58:5432/gutti009"
 let mongoDB = "mongodb://localhost:27017";
 let secretRecaptcha = "6LcErBMaAAAAAJS898DFbHYmnRq7OJQJJTlOCjEI";
 let apiURL = "https://api.gutti009.bet";
@@ -14,7 +14,7 @@ let house = 0; // HoseEdge
 //PRODUCTION
 // if (!developer) {
 //   apiURL = "https://";
-//   postgresDB = "postgres://postgres:postgres@127.0.0.1:5432/postgres";
+//   postgresDB = "postgres://postgres:postgres@85.121.176.58:5432/postgres";
 //   mongoDB = "mongodb://localhost:27017";
 // }
 
