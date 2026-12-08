@@ -1,24 +1,17 @@
 const axios = require("axios");
 const pg = require("./General/Model");
-const { checkFloridaWinningLimit, isUserSelfExcluded } = require("./services/complianceService");
-const { processGameplayWager } = require("./services/playthroughService");
 const { processValidReferral } = require("./processValidReferral");
 
 /**
  * OroPlay Integration API Configuration
- * Supports Dual-Currency (GC - Gold Coins, SC - Sweeps Coins)
+ * Single-Currency (BDT - Bangladeshi Taka, stored in credits.inr)
  */
 const API_URL = process.env.OROPLAY_API_URL || "https://bs.sxvwlkohlv.com/api/v2";
+const CURRENCY_CODE = process.env.CURRENCY_CODE || "BDT";
 
 const credentials = {
-  GC: {
-    clientId: process.env.OROPLAY_GC_CLIENT_ID || "treasurevaultarcade-gc",
-    clientSecret: process.env.OROPLAY_GC_CLIENT_SECRET || "uKDQ7QSySFczy7LrlaLDeo0Z71HqJdeL",
-  },
-  SC: {
-    clientId: process.env.OROPLAY_SC_CLIENT_ID || "treasurevaultarcade-sc",
-    clientSecret: process.env.OROPLAY_SC_CLIENT_SECRET || "kFNxLHiMMbCZzfvnecuPt3KrL8y72Dn6",
-  },
+  clientId: process.env.OROPLAY_CLIENT_ID || process.env.OROPLAY_GC_CLIENT_ID || "treasurevaultarcade-gc",
+  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "uKDQ7QSySFczy7LrlaLDeo0Z71HqJdeL",
 };
 
 /**
@@ -47,31 +40,25 @@ const ERROR_CODES = {
  * Rate limit policy: max 5 requests per 30 seconds for token generation.
  * Caching avoids unnecessary token generation calls.
  */
-const tokenCache = {
-  GC: { token: null, expiration: 0 },
-  SC: { token: null, expiration: 0 },
-};
+let tokenCache = { token: null, expiration: 0 };
 
 /**
  * Helper to get Bearer token for OroPlay API
- * @param {"GC"|"SC"} currency 
  */
-async function getOroPlayToken(currency = "GC") {
-  const curr = currency === "SC" ? "SC" : "GC";
+async function getOroPlayToken() {
   const now = Math.floor(Date.now() / 1000);
 
   // Return cached token if valid with at least 60s buffer
-  if (tokenCache[curr].token && tokenCache[curr].expiration > now + 60) {
-    return tokenCache[curr].token;
+  if (tokenCache.token && tokenCache.expiration > now + 60) {
+    return tokenCache.token;
   }
 
-  const creds = credentials[curr];
   try {
     const response = await axios.post(
       `${API_URL}/auth/createtoken`,
       {
-        clientId: creds.clientId,
-        clientSecret: creds.clientSecret,
+        clientId: credentials.clientId,
+        clientSecret: credentials.clientSecret,
       },
       {
         headers: {
@@ -83,7 +70,7 @@ async function getOroPlayToken(currency = "GC") {
     );
 
     if (response.data && response.data.token) {
-      tokenCache[curr] = {
+      tokenCache = {
         token: response.data.token,
         expiration: response.data.expiration || (now + 86400),
       };
@@ -94,7 +81,7 @@ async function getOroPlayToken(currency = "GC") {
   } catch (err) {
     const status = err.response?.status;
     const errData = err.response?.data;
-    console.error(`❌ OroPlay getOroPlayToken (${curr}) failed [HTTP ${status}]:`, errData || err.message);
+    console.error(`❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:`, errData || err.message);
     if (status === 401) {
       console.error("⚠️ Note: OroPlay requires IP whitelisting for token generation. Ensure this server IP is whitelisted in OroPlay agent dashboard.");
     }
@@ -105,7 +92,6 @@ async function getOroPlayToken(currency = "GC") {
 /**
  * Basic Auth verification for incoming Seamless Wallet callbacks from OroPlay
  * Decodes Authorization: Basic base64(clientId:clientSecret)
- * Determines currency (GC or SC) based on client credentials.
  */
 function authenticateOroPlayCallback(req) {
   const authHeader = req.headers.authorization || req.headers.Authorization;
@@ -129,17 +115,10 @@ function authenticateOroPlayCallback(req) {
     const clientSecret = decoded.substring(colonIdx + 1);
 
     if (
-      clientId === credentials.GC.clientId &&
-      clientSecret === credentials.GC.clientSecret
+      clientId === credentials.clientId &&
+      clientSecret === credentials.clientSecret
     ) {
-      return { authenticated: true, currency: "GC", clientId };
-    }
-
-    if (
-      clientId === credentials.SC.clientId &&
-      clientSecret === credentials.SC.clientSecret
-    ) {
-      return { authenticated: true, currency: "SC", clientId };
+      return { authenticated: true, currency: CURRENCY_CODE, clientId };
     }
 
     return { authenticated: false, currency: null, error: "Invalid client credentials" };
@@ -186,26 +165,24 @@ async function findUserByCode(userCode) {
 }
 
 /**
- * Helper: Get or create credits record for a user
+ * Helper: Get or create credits record for a user (BDT stored in credits.inr)
  */
 async function getUserCredits(clientOrPg, userId, forUpdate = false) {
   const query = forUpdate
-    ? "SELECT COALESCE(gc, 10000.00) AS gc, COALESCE(NULLIF(sc, 0.00), inr, 0.00) AS sc FROM credits WHERE uid = $1 FOR UPDATE"
-    : "SELECT COALESCE(gc, 10000.00) AS gc, COALESCE(NULLIF(sc, 0.00), inr, 0.00) AS sc FROM credits WHERE uid = $1";
+    ? "SELECT COALESCE(inr, 0.00) AS inr FROM credits WHERE uid = $1 FOR UPDATE"
+    : "SELECT COALESCE(inr, 0.00) AS inr FROM credits WHERE uid = $1";
 
   let res = await clientOrPg.query(query, [userId]);
   if (res.rows.length === 0) {
     await clientOrPg.query(
-      "INSERT INTO credits (uid, gc, sc, inr) VALUES ($1, 10000.00, 0.00, 0.00)",
+      "INSERT INTO credits (uid, inr) VALUES ($1, 0.00)",
       [userId]
     );
     res = await clientOrPg.query(query, [userId]);
   }
 
-  return {
-    gc: parseFloat(res.rows[0]?.gc || 0),
-    sc: parseFloat(res.rows[0]?.sc || 0),
-  };
+  const rawBalance = parseFloat(res.rows[0]?.inr || 0);
+  return Math.max(0, isNaN(rawBalance) ? 0 : rawBalance);
 }
 
 /**
@@ -231,7 +208,7 @@ const oroplayBalance = async (req, res) => {
       });
     }
 
-    const currency = req.oroplayCurrency || "GC";
+    const currency = req.oroplayCurrency || CURRENCY_CODE;
     const user = await findUserByCode(userCode);
 
     if (!user) {
@@ -243,8 +220,7 @@ const oroplayBalance = async (req, res) => {
       });
     }
 
-    const credits = await getUserCredits(pg, user.id);
-    const balance = currency === "SC" ? credits.sc : credits.gc;
+    const balance = await getUserCredits(pg, user.id);
 
     console.log(`[OroPlay Balance] userCode: ${userCode} (User ID: ${user.id}), Currency: ${currency}, Balance: ${balance.toFixed(2)}`);
 
@@ -308,7 +284,7 @@ const oroplayTransaction = async (req, res) => {
       });
     }
 
-    const currency = req.oroplayCurrency || "GC";
+    const currency = req.oroplayCurrency || CURRENCY_CODE;
     const user = await findUserByCode(userCode);
 
     if (!user) {
@@ -336,25 +312,11 @@ const oroplayTransaction = async (req, res) => {
 
     const numericAmount = Number(parseFloat(amount).toFixed(2));
 
-    // 2. Check self-exclusion if betting (negative amount and not canceled)
-    if (numericAmount < 0 && !isCanceled) {
-      const exclusion = await isUserSelfExcluded(user.id);
-      if (exclusion.isExcluded) {
-        console.warn(`❌ [OroPlay Transaction] Bet rejected: User ${user.id} is under self-exclusion.`);
-        return res.json({
-          success: false,
-          message: "User account is currently under self-exclusion.",
-          errorCode: ERROR_CODES.BAD_REQUEST,
-        });
-      }
-    }
-
-    // 3. Execute Transaction within PostgreSQL ACID transaction
+    // 2. Execute Transaction within PostgreSQL ACID transaction
     await pg.query("BEGIN");
 
     try {
-      const credits = await getUserCredits(pg, user.id, true);
-      const currentBalance = currency === "SC" ? credits.sc : credits.gc;
+      const currentBalance = await getUserCredits(pg, user.id, true);
       let newBalance = currentBalance;
 
       // CASE A: Cancellation / Refund (isCanceled === true)
@@ -364,11 +326,7 @@ const oroplayTransaction = async (req, res) => {
 
         console.log(`↩️ [OroPlay Refund] User ${user.id}: +${refundAmount} ${currency}, New: ${newBalance}`);
 
-        if (currency === "SC") {
-          await pg.query("UPDATE credits SET sc = $1, inr = $1 WHERE uid = $2", [newBalance, user.id]);
-        } else {
-          await pg.query("UPDATE credits SET gc = $1 WHERE uid = $2", [newBalance, user.id]);
-        }
+        await pg.query("UPDATE credits SET inr = $1 WHERE uid = $2", [newBalance, user.id]);
 
         // Record in bet_history
         await pg.query(
@@ -384,22 +342,6 @@ const oroplayTransaction = async (req, res) => {
             currency,
             gameCode,
             vendorCode,
-          ]
-        );
-
-        // Record in wallet_transactions ledger
-        await pg.query(
-          `INSERT INTO wallet_transactions 
-          (user_id, currency, type, amount, balance_before, balance_after, reference_id, description, status)
-          VALUES ($1, $2, 'refund', $3, $4, $5, $6, $7, 'completed')`,
-          [
-            user.id,
-            currency,
-            refundAmount,
-            currentBalance,
-            newBalance,
-            transactionCode,
-            `OroPlay Bet Canceled/Refunded in ${gameCode} (${currency})`,
           ]
         );
 
@@ -428,11 +370,7 @@ const oroplayTransaction = async (req, res) => {
         newBalance = parseFloat((currentBalance - betAmount).toFixed(2));
         console.log(`💸 [OroPlay Bet] User ${user.id}: -${betAmount} ${currency}, New: ${newBalance}`);
 
-        if (currency === "SC") {
-          await pg.query("UPDATE credits SET sc = $1, inr = $1 WHERE uid = $2", [newBalance, user.id]);
-        } else {
-          await pg.query("UPDATE credits SET gc = $1 WHERE uid = $2", [newBalance, user.id]);
-        }
+        await pg.query("UPDATE credits SET inr = $1 WHERE uid = $2", [newBalance, user.id]);
 
         // Record in bet_history
         await pg.query(
@@ -451,36 +389,6 @@ const oroplayTransaction = async (req, res) => {
           ]
         );
 
-        // Record in wallet_transactions ledger
-        await pg.query(
-          `INSERT INTO wallet_transactions 
-          (user_id, currency, type, amount, balance_before, balance_after, reference_id, description, status)
-          VALUES ($1, $2, 'bet', $3, $4, $5, $6, $7, 'completed')`,
-          [
-            user.id,
-            currency,
-            -betAmount,
-            currentBalance,
-            newBalance,
-            transactionCode,
-            `Wager in OroPlay ${gameCode} (${currency})`,
-          ]
-        );
-
-        // Deduct qualifying gameplay from active SC playthrough requirement
-        if (currency === "SC") {
-          try {
-            await processGameplayWager({
-              client: pg,
-              userId: user.id,
-              wagerAmount: betAmount,
-              betReferenceId: transactionCode,
-            });
-          } catch (ptErr) {
-            console.warn("[OroPlay Playthrough] Deduction non-fatal error:", ptErr.message);
-          }
-        }
-
         // Update user stats
         await pg.query(
           `UPDATE users 
@@ -495,28 +403,12 @@ const oroplayTransaction = async (req, res) => {
       }
       // CASE C: Win / Credit (amount > 0)
       else if (numericAmount > 0) {
-        let winAmount = numericAmount;
-
-        // Enforce Florida Winning Limit ($4,999.99 per win in SC)
-        let flCheck = { limitApplied: false, originalAmount: winAmount, finalAmount: winAmount };
-        if (currency === "SC") {
-          flCheck = await checkFloridaWinningLimit({
-            playerId: user.id,
-            currency: "SC",
-            winAmount: winAmount,
-            transactionId: transactionCode,
-          });
-          winAmount = flCheck.finalAmount;
-        }
+        const winAmount = numericAmount;
 
         newBalance = parseFloat((currentBalance + winAmount).toFixed(2));
-        console.log(`➕ [OroPlay Win] User ${user.id}: +${winAmount} ${currency} (Orig: ${numericAmount}), New: ${newBalance}`);
+        console.log(`➕ [OroPlay Win] User ${user.id}: +${winAmount} ${currency}, New: ${newBalance}`);
 
-        if (currency === "SC") {
-          await pg.query("UPDATE credits SET sc = $1, inr = $1 WHERE uid = $2", [newBalance, user.id]);
-        } else {
-          await pg.query("UPDATE credits SET gc = $1 WHERE uid = $2", [newBalance, user.id]);
-        }
+        await pg.query("UPDATE credits SET inr = $1 WHERE uid = $2", [newBalance, user.id]);
 
         // Update previous round bet or insert win entry
         if (roundId) {
@@ -541,26 +433,6 @@ const oroplayTransaction = async (req, res) => {
             currency,
             gameCode,
             vendorCode,
-          ]
-        );
-
-        const txDesc = flCheck.limitApplied
-          ? `Game win payout (${currency}) in ${gameCode} - Florida Limit applied: capped from ${flCheck.originalAmount.toFixed(2)} to ${winAmount.toFixed(2)} SC`
-          : `Game win payout (${currency}) in ${gameCode}`;
-
-        // Record in wallet_transactions ledger
-        await pg.query(
-          `INSERT INTO wallet_transactions 
-          (user_id, currency, type, amount, balance_before, balance_after, reference_id, description, status)
-          VALUES ($1, $2, 'win', $3, $4, $5, $6, $7, 'completed')`,
-          [
-            user.id,
-            currency,
-            winAmount,
-            currentBalance,
-            newBalance,
-            transactionCode,
-            txDesc,
           ]
         );
 
@@ -623,7 +495,7 @@ const oroplayBatchTransactions = async (req, res) => {
       });
     }
 
-    const currency = req.oroplayCurrency || "GC";
+    const currency = req.oroplayCurrency || CURRENCY_CODE;
     const user = await findUserByCode(userCode);
 
     if (!user) {
@@ -637,8 +509,8 @@ const oroplayBatchTransactions = async (req, res) => {
     await pg.query("BEGIN");
 
     try {
-      const credits = await getUserCredits(pg, user.id, true);
-      let currentBalance = currency === "SC" ? credits.sc : credits.gc;
+      let currentBalance = await getUserCredits(pg, user.id, true);
+      let hasBet = false;
 
       for (const tx of transactions) {
         const {
@@ -675,6 +547,11 @@ const oroplayBatchTransactions = async (req, res) => {
              VALUES ($1, $2, $3, 0, $4, $5, $6, $7, $8)`,
             [user.id, gameCode, roundId || transactionCode, refundAmount, transactionCode, currency, gameCode, vendorCode]
           );
+
+          await pg.query(
+            `UPDATE users SET total_lose_amount = COALESCE(total_lose_amount, 0) - $1 WHERE id = $2`,
+            [refundAmount, user.id]
+          );
         } else if (numericAmount < 0) {
           const betAmount = Math.abs(numericAmount);
           if (currentBalance < betAmount) {
@@ -686,6 +563,7 @@ const oroplayBatchTransactions = async (req, res) => {
             });
           }
 
+          hasBet = true;
           currentBalance = parseFloat((currentBalance - betAmount).toFixed(2));
 
           await pg.query(
@@ -694,28 +572,12 @@ const oroplayBatchTransactions = async (req, res) => {
             [user.id, gameCode, roundId || transactionCode, betAmount, transactionCode, currency, gameCode, vendorCode]
           );
 
-          if (currency === "SC") {
-            try {
-              await processGameplayWager({
-                client: pg,
-                userId: user.id,
-                wagerAmount: betAmount,
-                betReferenceId: transactionCode,
-              });
-            } catch (e) { }
-          }
+          await pg.query(
+            `UPDATE users SET total_bet_amount = COALESCE(total_bet_amount, 0) + $1, total_lose_amount = COALESCE(total_lose_amount, 0) + $1 WHERE id = $2`,
+            [betAmount, user.id]
+          );
         } else if (numericAmount > 0) {
-          let winAmount = numericAmount;
-          if (currency === "SC") {
-            const fl = await checkFloridaWinningLimit({
-              playerId: user.id,
-              currency: "SC",
-              winAmount,
-              transactionId: transactionCode,
-            });
-            winAmount = fl.finalAmount;
-          }
-
+          const winAmount = numericAmount;
           currentBalance = parseFloat((currentBalance + winAmount).toFixed(2));
 
           await pg.query(
@@ -723,15 +585,20 @@ const oroplayBatchTransactions = async (req, res) => {
              VALUES ($1, $2, $3, 0, $4, $5, $6, $7, $8)`,
             [user.id, gameCode, roundId || transactionCode, winAmount, transactionCode, currency, gameCode, vendorCode]
           );
+
+          await pg.query(
+            `UPDATE users SET total_win_amount = COALESCE(total_win_amount, 0) + $1, total_lose_amount = COALESCE(total_lose_amount, 0) - $1 WHERE id = $2`,
+            [winAmount, user.id]
+          );
         }
       }
 
-      // Persist final balance
-      if (currency === "SC") {
-        await pg.query("UPDATE credits SET sc = $1, inr = $1 WHERE uid = $2", [currentBalance, user.id]);
-      } else {
-        await pg.query("UPDATE credits SET gc = $1 WHERE uid = $2", [currentBalance, user.id]);
+      if (hasBet) {
+        await processValidReferral(user.id);
       }
+
+      // Persist final BDT balance
+      await pg.query("UPDATE credits SET inr = $1 WHERE uid = $2", [currentBalance, user.id]);
 
       await pg.query("COMMIT");
 
@@ -773,29 +640,19 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
     const user = userQuery.rows[0];
     if (!user) return res.status(404).json({ error: "User not found" });
 
-    // Check self-exclusion compliance
-    const exclusion = await isUserSelfExcluded(uid);
-    if (exclusion.isExcluded) {
+    // Check blocked status (matching GumiSoftApi.js)
+    if (user.is_blocked) {
       return res.status(403).json({
-        error: `Your account is currently under self-exclusion until ${exclusion.until.toLocaleString()}. Access to games is restricted.`,
-        is_self_excluded: true,
+        code: 1,
+        msg: `Your account has been blocked. Reason: ${user.block_reason || "Contact support."}`,
+        error: `Your account has been blocked. Reason: ${user.block_reason || "Contact support."}`,
       });
     }
 
-    // Determine requested currency: GC or SC
-    const requestedCurrency = req.body.currency
-      ? String(req.body.currency).trim().toUpperCase()
-      : (user.active_currency || "GC");
-    const activeCurrency = ["GC", "SC"].includes(requestedCurrency) ? requestedCurrency : "GC";
+    const activeCurrency = CURRENCY_CODE;
 
-    // Persist active currency preference on user profile
-    if (user.active_currency !== activeCurrency) {
-      await pg.query("UPDATE users SET active_currency = $1 WHERE id = $2", [activeCurrency, uid]);
-    }
-
-    // Check current balance
-    const credits = await getUserCredits(pg, uid);
-    const currentBalance = activeCurrency === "SC" ? credits.sc : credits.gc;
+    // Check current BDT balance (credits.inr)
+    const currentBalance = await getUserCredits(pg, uid);
 
     if (currentBalance <= 0) {
       return res.status(400).json({
@@ -828,14 +685,14 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
       gameCode = gameCode.replace("AG_PRAGMATIC_", "");
     }
 
-    const token = await getOroPlayToken(activeCurrency);
+    const token = await getOroPlayToken();
 
     const launchPayload = {
       vendorCode: vendorCode || "slot-pragmatic",
       gameCode: gameCode,
       userCode: String(user.id),
       language: req.body.language || "en",
-      lobbyUrl: req.body.lobbyUrl || "https://treasurevaultarcade.com",
+      lobbyUrl: req.body.lobbyUrl || process.env.FRONTEND_URL || "https://gutti009.bet",
       theme: req.body.theme || 1,
     };
 
@@ -894,7 +751,7 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
  */
 const getVendorsListOroPlay = async (req, res) => {
   try {
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.get(`${API_URL}/vendors/list`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -913,7 +770,7 @@ const getGamesListOroPlay = async (req, res) => {
     const vendorCode = req.query.vendorCode || req.body.vendorCode;
     const language = req.query.language || req.body.language || "en";
 
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/games/list`,
       { vendorCode, language },
@@ -932,7 +789,7 @@ const getGamesListOroPlay = async (req, res) => {
 const getGameDetailOroPlay = async (req, res) => {
   try {
     const { vendorCode, gameCode } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/game/detail`,
       { vendorCode, gameCode },
@@ -950,7 +807,7 @@ const getGameDetailOroPlay = async (req, res) => {
  */
 const getAllCategoriesWithGamesOroPlay = async (req, res) => {
   try {
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const vendorRes = await axios.get(`${API_URL}/vendors/list`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -992,7 +849,7 @@ const getAllCategoriesWithGamesOroPlay = async (req, res) => {
 const getBettingHistoryByIdOroPlay = async (req, res) => {
   try {
     const { id } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/betting/history/by-id`,
       { id: parseInt(id, 10) },
@@ -1010,7 +867,7 @@ const getBettingHistoryByIdOroPlay = async (req, res) => {
 const getBettingHistoryByDateOroPlay = async (req, res) => {
   try {
     const { startDate, limit = 100 } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/betting/history/by-date-v2`,
       { startDate, limit: Math.min(limit, 5000) },
@@ -1028,7 +885,7 @@ const getBettingHistoryByDateOroPlay = async (req, res) => {
 const getBettingDetailPageUrlOroPlay = async (req, res) => {
   try {
     const { id, language = "en" } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/betting/history/detail`,
       { id: parseInt(id, 10), language },
@@ -1045,8 +902,8 @@ const getBettingDetailPageUrlOroPlay = async (req, res) => {
  */
 const getAgentBalanceOroPlay = async (req, res) => {
   try {
-    const currency = req.query.currency === "SC" ? "SC" : "GC";
-    const token = await getOroPlayToken(currency);
+    const currency = CURRENCY_CODE;
+    const token = await getOroPlayToken();
     const response = await axios.get(`${API_URL}/agent/balance`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -1065,7 +922,7 @@ const getAgentBalanceOroPlay = async (req, res) => {
 const setUserRtpOroPlay = async (req, res) => {
   try {
     const { vendorCode, userCode, rtp } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/game/user/set-rtp`,
       { vendorCode, userCode: String(userCode), rtp: parseInt(rtp, 10) },
@@ -1080,7 +937,7 @@ const setUserRtpOroPlay = async (req, res) => {
 const getUserRtpOroPlay = async (req, res) => {
   try {
     const { vendorCode, userCode } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/game/user/get-rtp`,
       { vendorCode, userCode: String(userCode) },
@@ -1095,7 +952,7 @@ const getUserRtpOroPlay = async (req, res) => {
 const resetUsersRtpOroPlay = async (req, res) => {
   try {
     const { vendorCode, rtp } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/game/users/reset-rtp`,
       { vendorCode, rtp: parseInt(rtp, 10) },
@@ -1110,7 +967,7 @@ const resetUsersRtpOroPlay = async (req, res) => {
 const setUsersRtpBulkOroPlay = async (req, res) => {
   try {
     const { vendorCode, data } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/game/users/batch-rtp`,
       { vendorCode, data },
@@ -1127,7 +984,7 @@ const setUsersRtpBulkOroPlay = async (req, res) => {
  */
 const getActiveUsersOroPlay = async (req, res) => {
   try {
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.get(`${API_URL}/call/active-users`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -1140,7 +997,7 @@ const getActiveUsersOroPlay = async (req, res) => {
 const sendCallOroPlay = async (req, res) => {
   try {
     const { vendorCode, gameCode, userCode, amount, type } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/call/send`,
       { vendorCode, gameCode, userCode: String(userCode), amount: parseFloat(amount), type: parseInt(type, 10) },
@@ -1155,7 +1012,7 @@ const sendCallOroPlay = async (req, res) => {
 const cancelCallOroPlay = async (req, res) => {
   try {
     const { vendorCode, gameCode, userCode, callId } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/call/cancel`,
       { vendorCode, gameCode, userCode: String(userCode), callId: parseInt(callId, 10) },
@@ -1170,7 +1027,7 @@ const cancelCallOroPlay = async (req, res) => {
 const getCallHistoriesOroPlay = async (req, res) => {
   try {
     const { pageIndex = "1", pageSize = "100" } = req.body;
-    const token = await getOroPlayToken("GC");
+    const token = await getOroPlayToken();
     const response = await axios.post(
       `${API_URL}/call/histories`,
       { pageIndex: String(pageIndex), pageSize: String(pageSize) },
