@@ -47,6 +47,7 @@ const {
 const verifyToken = require("./middleware/auth");
 const { getGameLaunchUrl, huidiCallback } = require("./GumiSoftApi");
 const { processValidReferral } = require("./processValidReferral");
+const { oroplayBalance, oroplayTransaction, oroplayBatchTransactions, getGameLaunchUrlOroPlay, getVendorsListOroPlay, getGamesListOroPlay, getGameDetailOroPlay, getAllCategoriesWithGamesOroPlay, getBettingHistoryByIdOroPlay, getBettingHistoryByDateOroPlay, getBettingDetailPageUrlOroPlay, getAgentBalanceOroPlay, setUserRtpOroPlay, getUserRtpOroPlay, resetUsersRtpOroPlay, setUsersRtpBulkOroPlay, getActiveUsersOroPlay, sendCallOroPlay, cancelCallOroPlay, getCallHistoriesOroPlay } = require("./OroPlayGame");
 
 if (!config.developer && cluster.isMaster) {
   console.log(`Number of CPUs is ${totalCPUs}`);
@@ -4382,6 +4383,45 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   pg.query("UPDATE credits SET inr = 0 WHERE inr < 0; UPDATE credits SET usdt = 0 WHERE usdt < 0;").catch(err => {
     console.error("Error sanitizing negative balances on startup:", err);
   });
+
+
+  // ================= OroPlay Seamless Wallet Endpoints =================
+  // Standard routes specified by OroPlay API v1.1.3 (Section 3)
+  server.post("/api/balance", oroplayAuthMiddleware, oroplayBalance);
+  server.post("/api/transaction", oroplayAuthMiddleware, oroplayTransaction);
+  server.post("/api/batch-transactions", oroplayAuthMiddleware, oroplayBatchTransactions);
+
+  // Namespaced aliases for OroPlay Seamless Wallet callbacks
+  server.post("/api/oroplay/balance", oroplayAuthMiddleware, oroplayBalance);
+  server.post("/api/oroplay/transaction", oroplayAuthMiddleware, oroplayTransaction);
+  server.post("/api/oroplay/batch-transactions", oroplayAuthMiddleware, oroplayBatchTransactions);
+  server.post("/oroplay/wallet/balance", oroplayAuthMiddleware, oroplayBalance);
+  server.post("/oroplay/wallet/transaction", oroplayAuthMiddleware, oroplayTransaction);
+  server.post("/oroplay/wallet/batch-transactions", oroplayAuthMiddleware, oroplayBatchTransactions);
+
+  // OroPlay Game Launch and Management APIs (Section 2)
+  server.post("/getGameLaunchUrlOroPlay", verifyToken, getGameLaunchUrlOroPlay);
+  server.get("/getVendorsListOroPlay", getVendorsListOroPlay);
+  server.get("/getGamesListOroPlay", getGamesListOroPlay);
+  server.post("/getGamesListOroPlay", getGamesListOroPlay);
+  server.post("/getGameDetailOroPlay", getGameDetailOroPlay);
+  server.get("/getAllCategoriesWithGamesOroPlay", getAllCategoriesWithGamesOroPlay);
+  server.post("/getBettingHistoryByIdOroPlay", getBettingHistoryByIdOroPlay);
+  server.post("/getBettingHistoryByDateOroPlay", getBettingHistoryByDateOroPlay);
+  server.post("/getBettingDetailPageUrlOroPlay", getBettingDetailPageUrlOroPlay);
+  server.get("/getAgentBalanceOroPlay", getAgentBalanceOroPlay);
+
+  // RTP Management
+  server.post("/setUserRtpOroPlay", setUserRtpOroPlay);
+  server.post("/getUserRtpOroPlay", getUserRtpOroPlay);
+  server.post("/resetUsersRtpOroPlay", resetUsersRtpOroPlay);
+  server.post("/setUsersRtpBulkOroPlay", setUsersRtpBulkOroPlay);
+
+  // Call Features
+  server.get("/getActiveUsersOroPlay", getActiveUsersOroPlay);
+  server.post("/sendCallOroPlay", sendCallOroPlay);
+  server.post("/cancelCallOroPlay", cancelCallOroPlay);
+  server.post("/getCallHistoriesOroPlay", getCallHistoriesOroPlay);
 
   /**
    * Start App
