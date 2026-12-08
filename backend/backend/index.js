@@ -47,7 +47,7 @@ const {
 const verifyToken = require("./middleware/auth");
 const { getGameLaunchUrl, huidiCallback } = require("./GumiSoftApi");
 const { processValidReferral } = require("./processValidReferral");
-const { oroplayBalance, oroplayTransaction, oroplayBatchTransactions, getGameLaunchUrlOroPlay, getVendorsListOroPlay, getGamesListOroPlay, getGameDetailOroPlay, getAllCategoriesWithGamesOroPlay, getBettingHistoryByIdOroPlay, getBettingHistoryByDateOroPlay, getBettingDetailPageUrlOroPlay, getAgentBalanceOroPlay, setUserRtpOroPlay, getUserRtpOroPlay, resetUsersRtpOroPlay, setUsersRtpBulkOroPlay, getActiveUsersOroPlay, sendCallOroPlay, cancelCallOroPlay, getCallHistoriesOroPlay } = require("./OroPlayGame");
+const { oroplayBalance, oroplayTransaction, oroplayBatchTransactions, getGameLaunchUrlOroPlay, getVendorsListOroPlay, getGamesListOroPlay, getGameDetailOroPlay, getAllCategoriesWithGamesOroPlay, getBettingHistoryByIdOroPlay, getBettingHistoryByDateOroPlay, getBettingDetailPageUrlOroPlay, getAgentBalanceOroPlay, setUserRtpOroPlay, getUserRtpOroPlay, resetUsersRtpOroPlay, setUsersRtpBulkOroPlay, getActiveUsersOroPlay, sendCallOroPlay, cancelCallOroPlay, getCallHistoriesOroPlay, oroplayAuthMiddleware } = require("./OroPlayGame");
 
 if (!config.developer && cluster.isMaster) {
   console.log(`Number of CPUs is ${totalCPUs}`);
