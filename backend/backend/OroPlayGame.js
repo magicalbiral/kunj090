@@ -79,6 +79,7 @@ async function getOroPlayToken() {
 
     throw new Error("Invalid token response from OroPlay");
   } catch (err) {
+    console.log(err)
     const status = err.response?.status;
     const errData = err.response?.data;
     console.error(`❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:`, errData || err.message);
@@ -755,6 +756,7 @@ const getVendorsListOroPlay = async (req, res) => {
     const response = await axios.get(`${API_URL}/vendors/list`, {
       headers: { Authorization: `Bearer ${token}` },
     });
+    console.log(response.data)
     return res.json(response.data);
   } catch (err) {
     console.error("Error fetching vendors:", err.response?.data || err.message);
