@@ -655,14 +655,6 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
     // Check current BDT balance (credits.inr)
     const currentBalance = await getUserCredits(pg, uid);
 
-    if (currentBalance <= 0) {
-      return res.status(400).json({
-        error: `Insufficient ${activeCurrency} balance. Current balance is 0.00 ${activeCurrency}.`,
-        currency: activeCurrency,
-        balance: currentBalance,
-      });
-    }
-
     // Resolve vendorCode and gameCode
     let vendorCode = req.body.vendorCode;
     let gameCode = req.body.gameCode;
