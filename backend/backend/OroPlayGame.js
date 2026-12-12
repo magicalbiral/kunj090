@@ -10,8 +10,8 @@ const API_URL = process.env.OROPLAY_API_URL || "https://bs.sxvwlkohlv.com/api/v2
 const CURRENCY_CODE = process.env.CURRENCY_CODE || "BDT";
 
 const credentials = {
-  clientId: process.env.OROPLAY_CLIENT_ID || process.env.OROPLAY_GC_CLIENT_ID || "treasurevaultarcade-gc",
-  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "uKDQ7QSySFczy7LrlaLDeo0Z71HqJdeL",
+  clientId: process.env.OROPLAY_CLIENT_ID || process.env.OROPLAY_GC_CLIENT_ID || "stg-BDT-Gutti009bet",
+  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "Gutti009bet@123124234",
 };
 
 /**
@@ -461,7 +461,7 @@ const oroplayTransaction = async (req, res) => {
         errorCode: ERROR_CODES.NO_ERROR,
       });
     } catch (txErr) {
-      try { await pg.query("ROLLBACK"); } catch (rbErr) {}
+      try { await pg.query("ROLLBACK"); } catch (rbErr) { }
       throw txErr;
     }
   } catch (err) {
@@ -608,7 +608,7 @@ const oroplayBatchTransactions = async (req, res) => {
         errorCode: ERROR_CODES.NO_ERROR,
       });
     } catch (bErr) {
-      try { await pg.query("ROLLBACK"); } catch (rbErr) {}
+      try { await pg.query("ROLLBACK"); } catch (rbErr) { }
       throw bErr;
     }
   } catch (err) {
