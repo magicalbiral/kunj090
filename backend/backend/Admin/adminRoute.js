@@ -1,5 +1,5 @@
 const express = require('express');
-const { adminLogin, forgotPassword, changePassword, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, toggleStaffStatus, resetStaffPassword, deleteStaff, handoverPrimaryAdmin, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue } = require('./adminController');
+const { adminLogin, forgotPassword, changePassword, changeEmail, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, toggleStaffStatus, resetStaffPassword, deleteStaff, handoverPrimaryAdmin, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue } = require('./adminController');
 const authenticateAdmin = require('./middleware');
 const { requireMainAdmin } = authenticateAdmin;
 
@@ -22,6 +22,7 @@ router.post('/login', adminLogin );
 router.post('/forgotpasswrod', forgotPassword );
 
 router.post('/changepassword', changePassword );
+router.post('/change-email', authenticateAdmin, changeEmail );
 
 router.get('/profile', authenticateAdmin, profile );
 

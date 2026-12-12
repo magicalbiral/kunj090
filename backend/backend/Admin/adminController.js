@@ -198,6 +198,59 @@ const changePassword = async (req, res) => {
   }
 };
 
+/**
+ * Updates the logged-in admin's login email after verifying their current password.
+ */
+const changeEmail = async (req, res) => {
+  try {
+    const { newEmail, currentPassword } = req.body;
+    const adminId = req.admin?.id;
+
+    if (!adminId || !newEmail || !currentPassword) {
+      return res.status(400).json({
+        status: false,
+        message: 'New email and current password are required.',
+      });
+    }
+
+    const trimmedEmail = String(newEmail).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      return res.status(400).json({ status: false, message: 'Please enter a valid email address.' });
+    }
+
+    const adminRes = await pg.query('SELECT id, email, password FROM admin WHERE id = $1', [adminId]);
+    if (adminRes.rowCount === 0) {
+      return res.status(404).json({ status: false, message: 'Admin not found.' });
+    }
+
+    const isPasswordValid = await bcrypt.compare(currentPassword, adminRes.rows[0].password);
+    if (!isPasswordValid) {
+      return res.status(401).json({ status: false, message: 'Current password is incorrect.' });
+    }
+
+    const duplicate = await pg.query(
+      'SELECT id FROM admin WHERE LOWER(email) = $1 AND id <> $2',
+      [trimmedEmail, adminId]
+    );
+    if (duplicate.rowCount > 0) {
+      return res.status(400).json({ status: false, message: 'That email is already used by another account.' });
+    }
+
+    await pg.query(
+      'UPDATE admin SET email = $1, token = NULL, updated_at = NOW() WHERE id = $2',
+      [trimmedEmail, adminId]
+    );
+
+    return res.status(200).json({
+      status: true,
+      message: 'Email updated successfully. Please log in with your new email.',
+    });
+  } catch (error) {
+    console.error('Error during email change:', error);
+    return res.status(500).json({ status: false, message: 'Internal server error.' });
+  }
+};
+
 const adminList = async (req, res) => {
   try {
     const query = `
@@ -1780,6 +1833,7 @@ module.exports = {
   createAdmin,
   forgotPassword,
   changePassword,
+  changeEmail,
 
   createDepositBonus,
   getDepositBonus,
