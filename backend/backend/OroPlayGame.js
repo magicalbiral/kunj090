@@ -11,7 +11,7 @@ const CURRENCY_CODE = process.env.CURRENCY_CODE || "BDT";
 
 const credentials = {
   clientId: process.env.OROPLAY_CLIENT_ID || process.env.OROPLAY_GC_CLIENT_ID || "stg-BDT-Gutti009bet",
-  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "Gutti009bet@123124234",
+  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "4SBLfGQLgRQm6w2v5FIRzgjK3UOI1Nac",
 };
 
 /**
