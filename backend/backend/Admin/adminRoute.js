@@ -1,16 +1,21 @@
 const express = require('express');
-const { adminLogin, forgotPassword, changePassword, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue } = require('./adminController');
+const { adminLogin, forgotPassword, changePassword, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, toggleStaffStatus, resetStaffPassword, deleteStaff, handoverPrimaryAdmin, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue } = require('./adminController');
 const authenticateAdmin = require('./middleware');
+const { requireMainAdmin } = authenticateAdmin;
 
 const router = express.Router();
 
 
-router.post('/create', createAdmin );
-router.get('/list', authenticateAdmin, adminList );
+router.post('/create', authenticateAdmin, requireMainAdmin, createAdmin );
+router.get('/list', authenticateAdmin, requireMainAdmin, adminList );
+router.patch('/staff/:id/status', authenticateAdmin, requireMainAdmin, toggleStaffStatus );
+router.patch('/staff/:id/password', authenticateAdmin, requireMainAdmin, resetStaffPassword );
+router.delete('/staff/:id', authenticateAdmin, requireMainAdmin, deleteStaff );
+router.post('/handover-primary', authenticateAdmin, requireMainAdmin, handoverPrimaryAdmin );
 router.get('/profile', authenticateAdmin, profile );
 
 
-router.post('/register', createAdmin );
+router.post('/register', authenticateAdmin, requireMainAdmin, createAdmin );
 
 router.post('/login', adminLogin );
 

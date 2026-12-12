@@ -82,34 +82,39 @@ const createAdmin = async (req, res) => {
     // Validate required fields
     if (!username || !email || !password) {
       return res.status(400).json({
+        status: false,
         message: 'Username, email, and password are required.',
       });
     }
 
+    const allowedRoles = ['admin', 'subadmin', 'staff'];
+    const targetRole = allowedRoles.includes(role) ? role : 'staff';
+
     // Check if email already exists
-    const emailExists = await pg.query('SELECT email FROM admin WHERE email = $1', [email]);
+    const emailExists = await pg.query('SELECT id FROM admin WHERE LOWER(email) = LOWER($1)', [email.trim()]);
     if (emailExists.rows.length > 0) {
-      return res.status(400).json({ message: 'Email already exists.' });
+      return res.status(400).json({ status: false, message: 'Email already exists.' });
     }
 
     // Hash the password before storing
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Insert new admin into the database
+    // Insert new admin/staff into the database
     const result = await pg.query(
-      `INSERT INTO admin (username, email, password, role, created_at, updated_at) 
-       VALUES ($1, $2, $3, $4, NOW(), NOW()) RETURNING id, username, email, role, created_at`,
-      [username, email, hashedPassword, role || 'admin']
+      `INSERT INTO admin (username, email, password, role, is_active, created_at, updated_at) 
+       VALUES ($1, $2, $3, $4, TRUE, NOW(), NOW())
+       RETURNING id, username, email, role, is_active, created_at`,
+      [username.trim(), email.trim(), hashedPassword, targetRole]
     );
 
-    // Respond with the newly created admin (excluding sensitive fields)
     return res.status(201).json({
-      message: 'Admin created successfully.',
+      status: true,
+      message: `${targetRole === 'admin' ? 'Admin' : 'Staff / Sub-Admin'} account created successfully.`,
       data: result.rows[0],
     });
   } catch (error) {
     console.error('Error during admin creation:', error);
-    return res.status(500).json({ message: 'Internal server error.' });
+    return res.status(500).json({ status: false, message: 'Internal server error.' });
   }
 };
 
@@ -195,13 +200,190 @@ const changePassword = async (req, res) => {
 
 const adminList = async (req, res) => {
   try {
-    const query = `SELECT * FROM admin;`;
+    const query = `
+      SELECT id, username, email, role, is_active, created_at, updated_at
+      FROM admin
+      ORDER BY id ASC;
+    `;
     const result = await pg.query(query);
 
-    return res.status(200).json({ status: false, message: 'Admin fetched successfully.', data: result.rows });
+    return res.status(200).json({
+      status: true,
+      message: 'Admin list fetched successfully.',
+      data: result.rows,
+    });
   } catch (error) {
-    console.error('Error fetching state:', error);
+    console.error('Error fetching admin list:', error);
     return res.status(500).json({ status: false, message: 'Internal server error.' });
+  }
+};
+
+/**
+ * Enable or disable a Sub-Admin / Staff account.
+ * Disabling clears the stored session token immediately.
+ */
+const toggleStaffStatus = async (req, res) => {
+  try {
+    const targetId = parseInt(req.params.id, 10);
+    if (isNaN(targetId)) {
+      return res.status(400).json({ status: false, message: 'Invalid account ID.' });
+    }
+    if (targetId === req.admin.id || targetId === 1) {
+      return res.status(400).json({ status: false, message: 'Cannot disable the primary admin or your own account.' });
+    }
+
+    const { is_active } = req.body;
+    const nextStatus = Boolean(is_active);
+
+    const result = await pg.query(
+      `UPDATE admin
+       SET is_active = $1,
+           token = CASE WHEN $1 = FALSE THEN NULL ELSE token END,
+           updated_at = NOW()
+       WHERE id = $2
+       RETURNING id, username, email, role, is_active`,
+      [nextStatus, targetId]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ status: false, message: 'Account not found.' });
+    }
+
+    return res.status(200).json({
+      status: true,
+      message: `Account ${nextStatus ? 'enabled' : 'disabled'} successfully.`,
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error('Error toggling staff status:', error);
+    return res.status(500).json({ status: false, message: 'Internal server error.' });
+  }
+};
+
+/**
+ * Reset password for a Sub-Admin / Staff account.
+ */
+const resetStaffPassword = async (req, res) => {
+  try {
+    const targetId = parseInt(req.params.id, 10);
+    const { newPassword } = req.body;
+
+    if (isNaN(targetId) || !newPassword || newPassword.length < 6) {
+      return res.status(400).json({
+        status: false,
+        message: 'Valid account ID and password (min 6 characters) are required.',
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    const result = await pg.query(
+      `UPDATE admin
+       SET password = $1, token = NULL, updated_at = NOW()
+       WHERE id = $2
+       RETURNING id, username, email, role`,
+      [hashedPassword, targetId]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ status: false, message: 'Account not found.' });
+    }
+
+    return res.status(200).json({
+      status: true,
+      message: 'Password reset successfully.',
+      data: result.rows[0],
+    });
+  } catch (error) {
+    console.error('Error resetting staff password:', error);
+    return res.status(500).json({ status: false, message: 'Internal server error.' });
+  }
+};
+
+/**
+ * Delete a Sub-Admin / Staff account.
+ */
+const deleteStaff = async (req, res) => {
+  try {
+    const targetId = parseInt(req.params.id, 10);
+    if (isNaN(targetId)) {
+      return res.status(400).json({ status: false, message: 'Invalid account ID.' });
+    }
+    if (targetId === req.admin.id || targetId === 1) {
+      return res.status(400).json({ status: false, message: 'Cannot delete the primary admin or your own account.' });
+    }
+
+    const result = await pg.query('DELETE FROM admin WHERE id = $1 RETURNING id, email', [targetId]);
+    if (result.rowCount === 0) {
+      return res.status(404).json({ status: false, message: 'Account not found.' });
+    }
+
+    return res.status(200).json({
+      status: true,
+      message: 'Staff account deleted successfully.',
+    });
+  } catch (error) {
+    console.error('Error deleting staff account:', error);
+    return res.status(500).json({ status: false, message: 'Internal server error.' });
+  }
+};
+
+/**
+ * Transfer the logged-in Main Admin's credentials to Admin ID #1
+ * and remove the old duplicate/developer account so only the owner holds ID #1.
+ */
+const handoverPrimaryAdmin = async (req, res) => {
+  try {
+    const currentAdmin = req.admin;
+    if (!currentAdmin || currentAdmin.role !== 'admin') {
+      return res.status(403).json({ status: false, message: 'Only a Main Admin can perform primary handover.' });
+    }
+    if (currentAdmin.id === 1) {
+      return res.status(400).json({ status: false, message: 'You are already Admin ID #1.' });
+    }
+
+    await pg.query('BEGIN');
+    try {
+      // Remove current admin's duplicate row first to avoid UNIQUE(email) conflicts on id=1
+      await pg.query('DELETE FROM admin WHERE id = $1', [currentAdmin.id]);
+
+      const existingPrimary = await pg.query('SELECT id FROM admin WHERE id = 1');
+      if (existingPrimary.rowCount > 0) {
+        await pg.query(
+          `UPDATE admin
+           SET username = $1,
+               email = $2,
+               password = $3,
+               role = 'admin',
+               is_active = TRUE,
+               token = NULL,
+               updated_at = NOW()
+           WHERE id = 1`,
+          [currentAdmin.username, currentAdmin.email, currentAdmin.password]
+        );
+      } else {
+        await pg.query(
+          `INSERT INTO admin (id, username, email, password, role, is_active, created_at, updated_at)
+           VALUES (1, $1, $2, $3, 'admin', TRUE, NOW(), NOW())`,
+          [currentAdmin.username, currentAdmin.email, currentAdmin.password]
+        );
+      }
+
+      // Reset sequence so future staff accounts continue cleanly after max(id)
+      await pg.query(`SELECT setval(pg_get_serial_sequence('admin', 'id'), COALESCE((SELECT MAX(id) FROM admin), 1))`);
+
+      await pg.query('COMMIT');
+    } catch (txErr) {
+      await pg.query('ROLLBACK');
+      throw txErr;
+    }
+
+    return res.status(200).json({
+      status: true,
+      message: 'Primary Admin ID #1 handed over to your account. Please log in again.',
+    });
+  } catch (error) {
+    console.error('Error handing over primary admin:', error);
+    return res.status(500).json({ status: false, message: 'Failed to hand over primary admin.' });
   }
 };
 
@@ -1627,6 +1809,10 @@ module.exports = {
 
   profile,
   adminList,
+  toggleStaffStatus,
+  resetStaffPassword,
+  deleteStaff,
+  handoverPrimaryAdmin,
 
   adminUpdateSubAdminCredit,
 

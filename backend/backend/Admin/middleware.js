@@ -14,9 +14,9 @@ const authenticateAdmin = async (req, res, next) => {
     // Verify JWT token
     const decoded = jwt.verify(token, "98@@hhjkfsna$pebetJwtAccesstoken");
 
-    // Check if token exists in the database
+    // Check if token exists in the database and account is active
     const hashedToken = md5(token);
-    const admin = await pg.query('SELECT * FROM admin WHERE token = $1', [hashedToken]);
+    const admin = await pg.query('SELECT * FROM admin WHERE token = $1 AND is_active = TRUE', [hashedToken]);
 
     if (admin.rows.length === 0) {
       return res.status(401).json({ message: 'Invalid or expired token.' });
@@ -30,4 +30,15 @@ const authenticateAdmin = async (req, res, next) => {
   }
 };
 
+const requireMainAdmin = (req, res, next) => {
+  if (!req.admin || req.admin.role !== 'admin') {
+    return res.status(403).json({
+      status: false,
+      message: 'Access denied. Main Admin privileges required.',
+    });
+  }
+  return next();
+};
+
 module.exports = authenticateAdmin;
+module.exports.requireMainAdmin = requireMainAdmin;
