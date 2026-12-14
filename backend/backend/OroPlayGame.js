@@ -6,12 +6,12 @@ const { processValidReferral } = require("./processValidReferral");
  * OroPlay Integration API Configuration
  * Single-Currency (BDT - Bangladeshi Taka, stored in credits.inr)
  */
-const API_URL = process.env.OROPLAY_API_URL || "https://bs.sxvwlkohlv.com/api/v2";
-const CURRENCY_CODE = process.env.CURRENCY_CODE || "BDT";
+const API_URL = process.env.OROPLAY_API_URL;
+const CURRENCY_CODE = process.env.CURRENCY_CODE;
 
 const credentials = {
-  clientId: process.env.OROPLAY_CLIENT_ID || process.env.OROPLAY_GC_CLIENT_ID || "stg-BDT-Gutti009bet",
-  clientSecret: process.env.OROPLAY_CLIENT_SECRET || process.env.OROPLAY_GC_CLIENT_SECRET || "4SBLfGQLgRQm6w2v5FIRzgjK3UOI1Nac",
+  clientId: process.env.OROPLAY_CLIENT_ID,
+  clientSecret: process.env.OROPLAY_CLIENT_SECRET,
 };
 
 /**
