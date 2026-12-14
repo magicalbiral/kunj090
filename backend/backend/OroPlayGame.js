@@ -317,6 +317,7 @@ const oroplayTransaction = async (req, res) => {
 
     // 2. Execute Transaction within PostgreSQL ACID transaction
     await pg.query("BEGIN");
+    let shouldProcessReferral = false;
 
     try {
       const currentBalance = await getUserCredits(pg, user.id, true);
@@ -401,8 +402,7 @@ const oroplayTransaction = async (req, res) => {
           [betAmount, user.id]
         );
 
-        // Process referral commission if eligible
-        await processValidReferral(user.id);
+        shouldProcessReferral = true;
       }
       // CASE C: Win / Credit (amount > 0)
       else if (numericAmount > 0) {
@@ -457,6 +457,14 @@ const oroplayTransaction = async (req, res) => {
       }
 
       await pg.query("COMMIT");
+
+      if (shouldProcessReferral) {
+        try {
+          await processValidReferral(user.id);
+        } catch (refErr) {
+          console.warn("⚠️ [OroPlay Referral] Non-fatal error:", refErr.message);
+        }
+      }
 
       return res.json({
         success: true,
@@ -596,14 +604,18 @@ const oroplayBatchTransactions = async (req, res) => {
         }
       }
 
-      if (hasBet) {
-        await processValidReferral(user.id);
-      }
-
       // Persist final BDT balance
       await pg.query("UPDATE credits SET inr = $1 WHERE uid = $2", [currentBalance, user.id]);
 
       await pg.query("COMMIT");
+
+      if (hasBet) {
+        try {
+          await processValidReferral(user.id);
+        } catch (refErr) {
+          console.warn("⚠️ [OroPlay Batch Referral] Non-fatal error:", refErr.message);
+        }
+      }
 
       return res.json({
         success: true,
