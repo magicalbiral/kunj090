@@ -2396,7 +2396,7 @@ const { ensureUserIpColumns, lookupIpGeo } = require("./helpers/ipGeo");
         u.created,
         COALESCE(
           NULLIF(u.ip, ''),
-          (SELECT dl.ip_address FROM device_logins dl WHERE dl.username = u.name ORDER BY dl.created_at DESC LIMIT 1)
+          (SELECT dl.ip_address FROM device_logins dl WHERE dl.username = u.name ORDER BY dl.login_time DESC, dl.id DESC LIMIT 1)
         ) AS ip,
         u.city,
         u.country,
