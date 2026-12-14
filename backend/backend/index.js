@@ -2370,9 +2370,12 @@ if (!config.developer && cluster.isMaster) {
     }
   );
 
+const { ensureUserIpColumns, lookupIpGeo } = require("./helpers/ipGeo");
+
   server.get("/admin/user/:uid/detail", authenticateAdmin, async (req, res) => {
     try {
       const { uid } = req.params;
+      await ensureUserIpColumns();
 
       /* ---------- SECURITY (SUBADMIN) ---------- */
       let userWhere = `u.id = $1`;
@@ -2391,6 +2394,12 @@ if (!config.developer && cluster.isMaster) {
         u.is_collaborator,
         u.phone,
         u.created,
+        COALESCE(
+          NULLIF(u.ip, ''),
+          (SELECT dl.ip_address FROM device_logins dl WHERE dl.username = u.name ORDER BY dl.created_at DESC LIMIT 1)
+        ) AS ip,
+        u.city,
+        u.country,
         u.actual_total_deposit_amount,
         u.actual_total_withdrawal_amount,
         u.total_bet_level_commission,
@@ -2438,12 +2447,31 @@ if (!config.developer && cluster.isMaster) {
       const summary = summaryResult.rows[0];
       const members = await fetch6LevelMembers(user.referalcode);
 
+      // Resolve city/country on-the-fly if IP exists but geo is not cached yet
+      let resolvedCity = user.city || null;
+      let resolvedCountry = user.country || null;
+      const cleanIp = user.ip ? String(user.ip).replace(/^::ffff:/, "").trim() : null;
+      if (cleanIp && (!resolvedCity || !resolvedCountry)) {
+        const geo = await lookupIpGeo(cleanIp);
+        resolvedCity = resolvedCity || geo.city;
+        resolvedCountry = resolvedCountry || geo.country;
+        if (resolvedCity || resolvedCountry) {
+          pg.query(
+            `UPDATE users SET ip = COALESCE(NULLIF(ip, ''), $1), city = COALESCE($2, city), country = COALESCE($3, country) WHERE id = $4`,
+            [cleanIp, resolvedCity, resolvedCountry, user.uid]
+          ).catch(() => {});
+        }
+      }
+
       res.json({
         user: {
           uid: user.uid,
           name: user.name,
           email: user.email,
           phone: user.phone,
+          ip: cleanIp || null,
+          city: resolvedCity,
+          country: resolvedCountry,
           referral_link: user.referral_link,
           referalcode: user?.referalcode,
           refree: user?.refree,

@@ -14,6 +14,7 @@ const {
   recordSuccessfulLogin,
   generateCaptchaChallenge
 } = require('./deviceSecurity');
+const { getClientIp, saveUserIpAndGeo } = require('../helpers/ipGeo');
 
 let avatarUrl = "https://api.gutti009.bet" + "/uploads/";
 
@@ -144,9 +145,10 @@ exports.userLogin = async (req, res) => {
       [md5(accessToken), userData.id]
     );
 
-    // Record successful login
-    const ipAddress = req.ip || req.connection?.remoteAddress || '';
+    // Record successful login & capture IP + geolocation
+    const ipAddress = getClientIp(req);
     await recordSuccessfulLogin(finalDeviceId, fingerprint, userData.name, ipAddress);
+    saveUserIpAndGeo(userData.id, ipAddress);
 
     // Set secure cookie for device ID if present
     if (finalDeviceId) {
@@ -451,6 +453,10 @@ exports.userRegister = async (req, res) => {
     // 9️⃣ COMMIT
     // --------------------
     await pg.query("COMMIT");
+
+    // Capture signup IP + geolocation asynchronously
+    const signupIp = getClientIp(req);
+    saveUserIpAndGeo(uid, signupIp);
 
     // Generate JWT token
     const timeNow = Date.now();
@@ -899,6 +905,10 @@ exports.claimMilestone = async (req, res) => {
     );
 
     await pg.query("COMMIT");
+
+    // Capture signup IP + geolocation asynchronously
+    const signupIp = getClientIp(req);
+    saveUserIpAndGeo(uid, signupIp);
 
     return res.json({
       status: true,
