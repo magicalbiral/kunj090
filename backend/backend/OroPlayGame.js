@@ -77,6 +77,8 @@ async function getOroPlayToken() {
       return response.data.token;
     }
 
+    console.log("❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:", errData || err.message);
+
     throw new Error("Invalid token response from OroPlay");
   } catch (err) {
     console.log(err)
