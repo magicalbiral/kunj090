@@ -7,7 +7,7 @@ const { WALLET, BALANCE } = require('../config');
 const H = require("../General/Helper");
 
 const { generateResetToken, getTokenExpiry, isTokenExpired } = require('../resetToken');
-const { sendResetEmail } = require('../Email');
+const { sendResetEmail, sendOtpEmail } = require('../Email');
 const {
   checkDeviceLoginStatus,
   verifyCaptchaChallenge,
@@ -17,6 +17,23 @@ const {
 const { getClientIp, saveUserIpAndGeo } = require('../helpers/ipGeo');
 
 let avatarUrl = "https://api.gutti009.bet" + "/uploads/";
+
+let emailOtpTableEnsured = false;
+async function ensureEmailOtpTable() {
+  if (emailOtpTableEnsured) return;
+  await pg.query(`
+    CREATE TABLE IF NOT EXISTS email_otps (
+      id SERIAL PRIMARY KEY,
+      email VARCHAR(255) NOT NULL,
+      otp VARCHAR(10) NOT NULL,
+      purpose VARCHAR(50) NOT NULL,
+      expires_at TIMESTAMP NOT NULL,
+      used BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  emailOtpTableEnsured = true;
+}
 
 /**
  * Handles admin login.
@@ -191,11 +208,47 @@ exports.userLogin = async (req, res) => {
 
 exports.userRegister = async (req, res) => {
   try {
-    let { phone, username, password, email, refree } = req.body;
+    let { phone, username, password, email, refree, otp } = req.body;
+
+    if (!email || !String(email).trim()) {
+      return res.status(400).json({
+        status: false,
+        message: "Email is required",
+      });
+    }
+    email = String(email).trim().toLowerCase();
+
+    if (!otp || !String(otp).trim()) {
+      return res.status(400).json({
+        status: false,
+        message: "Email OTP is required",
+      });
+    }
+
+    await ensureEmailOtpTable();
+    const otpRes = await pg.query(
+      `SELECT id FROM email_otps
+       WHERE LOWER(email) = LOWER($1)
+         AND otp = $2
+         AND purpose = 'register'
+         AND used = FALSE
+         AND expires_at > NOW()
+       ORDER BY created_at DESC
+       LIMIT 1`,
+      [email, String(otp).trim()]
+    );
+
+    if (otpRes.rows.length === 0) {
+      return res.status(400).json({
+        status: false,
+        message: "Invalid or expired Email OTP",
+      });
+    }
+
+    await pg.query("UPDATE email_otps SET used = TRUE WHERE id = $1", [otpRes.rows[0].id]);
 
     if (!phone) phone = generateUniqueNumberCodeByDigit(10);
     if (!username) username = "Member" + generateUniqueNumberCodeByDigit(5);
-    if (!email) email = `Member${generateUniqueNumberCodeByDigit(5)}@gmail.com`;
     if (!refree) refree = "MemfLQdz"; // Default referral code if not provided
     // --------------------
     // 2️⃣ BASIC VALIDATION
@@ -637,6 +690,137 @@ exports.resetPassword = async (req, res) => {
       status: false,
       message: 'Internal server error'
     });
+  }
+};
+
+/**
+ * Send 6-digit Email OTP for registration or forgot-password
+ */
+exports.sendEmailOtp = async (req, res) => {
+  try {
+    const { email, purpose = "register" } = req.body;
+    if (!email || !String(email).trim()) {
+      return res.status(400).json({ status: false, message: "Email is required." });
+    }
+
+    const trimmedEmail = String(email).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      return res.status(400).json({ status: false, message: "Please enter a valid email address." });
+    }
+
+    const normalizedPurpose = purpose === "forgot_password" ? "forgot_password" : "register";
+
+    const existingUser = await pg.query(
+      "SELECT id FROM users WHERE LOWER(email) = LOWER($1)",
+      [trimmedEmail]
+    );
+
+    if (normalizedPurpose === "register" && existingUser.rows.length > 0) {
+      return res.status(409).json({ status: false, message: "Email is already registered." });
+    }
+
+    if (normalizedPurpose === "forgot_password" && existingUser.rows.length === 0) {
+      return res.status(404).json({ status: false, message: "No account found with this email." });
+    }
+
+    await ensureEmailOtpTable();
+
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+    await pg.query(
+      `UPDATE email_otps SET used = TRUE
+       WHERE LOWER(email) = LOWER($1) AND purpose = $2 AND used = FALSE`,
+      [trimmedEmail, normalizedPurpose]
+    );
+
+    await pg.query(
+      `INSERT INTO email_otps (email, otp, purpose, expires_at)
+       VALUES ($1, $2, $3, NOW() + INTERVAL '10 minutes')`,
+      [trimmedEmail, otp, normalizedPurpose]
+    );
+
+    await sendOtpEmail(trimmedEmail, otp, normalizedPurpose);
+
+    return res.status(200).json({
+      status: true,
+      success: true,
+      message: "OTP sent to your email. Please check your inbox.",
+    });
+  } catch (error) {
+    console.error("Error sending email OTP:", error);
+    return res.status(500).json({
+      status: false,
+      message: "Failed to send OTP email. Please check email configuration.",
+    });
+  }
+};
+
+/**
+ * Reset password using Email + 6-digit OTP
+ */
+exports.resetPasswordWithOtp = async (req, res) => {
+  try {
+    const { email, otp, newPassword } = req.body;
+
+    if (!email || !otp || !newPassword) {
+      return res.status(400).json({
+        status: false,
+        message: "Email, OTP, and new password are required.",
+      });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({
+        status: false,
+        message: "Password must be at least 6 characters long.",
+      });
+    }
+
+    const trimmedEmail = String(email).trim().toLowerCase();
+    await ensureEmailOtpTable();
+
+    const otpRes = await pg.query(
+      `SELECT id FROM email_otps
+       WHERE LOWER(email) = LOWER($1)
+         AND otp = $2
+         AND purpose = 'forgot_password'
+         AND used = FALSE
+         AND expires_at > NOW()
+       ORDER BY created_at DESC
+       LIMIT 1`,
+      [trimmedEmail, String(otp).trim()]
+    );
+
+    if (otpRes.rows.length === 0) {
+      return res.status(400).json({
+        status: false,
+        message: "Invalid or expired OTP.",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    const updateRes = await pg.query(
+      `UPDATE users
+       SET password = $1, password2 = $2, reset_token = NULL, reset_token_expiry = NULL, token = NULL
+       WHERE LOWER(email) = LOWER($3)
+       RETURNING id`,
+      [hashedPassword, newPassword, trimmedEmail]
+    );
+
+    if (updateRes.rowCount === 0) {
+      return res.status(404).json({ status: false, message: "Account not found." });
+    }
+
+    await pg.query("UPDATE email_otps SET used = TRUE WHERE id = $1", [otpRes.rows[0].id]);
+
+    return res.status(200).json({
+      status: true,
+      success: true,
+      message: "Password has been reset successfully. You can now login.",
+    });
+  } catch (error) {
+    console.error("Error resetting password with OTP:", error);
+    return res.status(500).json({ status: false, message: "Internal server error." });
   }
 };
 

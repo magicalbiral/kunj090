@@ -222,8 +222,42 @@ const sendResetEmail = async (to, resetLink) => {
 };
 
 
+const sendOtpEmail = async (toEmail, otp, purpose = "register") => {
+  const isReset = purpose === "forgot_password";
+  const subject = isReset
+    ? "Gutti009 - Password Reset OTP"
+    : "Gutti009 - Email Verification OTP";
+  const heading = isReset ? "Password Reset Verification" : "Email Verification";
+  const subtext = isReset
+    ? "Use the OTP below to reset your password:"
+    : "Use the OTP below to complete your registration:";
+
+  const mailOptions = {
+    from: process.env.EMAIL_FROM || process.env.EMAIL_USER || "support@gutti009.bet",
+    to: toEmail,
+    subject,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #1a0648; color: #ffffff; border-radius: 12px; padding: 28px; text-align: center;">
+        <h2 style="margin: 0 0 10px; color: #D3ACFF;">${heading}</h2>
+        <p style="margin: 0 0 20px; font-size: 14px; color: #e2d8f3;">${subtext}</p>
+        <div style="display: inline-block; background: #2d0b78; border: 1px solid #D560FF; border-radius: 10px; padding: 14px 28px; font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #ffffff;">
+          ${otp}
+        </div>
+        <p style="margin: 20px 0 0; font-size: 12px; color: #b3bec1;">
+          This OTP expires in 10 minutes. If you did not request this, please ignore this email.
+        </p>
+      </div>
+    `,
+  };
+
+  const info = await transporter.sendMail(mailOptions);
+  console.log(`OTP email (${purpose}) sent to ${toEmail}:`, info.messageId);
+  return { success: true, messageId: info.messageId };
+};
+
 module.exports = {
   sendWelcomeEmail,
-  sendResetEmail
+  sendResetEmail,
+  sendOtpEmail
 }
 

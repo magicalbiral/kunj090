@@ -43,6 +43,8 @@ const {
   getMilestones,
   claimMilestone,
   getCaptcha,
+  sendEmailOtp,
+  resetPasswordWithOtp,
 } = require("./Auth/authController");
 const verifyToken = require("./middleware/auth");
 const { getGameLaunchUrl, huidiCallback } = require("./GumiSoftApi");
@@ -4376,6 +4378,8 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   server.post("/auth/login", userLogin);
   server.get("/auth/captcha", getCaptcha);
   server.post("/auth/register", userRegister);
+  server.post("/auth/send-email-otp", sendEmailOtp);
+  server.post("/auth/reset-password-otp", resetPasswordWithOtp);
   server.post(
     "/auth/set-withdrawal-password",
     verifyToken,
