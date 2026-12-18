@@ -8,6 +8,8 @@ const H = require("../General/Helper");
 
 const { generateResetToken, getTokenExpiry, isTokenExpired } = require('../resetToken');
 const { sendResetEmail, sendOtpEmail } = require('../Email');
+const { SendOtpLess } = require('../helpers/SendOtpLess');
+const { VerifyOtpLess } = require('../helpers/VerifyOtpLess');
 const {
   checkDeviceLoginStatus,
   verifyCaptchaChallenge,
@@ -208,51 +210,19 @@ exports.userLogin = async (req, res) => {
 
 exports.userRegister = async (req, res) => {
   try {
-    let { phone, username, password, email, refree, otp } = req.body;
+    let { phone, username, password, email, refree } = req.body;
 
-    if (!email || !String(email).trim()) {
-      return res.status(400).json({
-        status: false,
-        message: "Email is required",
-      });
-    }
-    email = String(email).trim().toLowerCase();
-
-    if (!otp || !String(otp).trim()) {
-      return res.status(400).json({
-        status: false,
-        message: "Email OTP is required",
-      });
-    }
-
-    await ensureEmailOtpTable();
-    const otpRes = await pg.query(
-      `SELECT id FROM email_otps
-       WHERE LOWER(email) = LOWER($1)
-         AND otp = $2
-         AND purpose = 'register'
-         AND used = FALSE
-         AND expires_at > NOW()
-       ORDER BY created_at DESC
-       LIMIT 1`,
-      [email, String(otp).trim()]
-    );
-
-    if (otpRes.rows.length === 0) {
-      return res.status(400).json({
-        status: false,
-        message: "Invalid or expired Email OTP",
-      });
-    }
-
-    await pg.query("UPDATE email_otps SET used = TRUE WHERE id = $1", [otpRes.rows[0].id]);
-
-    if (!phone) phone = generateUniqueNumberCodeByDigit(10);
-    if (!username) username = "Member" + generateUniqueNumberCodeByDigit(5);
-    if (!refree) refree = "MemfLQdz"; // Default referral code if not provided
     // --------------------
-    // 2️⃣ BASIC VALIDATION
+    // 1️⃣ BASIC VALIDATION (Phone & Password mandatory, Email optional)
     // --------------------
+    if (!phone || !String(phone).trim()) {
+      return res.status(400).json({
+        status: false,
+        message: "Phone number is required",
+      });
+    }
+    phone = String(phone).trim();
+
     if (!password) {
       return res.status(400).json({
         status: false,
@@ -260,18 +230,36 @@ exports.userRegister = async (req, res) => {
       });
     }
 
+    const hasProvidedEmail = Boolean(email && String(email).trim());
+    if (hasProvidedEmail) {
+      email = String(email).trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({
+          status: false,
+          message: "Please enter a valid email address",
+        });
+      }
+    } else {
+      email = `Member${generateUniqueNumberCodeByDigit(8)}@noemail.local`;
+    }
+
+    if (!username) username = "Member" + generateUniqueNumberCodeByDigit(5);
+    if (!refree) refree = "MemfLQdz"; // Default referral code if not provided
+
     // --------------------
-    // 3️⃣ DUPLICATE CHECKS
+    // 2️⃣ DUPLICATE CHECKS
     // --------------------
-    const emailCheck = await pg.query(
-      "SELECT id FROM users WHERE email = $1",
-      [email]
-    );
-    if (emailCheck.rows.length) {
-      return res.status(409).json({
-        status: false,
-        message: "Email already taken",
-      });
+    if (hasProvidedEmail) {
+      const emailCheck = await pg.query(
+        "SELECT id FROM users WHERE LOWER(email) = LOWER($1)",
+        [email]
+      );
+      if (emailCheck.rows.length) {
+        return res.status(409).json({
+          status: false,
+          message: "Email already taken",
+        });
+      }
     }
 
     const usernameCheck = await pg.query(
@@ -756,16 +744,71 @@ exports.sendEmailOtp = async (req, res) => {
 };
 
 /**
- * Reset password using Email + 6-digit OTP
+ * Send SMS OTP for forgot-password via Otpless
+ */
+exports.sendSmsForgotOtp = async (req, res) => {
+  try {
+    const { phone } = req.body;
+    if (!phone || !String(phone).trim()) {
+      return res.status(400).json({ status: false, message: "Phone number is required." });
+    }
+
+    const rawPhone = String(phone).trim();
+    const digitsOnly = rawPhone.replace(/[^0-9]/g, "");
+    const localDigits = digitsOnly.startsWith("880") ? digitsOnly.slice(3) : digitsOnly;
+    const withPlus880 = `+880${localDigits}`;
+
+    const userRes = await pg.query(
+      `SELECT id, phone FROM users
+       WHERE phone = $1 OR phone = $2 OR phone = $3
+       LIMIT 1`,
+      [rawPhone, withPlus880, localDigits]
+    );
+
+    if (userRes.rows.length === 0) {
+      return res.status(404).json({
+        status: false,
+        message: "No account found with this phone number.",
+      });
+    }
+
+    const targetPhone = userRes.rows[0].phone;
+    const otpResponse = await SendOtpLess(targetPhone);
+
+    if (otpResponse && otpResponse.requestId) {
+      return res.status(200).json({
+        status: true,
+        success: true,
+        requestId: otpResponse.requestId,
+        phone: targetPhone,
+        message: "OTP sent to your phone via SMS.",
+      });
+    }
+
+    return res.status(400).json({
+      status: false,
+      message: otpResponse?.message || "Failed to send SMS OTP. Please try again.",
+    });
+  } catch (error) {
+    console.error("Error sending SMS OTP:", error);
+    return res.status(500).json({
+      status: false,
+      message: "Failed to send SMS OTP.",
+    });
+  }
+};
+
+/**
+ * Reset password using Email OTP or SMS OTP
  */
 exports.resetPasswordWithOtp = async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const { email, phone, requestId, otp, newPassword } = req.body;
 
-    if (!email || !otp || !newPassword) {
+    if (!otp || !newPassword || (!email && !phone)) {
       return res.status(400).json({
         status: false,
-        message: "Email, OTP, and new password are required.",
+        message: "Email or phone, OTP, and new password are required.",
       });
     }
 
@@ -776,6 +819,50 @@ exports.resetPasswordWithOtp = async (req, res) => {
       });
     }
 
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    // SMS OTP flow
+    if (phone && !email) {
+      if (!requestId) {
+        return res.status(400).json({
+          status: false,
+          message: "OTP verification session expired. Please request a new SMS OTP.",
+        });
+      }
+
+      const verifyRes = await VerifyOtpLess(requestId, String(otp).trim());
+      if (!verifyRes?.isOTPVerified) {
+        return res.status(400).json({
+          status: false,
+          message: verifyRes?.description || "Invalid or expired SMS OTP.",
+        });
+      }
+
+      const rawPhone = String(phone).trim();
+      const digitsOnly = rawPhone.replace(/[^0-9]/g, "");
+      const localDigits = digitsOnly.startsWith("880") ? digitsOnly.slice(3) : digitsOnly;
+      const withPlus880 = `+880${localDigits}`;
+
+      const updateRes = await pg.query(
+        `UPDATE users
+         SET password = $1, password2 = $2, reset_token = NULL, reset_token_expiry = NULL, token = NULL
+         WHERE phone = $3 OR phone = $4 OR phone = $5
+         RETURNING id`,
+        [hashedPassword, newPassword, rawPhone, withPlus880, localDigits]
+      );
+
+      if (updateRes.rowCount === 0) {
+        return res.status(404).json({ status: false, message: "Account not found." });
+      }
+
+      return res.status(200).json({
+        status: true,
+        success: true,
+        message: "Password has been reset successfully. You can now login.",
+      });
+    }
+
+    // Email OTP flow
     const trimmedEmail = String(email).trim().toLowerCase();
     await ensureEmailOtpTable();
 
@@ -798,7 +885,6 @@ exports.resetPasswordWithOtp = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(newPassword, 10);
     const updateRes = await pg.query(
       `UPDATE users
        SET password = $1, password2 = $2, reset_token = NULL, reset_token_expiry = NULL, token = NULL

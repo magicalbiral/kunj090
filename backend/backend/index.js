@@ -44,6 +44,7 @@ const {
   claimMilestone,
   getCaptcha,
   sendEmailOtp,
+  sendSmsForgotOtp,
   resetPasswordWithOtp,
 } = require("./Auth/authController");
 const verifyToken = require("./middleware/auth");
@@ -4379,6 +4380,7 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   server.get("/auth/captcha", getCaptcha);
   server.post("/auth/register", userRegister);
   server.post("/auth/send-email-otp", sendEmailOtp);
+  server.post("/auth/send-sms-otp", sendSmsForgotOtp);
   server.post("/auth/reset-password-otp", resetPasswordWithOtp);
   server.post(
     "/auth/set-withdrawal-password",

@@ -3,6 +3,24 @@ const pg = require('../General/Model'); // Import your database model
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { findGameByUID } = require('../helpers/Game');
+const { sendOtpEmail } = require('../Email');
+
+let adminEmailOtpTableEnsured = false;
+async function ensureAdminEmailOtpTable() {
+  if (adminEmailOtpTableEnsured) return;
+  await pg.query(`
+    CREATE TABLE IF NOT EXISTS email_otps (
+      id SERIAL PRIMARY KEY,
+      email VARCHAR(255) NOT NULL,
+      otp VARCHAR(10) NOT NULL,
+      purpose VARCHAR(50) NOT NULL,
+      expires_at TIMESTAMP NOT NULL,
+      used BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  adminEmailOtpTableEnsured = true;
+}
 /**
  * Handles admin login.
  * 
@@ -119,28 +137,123 @@ const createAdmin = async (req, res) => {
 };
 
 /**
- * Handles forgot password functionality.
+ * Send 6-digit Email OTP for admin forgot password
+ */
+const sendForgotPasswordOtp = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email || !String(email).trim()) {
+      return res.status(400).json({ status: false, message: 'Email is required.' });
+    }
+
+    const trimmedEmail = String(email).trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      return res.status(400).json({ status: false, message: 'Please enter a valid email address.' });
+    }
+
+    const adminRes = await pg.query(
+      'SELECT id, email FROM admin WHERE LOWER(email) = LOWER($1) AND is_active = TRUE',
+      [trimmedEmail]
+    );
+    if (adminRes.rows.length === 0) {
+      return res.status(404).json({ status: false, message: 'No active admin account found with this email.' });
+    }
+
+    await ensureAdminEmailOtpTable();
+
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+    await pg.query(
+      `UPDATE email_otps SET used = TRUE
+       WHERE LOWER(email) = LOWER($1) AND purpose = 'admin_forgot_password' AND used = FALSE`,
+      [trimmedEmail]
+    );
+
+    await pg.query(
+      `INSERT INTO email_otps (email, otp, purpose, expires_at)
+       VALUES ($1, $2, 'admin_forgot_password', NOW() + INTERVAL '10 minutes')`,
+      [trimmedEmail, otp]
+    );
+
+    await sendOtpEmail(trimmedEmail, otp, 'admin_forgot_password');
+
+    return res.status(200).json({
+      status: true,
+      message: 'OTP sent to your email. Please check your inbox.',
+    });
+  } catch (error) {
+    console.error('Error sending admin forgot password OTP:', error);
+    return res.status(500).json({
+      status: false,
+      message: 'Failed to send OTP email. Please check email configuration.',
+    });
+  }
+};
+
+/**
+ * Handles forgot password functionality with Email OTP verification.
  */
 const forgotPassword = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, otp, password, newPassword } = req.body;
+    const finalPassword = password || newPassword;
 
-    if (!email || !password) {
-      return res.status(400).json({ message: 'Email and password are required.' });
+    if (!email || !otp || !finalPassword) {
+      return res.status(400).json({
+        status: false,
+        message: 'Email, OTP, and new password are required.',
+      });
     }
 
-    const admin = await pg.query('SELECT * FROM admin WHERE email = $1', [email]);
-    if (admin.rows.length === 0) {
-      return res.status(404).json({ message: 'Admin not found.' });
+    if (String(finalPassword).length < 6) {
+      return res.status(400).json({
+        status: false,
+        message: 'Password must be at least 6 characters long.',
+      });
     }
 
-    //if admin found then udpate passord
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const result = await pg.query(
-      `UPDATE admin SET password = $1, updated_at = NOW() WHERE email = $2`,
-      [hashedPassword, email]
+    const trimmedEmail = String(email).trim().toLowerCase();
+    await ensureAdminEmailOtpTable();
+
+    const otpRes = await pg.query(
+      `SELECT id FROM email_otps
+       WHERE LOWER(email) = LOWER($1)
+         AND otp = $2
+         AND purpose = 'admin_forgot_password'
+         AND used = FALSE
+         AND expires_at > NOW()
+       ORDER BY created_at DESC
+       LIMIT 1`,
+      [trimmedEmail, String(otp).trim()]
     );
-    return res.status(200).json({ status: true, message: 'Password updated successfully.' });
+
+    if (otpRes.rows.length === 0) {
+      return res.status(400).json({
+        status: false,
+        message: 'Invalid or expired OTP.',
+      });
+    }
+
+    const admin = await pg.query(
+      'SELECT id FROM admin WHERE LOWER(email) = LOWER($1) AND is_active = TRUE',
+      [trimmedEmail]
+    );
+    if (admin.rows.length === 0) {
+      return res.status(404).json({ status: false, message: 'Admin not found.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(finalPassword, 10);
+    await pg.query(
+      `UPDATE admin SET password = $1, updated_at = NOW() WHERE id = $2`,
+      [hashedPassword, admin.rows[0].id]
+    );
+
+    await pg.query('UPDATE email_otps SET used = TRUE WHERE id = $1', [otpRes.rows[0].id]);
+
+    return res.status(200).json({
+      status: true,
+      message: 'Password updated successfully. You can now log in.',
+    });
   } catch (error) {
     console.error('Error during forgot password:', error);
     return res.status(500).json({ status: false, message: 'Internal server error.' });
@@ -1812,6 +1925,94 @@ const updateRedenvelope = async (req, res) => {
 };
 
 
+/**
+ * Fetch pending admin action notifications (withdrawals, deposits, support issues)
+ */
+const getAdminNotifications = async (req, res) => {
+  try {
+    const [withdrawRes, depositRes, issueRes] = await Promise.all([
+      pg.query(`
+        SELECT pt.id, pt.amount, pt.payment_type, pt.transaction_date, u.name AS user_name, u.phone AS user_phone
+        FROM payment_transactions pt
+        LEFT JOIN users u ON u.id = pt.uid
+        WHERE pt.req_type = 'withdrawal' AND pt.status = 'pending'
+        ORDER BY pt.transaction_date DESC NULLS LAST, pt.id DESC
+        LIMIT 5
+      `),
+      pg.query(`
+        SELECT pt.id, pt.amount, pt.payment_type, pt.transaction_date, u.name AS user_name, u.phone AS user_phone
+        FROM payment_transactions pt
+        LEFT JOIN users u ON u.id = pt.uid
+        WHERE pt.req_type = 'deposit' AND pt.status = 'pending'
+        ORDER BY pt.transaction_date DESC NULLS LAST, pt.id DESC
+        LIMIT 5
+      `),
+      pg.query(`
+        SELECT id, uid, subject, description, submission_date
+        FROM support_reports
+        WHERE report_status = 'pending'
+        ORDER BY submission_date DESC NULLS LAST, id DESC
+        LIMIT 5
+      `).catch(() => ({ rows: [] })),
+    ]);
+
+    const [withdrawCountRes, depositCountRes, issueCountRes] = await Promise.all([
+      pg.query(`SELECT COUNT(*) AS count FROM payment_transactions WHERE req_type = 'withdrawal' AND status = 'pending'`),
+      pg.query(`SELECT COUNT(*) AS count FROM payment_transactions WHERE req_type = 'deposit' AND status = 'pending'`),
+      pg.query(`SELECT COUNT(*) AS count FROM support_reports WHERE report_status = 'pending'`).catch(() => ({ rows: [{ count: 0 }] })),
+    ]);
+
+    const withdrawalCount = parseInt(withdrawCountRes.rows[0]?.count || 0, 10);
+    const depositCount = parseInt(depositCountRes.rows[0]?.count || 0, 10);
+    const issueCount = parseInt(issueCountRes.rows[0]?.count || 0, 10);
+    const totalCount = withdrawalCount + depositCount + issueCount;
+
+    const notifications = [
+      ...withdrawRes.rows.map((row) => ({
+        id: `withdrawal-${row.id}`,
+        type: 'withdrawal',
+        title: 'New Withdrawal Request',
+        description: `${row.user_name || row.user_phone || 'User'} requested ৳${Number(row.amount || 0).toLocaleString()}`,
+        amount: Number(row.amount || 0),
+        createdAt: row.transaction_date,
+        link: '/withdrawal-list',
+      })),
+      ...depositRes.rows.map((row) => ({
+        id: `deposit-${row.id}`,
+        type: 'deposit',
+        title: 'Pending Deposit Request',
+        description: `${row.user_name || row.user_phone || 'User'} submitted ৳${Number(row.amount || 0).toLocaleString()}`,
+        amount: Number(row.amount || 0),
+        createdAt: row.transaction_date,
+        link: '/recharge-list',
+      })),
+      ...issueRes.rows.map((row) => ({
+        id: `issue-${row.id}`,
+        type: 'issue',
+        title: row.subject || 'Pending Support Issue',
+        description: row.description ? String(row.description).slice(0, 80) : `Ticket #${row.id} awaiting response`,
+        amount: null,
+        createdAt: row.submission_date,
+        link: '/pending-issues',
+      })),
+    ].sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+
+    return res.status(200).json({
+      status: true,
+      totalCount,
+      counts: {
+        withdrawals: withdrawalCount,
+        deposits: depositCount,
+        issues: issueCount,
+      },
+      notifications,
+    });
+  } catch (error) {
+    console.error('Error fetching admin notifications:', error);
+    return res.status(500).json({ status: false, message: 'Failed to load notifications.' });
+  }
+};
+
 module.exports = {
   createRedenvelope,
   getRedenvelope,
@@ -1831,6 +2032,7 @@ module.exports = {
 
   adminLogin,
   createAdmin,
+  sendForgotPasswordOtp,
   forgotPassword,
   changePassword,
   changeEmail,
@@ -1875,6 +2077,7 @@ module.exports = {
   checkCountryIsAllowed,
 
   getMilestones,
-  updateMilestones
+  updateMilestones,
+  getAdminNotifications
 
 };

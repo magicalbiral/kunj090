@@ -223,7 +223,7 @@ const sendResetEmail = async (to, resetLink) => {
 
 
 const sendOtpEmail = async (toEmail, otp, purpose = "register") => {
-  const isReset = purpose === "forgot_password";
+  const isReset = purpose === "forgot_password" || purpose === "admin_forgot_password";
   const subject = isReset
     ? "Gutti009 - Password Reset OTP"
     : "Gutti009 - Email Verification OTP";

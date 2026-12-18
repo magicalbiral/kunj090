@@ -1,5 +1,7 @@
 async function SendOtpLess(phoneNo){
     try {
+        const trimmedPhone = String(phoneNo || "").trim();
+        const formattedPhone = trimmedPhone.startsWith("+") ? trimmedPhone : `+91${trimmedPhone}`;
         const options = {
             method: 'POST',
             headers: {
@@ -8,7 +10,7 @@ async function SendOtpLess(phoneNo){
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                phoneNumber: "+91"+`${phoneNo}`,
+                phoneNumber: formattedPhone,
                 expiry: 120,
                 otpLength: 6,
                 channels: ["SMS"],

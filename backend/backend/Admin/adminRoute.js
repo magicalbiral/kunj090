@@ -1,5 +1,5 @@
 const express = require('express');
-const { adminLogin, forgotPassword, changePassword, changeEmail, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, toggleStaffStatus, resetStaffPassword, deleteStaff, handoverPrimaryAdmin, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue } = require('./adminController');
+const { adminLogin, sendForgotPasswordOtp, forgotPassword, changePassword, changeEmail, createAdmin, createDepositBonus, getDepositBonus, updateDepositBonus, deleteDepositBonus, createLevelBetCommission, getLevelBetCommission, updateLevelBetCommission, deleteLevelBetCommission, createLevelDepositCommission, getLevelDepositCommission, updateLevelDepositCommission, deleteLevelDepositCommission, createLevel, getLevel, updateLevel, deleteLevel, getStatelist, updateState, checkStateIsAllowed, adminUpdateSubAdminCredit, profile, adminList, toggleStaffStatus, resetStaffPassword, deleteStaff, handoverPrimaryAdmin, getCountrylist, updateCountry, checkCountryIsAllowed, getDashboardData, getUserApiBetHistory, getAllUsers, userCreditTransactions, getMilestones, updateMilestones, createRedenvelope, getRedenvelope, updateRedenvelope, updateIssue, getIssue, getAdminNotifications } = require('./adminController');
 const authenticateAdmin = require('./middleware');
 const { requireMainAdmin } = authenticateAdmin;
 
@@ -19,7 +19,9 @@ router.post('/register', authenticateAdmin, requireMainAdmin, createAdmin );
 
 router.post('/login', adminLogin );
 
+router.post('/forgot-password/send-otp', sendForgotPasswordOtp );
 router.post('/forgotpasswrod', forgotPassword );
+router.post('/forgot-password/reset', forgotPassword );
 
 router.post('/changepassword', changePassword );
 router.post('/change-email', authenticateAdmin, changeEmail );
@@ -60,6 +62,7 @@ router.post('/checkStateIsAllowed', authenticateAdmin, checkStateIsAllowed );
 router.post('/checkCountryIsAllowed', authenticateAdmin, checkCountryIsAllowed );
 
 router.get("/getDashboardData", authenticateAdmin, getDashboardData);
+router.get("/notifications", authenticateAdmin, getAdminNotifications);
 router.get("/getUserApiBetHistory", authenticateAdmin, getUserApiBetHistory);
 
 router.get("/getAllUsers", authenticateAdmin, getAllUsers);
