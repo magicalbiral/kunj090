@@ -111,11 +111,8 @@
     "xss-clean": "^0.1.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "dev": "npx nodemon backend/index.js",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "start": "node backend/index.js",
+    "dev": "npx nodemon backend/index.js"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",

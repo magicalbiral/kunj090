@@ -4462,5 +4462,7 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   /**
    * Start App
    */
-  app.listen(config.port);
+  app.listen(config.port, () => {
+    console.log(`Server listening on port ${config.port}`);
+  });
 }
