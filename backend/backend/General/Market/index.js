@@ -68,7 +68,7 @@ Market.update = function () {
  * Update from market price rate For Development Mode
  */
 Market.dummyUpdate = function () {
-  let api = "https://gutti009.bet/ticker.json";
+  let api = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/ticker.json`;
   axios({
     headers: {
       "Access-Control-Allow-Origin": "*",

@@ -6,8 +6,8 @@ let port = process.env.PORT || 3095;
 let postgresDB = process.env.DATABASE_URL || "postgres://harsh:Harsh%40123@85.121.176.58:5432/gutti009"
 let mongoDB = "mongodb://localhost:27017";
 let secretRecaptcha = "6LcErBMaAAAAAJS898DFbHYmnRq7OJQJJTlOCjEI";
-let apiURL = "https://api.gutti009.bet";
-let avatarUrl = "https://api.gutti009.bet" + "/uploads/";
+let apiURL = process.env.APP_BASE_URL || "https://api.kunj090.bet";
+let avatarUrl = apiURL + "/uploads/";
 let house = 0; // HoseEdge
 //aman
 

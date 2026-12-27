@@ -591,7 +591,7 @@ exports.initiateWithdrawalManualPayment = async (req, res) => {
 
 const INR_PAY_SECRET_KEY = "ewwGVhEiRyUkCEVL95nAkEoPiwvM7zLe";
 const INR_MERCHANT_ID = "YD4051";
-const CALLBACK_URL_INR = "https://api.gutti009.bet/payment/lgpay/callback";
+const CALLBACK_URL_INR = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/lgpay/callback`;
 const LG_PAY_API_URL = "https://www.lg-pay.com/api/order/query";
 
 const getCurrentDateAndTime = () => {

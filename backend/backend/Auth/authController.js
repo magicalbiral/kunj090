@@ -18,7 +18,7 @@ const {
 } = require('./deviceSecurity');
 const { getClientIp, saveUserIpAndGeo } = require('../helpers/ipGeo');
 
-let avatarUrl = "https://api.gutti009.bet" + "/uploads/";
+let avatarUrl = (process.env.APP_BASE_URL || "https://api.kunj090.bet") + "/uploads/";
 
 let emailOtpTableEnsured = false;
 async function ensureEmailOtpTable() {
@@ -299,7 +299,7 @@ exports.userRegister = async (req, res) => {
     // 5️⃣ REFERRAL + BONUS
     // --------------------
     const referalCode = await generateReferralCode(username);
-    const referralLink = `https://gutti009.bet/referal/${referalCode}`;
+    const referralLink = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/referal/${referalCode}`;
 
     const bonusRes = await pg.query(
       "SELECT invitee_amount, aff_amount FROM payment_settings WHERE id = 3"
@@ -588,7 +588,7 @@ exports.requestPasswordReset = async (req, res) => {
     );
 
     // Create reset link
-    const resetLink = `${process.env.FRONTEND_URL || 'https://gutti009.bet'}/reset-password?token=${resetToken}&email=${encodeURIComponent(email)}`;
+    const resetLink = `${process.env.FRONTEND_URL || 'https://kunj090.bet'}/reset-password?token=${resetToken}&email=${encodeURIComponent(email)}`;
 
     console.log(resetLink)
 

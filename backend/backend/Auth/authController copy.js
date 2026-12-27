@@ -6,7 +6,7 @@ const _ = require("lodash");
 const { WALLET, BALANCE } = require('../config');
 const H = require("../General/Helper");
 
-let avatarUrl = "https://api.gutti009.bet" + "/uploads/";
+let avatarUrl = (process.env.APP_BASE_URL || "https://api.kunj090.bet") + "/uploads/";
 
 /**
  * Handles admin login.
@@ -249,7 +249,7 @@ exports.userRegister = async (req, res) => {
     // 5️⃣ REFERRAL + BONUS
     // --------------------
     const referalCode = await generateReferralCode(username);
-    const referralLink = `https://gutti009.bet/referal/${referalCode}`;
+    const referralLink = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/referal/${referalCode}`;
 
     const bonusRes = await pg.query(
       "SELECT invitee_amount, aff_amount FROM payment_settings WHERE id = 3"

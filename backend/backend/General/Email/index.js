@@ -42,7 +42,7 @@ function send(details, callback) {
 exports.passwordReset = function (email, password,name,callback) {
   var html = `
   <div style="margin: 0 auto; background-color: #13182e; padding: 20px; text-align: center; border-radius: 10px; width: fit-content;">
-    <h2 style="color: white;">You have requested password recovery on 777-bet.pro</h2>
+    <h2 style="color: white;">You have requested password recovery on kunj090.bet</h2>
     <br>
     <h3 style="color: white;">UserName</h3>
     <div>

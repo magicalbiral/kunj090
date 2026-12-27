@@ -18,7 +18,7 @@ const transporter = nodemailer.createTransport({
 //             port: 465,
 //             secure: true,
 //             auth: {
-//                 user: "support@gutti009.bet",
+//                 user: "support@kunj090.bet",
 //                 pass: "Nodejs@2020#",
 //             },
 //         });
@@ -35,15 +35,15 @@ const sendWelcomeEmail = async (uid) => {
 
 
     const mailOptions = {
-      from: "support@gutti009.bet",
+      from: process.env.EMAIL_FROM || process.env.EMAIL_USER || "support@kunj090.bet",
       to: user.email,
-      subject: "Welcome to Gutti009",
+      subject: "Welcome to kunj090",
       html: `
            <!DOCTYPE html>
             <html>
             <head>
             <meta charset="UTF-8">
-            <title>Welcome to Gutti009</title>
+            <title>Welcome to kunj090</title>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             </head>
             <body style="margin:0;padding:0;background-color:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
@@ -55,7 +55,7 @@ const sendWelcomeEmail = async (uid) => {
                     <!-- Header -->
                     <tr>
                         <td style="background:#16a34a;padding:24px;text-align:center;">
-                        <h1 style="color:#ffffff;margin:0;">Welcome to Gutti009 🎉</h1>
+                        <h1 style="color:#ffffff;margin:0;">Welcome to kunj090 🎉</h1>
                         </td>
                     </tr>
 
@@ -65,12 +65,12 @@ const sendWelcomeEmail = async (uid) => {
                         <h2 style="margin-top:0;">We’re glad you’re here!</h2>
                         <p style="font-size:15px;line-height:1.6;">
                             Your account has been successfully created.  
-                            You can now explore everything Gutti009 has to offer.
+                            You can now explore everything kunj090 has to offer.
                         </p>
 
                         <!-- Button -->
                         <div style="text-align:center;margin:30px 0;">
-                            <a href="https://gutti009.bet/login" 
+                            <a href="${process.env.FRONTEND_URL || "https://kunj090.bet"}/login" 
                             style="background:#16a34a;color:#ffffff;text-decoration:none;
                                     padding:14px 28px;border-radius:6px;
                                     display:inline-block;font-weight:bold;">
@@ -87,7 +87,7 @@ const sendWelcomeEmail = async (uid) => {
                     <!-- Footer -->
                     <tr>
                         <td style="background:#f9fafb;padding:20px;text-align:center;font-size:12px;color:#888;">
-                        © 2026 Gutti009 · Made with ❤️
+                        © 2026 kunj090 · Made with ❤️
                         </td>
                     </tr>
 
@@ -118,7 +118,7 @@ const sendWelcomeEmail = async (uid) => {
 
 const sendResetEmail = async (to, resetLink) => {
   const mailOptions = {
-    from: `"Gutti009 Support" <${process.env.EMAIL_FROM || process.env.EMAIL_USER}>`,
+    from: `"kunj090 Support" <${process.env.EMAIL_FROM || process.env.EMAIL_USER}>`,
     to: to,
     subject: 'Password Reset Request',
     html: `
@@ -201,10 +201,10 @@ const sendResetEmail = async (to, resetLink) => {
             If you didn't request a password reset, please ignore this email or contact support.
           </div>
           
-          <p>Best regards,<br>The Gutti009 Team</p>
+          <p>Best regards,<br>The kunj090 Team</p>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} Gutti009. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} kunj090. All rights reserved.</p>
         </div>
       </body>
       </html>
@@ -225,15 +225,15 @@ const sendResetEmail = async (to, resetLink) => {
 const sendOtpEmail = async (toEmail, otp, purpose = "register") => {
   const isReset = purpose === "forgot_password" || purpose === "admin_forgot_password";
   const subject = isReset
-    ? "Gutti009 - Password Reset OTP"
-    : "Gutti009 - Email Verification OTP";
+    ? "kunj090 - Password Reset OTP"
+    : "kunj090 - Email Verification OTP";
   const heading = isReset ? "Password Reset Verification" : "Email Verification";
   const subtext = isReset
     ? "Use the OTP below to reset your password:"
     : "Use the OTP below to complete your registration:";
 
   const mailOptions = {
-    from: process.env.EMAIL_FROM || process.env.EMAIL_USER || "support@gutti009.bet",
+    from: process.env.EMAIL_FROM || process.env.EMAIL_USER || "support@kunj090.bet",
     to: toEmail,
     subject,
     html: `

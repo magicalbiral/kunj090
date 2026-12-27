@@ -904,7 +904,7 @@ exports.initiateWithdrawalManualPayment = async (req, res) => {
 
 const INR_PAY_SECRET_KEY = "ewwGVhEiRyUkCEVL95nAkEoPiwvM7zLe";
 const INR_MERCHANT_ID = "YD4051";
-const CALLBACK_URL_INR = "https://api.gutti009.bet/payment/lgpay/callback";
+const CALLBACK_URL_INR = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/lgpay/callback`;
 const LG_PAY_API_URL = "https://www.lg-pay.com/api/order/query";
 
 const getCurrentDateAndTime = () => {
@@ -1248,8 +1248,8 @@ exports.handleAutopayCallback = async (req, res) => {
 
 let FZ_MERCHANT_ID = "8860393";
 let FZ_SECRET_KEY = "5c9de9ba769ce469ced22fb3d500e051";
-let RETURN_URL = "https://api.gutti009.bet/payment/ngn/fzpay/callback";
-let RETURN_URL_WITHDRAWAL = "https://api.gutti009.bet/payment/ngn/fzpay/withdrawal/callback";
+let RETURN_URL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/fzpay/callback`;
+let RETURN_URL_WITHDRAWAL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/fzpay/withdrawal/callback`;
 
 function generateFzSignature(params, secret) {
   // Sort keys alphabetically
@@ -1359,7 +1359,7 @@ exports.createDepositFzpay = async (req, res) => {
       paytypecode: "15005", // confirm from provider
       method: "trade.create",
       returnurl: RETURN_URL,
-      pageurl: process.env.APP_BASE_SITE_URL || "https://app.gutti009.bet",
+      pageurl: process.env.APP_BASE_SITE_URL || "https://app.kunj090.bet",
     };
 
     // ---- Generate Sign
@@ -1868,7 +1868,7 @@ exports.handleFzWithdrawCallback = async (req, res) => {
 const MCH_ID = "5436"; // test merchant ID
 const OKPAY_KEY = "577aaf7ada678696c5ae755a65de899d"; // test key
 const OKPAY_HOST = "https://api.wpay.life";
-let NOTIFY_URL_OK_PAY = "https://api.gutti009.bet/payment/bdt/okpay/callback"
+let NOTIFY_URL_OK_PAY = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/bdt/okpay/callback`
 
 
 // Function to generate signature per docs
@@ -1986,7 +1986,7 @@ exports.createDepositOkPay = async (req, res) => {
       money: parseInt(money, 10), // integer only
       attach: "",
       notify_url: NOTIFY_URL_OK_PAY,
-      returnUrl: `${process.env.APP_BASE_SITE_URL || "https://app.gutti009.bet"}`,
+      returnUrl: `${process.env.APP_BASE_SITE_URL || "https://app.kunj090.bet"}`,
     };
 
     // Generate signature
@@ -2137,7 +2137,7 @@ exports.handleOkPayCallback = async (req, res) => {
 const WGE_MERCHANT_ID = "17364";
 const WGE_SECRET_KEY = "09bd9b8a206697dd00d31b05e652d68a"; // from provider
 const WGE_API_URL = "https://m.wgepay.org/api/receiveOrder";
-let RETURN_URL_WGEPAY = "https://api.gutti009.bet/payment/inr/WgePay/callback";
+let RETURN_URL_WGEPAY = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/inr/WgePay/callback`;
 
 function generateWgeSign(params, key) {
   const sortedKeys = Object.keys(params).sort();
@@ -2247,7 +2247,7 @@ exports.createDepositWgePay = async (req, res) => {
       // name: user.name || "User",
       // remark: "INRO", // India payment type (confirm with provider)
       callback_url: RETURN_URL_WGEPAY,
-      returnUrl: process.env.APP_BASE_SITE_URL || "https://app.gutti009.bet",
+      returnUrl: process.env.APP_BASE_SITE_URL || "https://app.kunj090.bet",
     };
 
     // params.ip = ip;
@@ -2609,8 +2609,8 @@ exports.handleWithdrawalWgepayCallback = async (req, res) => {
 let OT_MERCHANT_ID = "10750";
 let OT_SECRET_KEY = "5ErrdPCTaEvDY7ls";
 let OT_PAY_URL = "https://pay.otpay.io";
-let NOTIFY_URL = "https://api.gutti009.bet/payment/ngn/otpay/callback";
-let NOTIFY_URL_WITHDRAWAL = "https://api.gutti009.bet/payment/ngn/otpay/withdrawal/callback";
+let NOTIFY_URL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/otpay/callback`;
+let NOTIFY_URL_WITHDRAWAL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/otpay/withdrawal/callback`;
 
 
 function generateOTPaySign({ merchantId, merchantOrderId, amount }, secret) {
@@ -2716,7 +2716,7 @@ exports.createDepositOTpay = async (req, res) => {
       amount: Number(money), // NO toFixed here
       payType: 1,
       notifyUrl: "",
-      callbackUrl: process.env.APP_BASE_SITE_URL || "https://app.gutti009.bet",
+      callbackUrl: process.env.APP_BASE_SITE_URL || "https://app.kunj090.bet",
       firstName: firstName,
       lastName: lastName,
       mobile: user.phone,

@@ -197,7 +197,7 @@ exports.createDeposit = async (req, res) => {
     const price = String(money)
     let orderId = getRechargeOrderId();
     const generateCheckoutURL = true;
-    const returnUrl = "https://gutti009.bet/payment";
+    const returnUrl = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/payment`;
     const userid = String(userInfo.id);
 
     try {

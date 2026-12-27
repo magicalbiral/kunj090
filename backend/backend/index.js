@@ -1,3 +1,5 @@
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const server = express();
 const app = require("http").createServer(server);
@@ -18,7 +20,6 @@ const _ = require("lodash");
 const cluster = require("cluster");
 const totalCPUs = require("os").cpus().length;
 
-require("dotenv").config();
 require("./vaultpro/distributejob");
 require("./vaultpro/updatedatejob");
 require("./Cashback/cashbackJob");
@@ -101,6 +102,7 @@ if (!config.developer && cluster.isMaster) {
   server.use(
     helmet({
       crossOriginEmbedderPolicy: false,
+      crossOriginResourcePolicy: { policy: "cross-origin" },
     }),
   );
   server.use(xss());
@@ -118,7 +120,7 @@ if (!config.developer && cluster.isMaster) {
   // Configure multer for file storage
   const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-      cb(null, "uploads/"); // Set destination folder for uploads
+      cb(null, path.join(__dirname, "uploads")); // Set destination folder for uploads
     },
     filename: (req, file, cb) => {
       const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
@@ -1164,7 +1166,7 @@ if (!config.developer && cluster.isMaster) {
 
       try {
         const file_path = req.file
-          ? `https://gutti009.bet/uploads/${req.file.filename}`
+          ? `${process.env.FRONTEND_URL || "https://kunj090.bet"}/uploads/${req.file.filename}`
           : null;
 
         const result = await pg.query(
@@ -4401,7 +4403,7 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   // Load Files (Avatar)
   server.get("/uploads/:name", function (req, res, next) {
     // res.setHeader('Cross-Origin-Resource-Policy', false);
-    res.setHeader("Cross-Origin-Resource-Policy", "abc.com");
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     res.sendFile(__dirname + "/uploads/" + req.params.name);

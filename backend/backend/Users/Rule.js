@@ -707,7 +707,7 @@ Rule.createUser = function (data, callback) {
     );
 
     var total_signup_bonus_amount = _.toNumber(invitee?.rows[0].invitee_amount);
-    const referralLink = `https://gutti009.bet/referal/${referalCode}`;
+    const referralLink = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/referal/${referalCode}`;
     pg.query(
       "INSERT INTO users(name, email, password, avatar, id, friends, wallet, profit_low, profit_high, profit, password2,referalcode, refree,referral_link,total_signup_bonus_amount, phone) VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,$12,$13,$14,$15,$16)",
       [
@@ -2920,7 +2920,7 @@ Rule.newOnlineDeposit = function (
     mobile: "1234567890",
     remark: "remark",
     type: "2",
-    redirect_url: "https://gutti009.bet/PaymentSuccess", // Update with actual URL
+    redirect_url: `${process.env.FRONTEND_URL || "https://kunj090.bet"}/PaymentSuccess`, // Update with actual URL
   };
 
   fetch("https://indianpay.co.in/admin/paynow", {

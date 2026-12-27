@@ -38,7 +38,7 @@ const ClubUserAuthentication = async (req, res) => {
                 balance: currentBalance,
                 language: "en",
                 currency: "INR",
-                home_url: "https://gutti009.bet",
+                home_url: process.env.FRONTEND_URL || "https://kunj090.bet",
             },
             prd
         };

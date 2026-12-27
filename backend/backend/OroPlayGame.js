@@ -699,7 +699,7 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
       gameCode: gameCode,
       userCode: String(user.id),
       language: req.body.language || "en",
-      lobbyUrl: req.body.lobbyUrl || process.env.FRONTEND_URL || "https://gutti009.bet",
+      lobbyUrl: req.body.lobbyUrl || process.env.FRONTEND_URL || "https://kunj090.bet",
       theme: req.body.theme || 1,
     };
 

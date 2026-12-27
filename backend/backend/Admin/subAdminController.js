@@ -81,7 +81,7 @@ const createDummyUsers = async (req, res) => {
       const hashedPassword = await bcrypt.hash(password, 10);
       // const referralCode = await generateReferralCode(username);
       const referralCode = 'MemfLQdz';
-      const referralLink = `https://gutti009.bet/referal/${referralCode}`;
+      const referralLink = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/referal/${referralCode}`;
       const refreeUser = null;
       const amount = 0;
       const phone = 2347064619687 + i;
@@ -153,7 +153,7 @@ const createSubAdminUser = async (req, res) => {
     const profit_high = JSON.stringify(BALANCE);
     const profit = JSON.stringify(BALANCE);
     const referralCode = await generateReferralCode(username);
-    const referralLink = `https://gutti009.bet/referal/${referralCode}`;
+    const referralLink = `${process.env.FRONTEND_URL || "https://kunj090.bet"}/referal/${referralCode}`;
     const refreeUser = "MemfLQdz";
 
     // Insert user into the database

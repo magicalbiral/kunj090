@@ -904,7 +904,7 @@ exports.initiateWithdrawalManualPayment = async (req, res) => {
 
 const INR_PAY_SECRET_KEY = "ewwGVhEiRyUkCEVL95nAkEoPiwvM7zLe";
 const INR_MERCHANT_ID = "YD4051";
-const CALLBACK_URL_INR = "https://api.gutti009.bet/payment/lgpay/callback";
+const CALLBACK_URL_INR = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/lgpay/callback`;
 const LG_PAY_API_URL = "https://www.lg-pay.com/api/order/query";
 
 const getCurrentDateAndTime = () => {
@@ -1248,8 +1248,8 @@ exports.handleAutopayCallback = async (req, res) => {
 
 let FZ_MERCHANT_ID = "8860393";
 let FZ_SECRET_KEY = "5c9de9ba769ce469ced22fb3d500e051";
-let RETURN_URL = "https://api.gutti009.bet/payment/ngn/fzpay/callback";
-let RETURN_URL_WITHDRAWAL = "https://api.gutti009.bet/payment/ngn/fzpay/withdrawal/callback";
+let RETURN_URL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/fzpay/callback`;
+let RETURN_URL_WITHDRAWAL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/fzpay/withdrawal/callback`;
 
 function generateFzSignature(params, secret) {
   // Sort keys alphabetically
@@ -1359,7 +1359,7 @@ exports.createDepositFzpay = async (req, res) => {
       paytypecode: "15005", // confirm from provider
       method: "trade.create",
       returnurl: RETURN_URL,
-      pageurl: process.env.APP_BASE_SITE_URL || "https://gutti009.bet",
+      pageurl: process.env.APP_BASE_SITE_URL || "https://kunj090.bet",
     };
 
     // ---- Generate Sign
@@ -1869,8 +1869,8 @@ exports.handleFzWithdrawCallback = async (req, res) => {
 let OT_MERCHANT_ID = "10750";
 let OT_SECRET_KEY = "5ErrdPCTaEvDY7ls";
 let OT_PAY_URL = "https://pay.otpay.io";
-let NOTIFY_URL = "https://api.gutti009.bet/payment/ngn/otpay/callback";
-let NOTIFY_URL_WITHDRAWAL = "https://api.gutti009.bet/payment/ngn/otpay/withdrawal/callback";
+let NOTIFY_URL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/otpay/callback`;
+let NOTIFY_URL_WITHDRAWAL = `${process.env.APP_BASE_URL || "https://api.kunj090.bet"}/payment/ngn/otpay/withdrawal/callback`;
 
 
 function generateOTPaySign({ merchantId, merchantOrderId, amount }, secret) {
@@ -1976,7 +1976,7 @@ exports.createDepositOTpay = async (req, res) => {
       amount: Number(money), // NO toFixed here
       payType: 1,
       notifyUrl: "",
-      callbackUrl: process.env.APP_BASE_SITE_URL || "https://gutti009.bet",
+      callbackUrl: process.env.APP_BASE_SITE_URL || "https://kunj090.bet",
       firstName: firstName,
       lastName: lastName,
       mobile: user.phone,
