@@ -1,0 +1,12 @@
+{
+    auto_https off
+    admin off
+    persist_config off
+}
+
+:{$PORT} {
+    root * .
+    encode gzip zstd
+    try_files {path} /index.html
+    file_server
+}
