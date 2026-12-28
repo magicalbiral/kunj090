@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>kunj090 Arcade Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep: #060c12;
+    --bg-panel: #0d1822;
+    --bg-card: #122230;
+    --cyan: #22d3ee;
+    --coral: #ff5a1f;
+    --mint: #00f5d4;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+                radial-gradient(circle at 80% 90%, rgba(255, 90, 31, 0.12), transparent 40%),
+                var(--bg-deep);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  h1, h2, h3, .hud-font, button {
+    font-family: 'Chakra Petch', 'Space Grotesk', sans-serif;
+  }
+  .shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+  /* Top HUD Bar */
+  .hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: linear-gradient(90deg, #09121a 0%, #101f2b 100%);
+    border-bottom: 1.5px solid rgba(34, 211, 238, 0.25);
+    flex-shrink: 0;
+  }
+  .hud-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .game-thumb {
+    width: 36px; height: 36px; object-fit: cover; border-radius: 4px;
+    border: 1px solid rgba(34, 211, 238, 0.45); background: #0b141c; flex-shrink: 0;
+  }
+  .game-meta { min-width: 0; }
+  .game-title {
+    font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .game-sub {
+    display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--cyan); font-weight: 700;
+  }
+  .hud-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .mode-btn {
+    padding: 5px 10px; font-size: 11px; font-weight: 700; border: 1px solid rgba(34, 211, 238, 0.4);
+    background: rgba(16, 29, 39, 0.9); color: var(--cyan); cursor: pointer;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  }
+  .mode-btn.fun-active {
+    background: rgba(255, 90, 31, 0.18); border-color: var(--coral); color: #fdba74;
+  }
+  .bal-pill {
+    display: flex; align-items: center; gap: 6px; padding: 5px 12px;
+    background: #070d12; border: 1.5px solid rgba(0, 245, 212, 0.45);
+    font-weight: 800; font-size: 13px; color: var(--mint);
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  }
+  .sfx-btn {
+    width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--bg-card); border: 1px solid rgba(255,255,255,0.15); color: #fff; cursor: pointer;
+    clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+  }
+  /* Main Stage */
+  .stage-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .stage-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    min-height: 0;
+    overflow-y: auto;
+    position: relative;
+  }
+  /* Bottom Control Deck */
+  .deck {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #0b151e 0%, #070d12 100%);
+    border-top: 1.5px solid rgba(34, 211, 238, 0.22);
+    flex-shrink: 0;
+  }
+  .bet-box {
+    display: flex; align-items: center; gap: 4px; background: var(--bg-card);
+    border: 1px solid rgba(34, 211, 238, 0.25); padding: 4px 6px;
+  }
+  .chip-btn {
+    padding: 5px 8px; font-size: 11px; font-weight: 700; background: #0a141d;
+    border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1; cursor: pointer;
+  }
+  .chip-btn:hover { border-color: var(--cyan); color: #fff; }
+  .bet-input {
+    width: 78px; background: transparent; border: none; outline: none; color: #fff;
+    text-align: center; font-family: 'Chakra Petch', sans-serif; font-weight: 800; font-size: 15px;
+  }
+  .cta-primary {
+    min-width: 150px; padding: 10px 24px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em;
+    color: #fff; border: none; cursor: pointer; text-transform: uppercase;
+    background: linear-gradient(135deg, #ff5a1f 0%, #ea580c 100%);
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    box-shadow: 0 4px 20px rgba(255, 90, 31, 0.4);
+  }
+  .cta-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  .cta-cyan {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    box-shadow: 0 4px 20px rgba(34, 211, 238, 0.4);
+  }
+  .toast {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+    background: rgba(9, 18, 25, 0.96); border: 1px solid var(--cyan);
+    padding: 8px 18px; font-size: 12px; font-weight: 700; z-index: 99;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    display: none; white-space: nowrap;
+  }
+  .toast.err { border-color: #ef4444; color: #fca5a5; }
+  .toast.win { border-color: var(--mint); color: var(--mint); }
+
+  /* SLOT ENGINE */
+  .slot-machine {
+    width: 100%; max-width: 720px; background: linear-gradient(160deg, #0e1c28, #071017);
+    border: 2px solid rgba(34, 211, 238, 0.35); padding: 14px;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  }
+  .slot-banner-bar {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    padding: 6px 10px; background: rgba(6, 12, 18, 0.8); border: 1px solid rgba(255, 90, 31, 0.35);
+  }
+  .slot-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 10px;
+    background: #050a0f; border: 1px solid rgba(34, 211, 238, 0.25);
+  }
+  .reel-col { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .slot-cell {
+    aspect-ratio: 1 / 0.88; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #10202e, #0a151f);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 4px;
+    font-size: clamp(20px, 4vw, 34px); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .slot-cell .lbl { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
+  .slot-cell.win-hit {
+    border-color: var(--mint); box-shadow: inset 0 0 14px rgba(0, 245, 212, 0.35), 0 0 14px rgba(0, 245, 212, 0.45);
+    transform: scale(1.04); z-index: 2;
+  }
+  .slot-cell.spinning { animation: reelBlur 0.14s infinite linear; opacity: 0.85; }
+  @keyframes reelBlur {
+    0% { transform: translateY(-6px); }
+    50% { transform: translateY(6px); }
+    100% { transform: translateY(-6px); }
+  }
+
+  /* MINES ENGINE */
+  .mines-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 400px;
+  }
+  .mine-tile {
+    aspect-ratio: 1 / 1; background: linear-gradient(145deg, #142736, #0d1a25);
+    border: 1.5px solid rgba(34, 211, 238, 0.28); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: transform 0.15s, border-color 0.2s;
+  }
+  .mine-tile:hover:not(:disabled) { border-color: var(--cyan); transform: translateY(-2px); }
+  .mine-tile.gem { background: rgba(0, 245, 212, 0.16); border-color: var(--mint); }
+  .mine-tile.bomb { background: rgba(255, 90, 31, 0.24); border-color: var(--coral); }
+
+  /* ROAD ENGINE */
+  .road-board {
+    display: flex; flex-direction: column-reverse; gap: 7px; width: 100%; max-width: 560px;
+  }
+  .road-lane {
+    display: grid; gap: 8px; align-items: center; padding: 6px 10px;
+    background: rgba(13, 24, 34, 0.85); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .road-lane.active-lane { border-color: var(--cyan); box-shadow: 0 0 16px rgba(34, 211, 238, 0.2); }
+  .road-pad {
+    height: 44px; background: #132533; border: 1px solid rgba(34, 211, 238, 0.22);
+    color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .road-pad.safe { background: rgba(0, 245, 212, 0.2); border-color: var(--mint); color: var(--mint); }
+  .road-pad.trap { background: rgba(255, 90, 31, 0.26); border-color: var(--coral); }
+
+  /* ROULETTE / TABLE */
+  .table-panel {
+    width: 100%; max-width: 640px; padding: 18px; background: linear-gradient(145deg, #0d1d29, #081219);
+    border: 2px solid rgba(34, 211, 238, 0.35); text-align: center;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  }
+  .pick-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0; }
+  .pick-card {
+    padding: 12px 18px; min-width: 110px; background: #122534; border: 1.5px solid rgba(255,255,255,0.14);
+    color: #fff; font-weight: 800; cursor: pointer; font-size: 13px;
+  }
+  .pick-card.selected { border-color: var(--coral); background: rgba(255, 90, 31, 0.2); color: #fff; }
+  .card-duel { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 18px 0; }
+  .play-card {
+    width: 96px; height: 134px; border-radius: 8px; background: #f8fafc; color: #0f172a;
+    border: 3px solid var(--cyan); display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 800; box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+  }
+  .play-card.red-suit { color: #dc2626; }
+
+  /* CRASH & FISHING CANVASES */
+  .canvas-card {
+    width: 100%; max-width: 780px; height: 100%; max-height: 440px; min-height: 240px;
+    background: #060d14; border: 1.5px solid rgba(34, 211, 238, 0.3); position: relative; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .crash-mult {
+    position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+    font-family: 'Chakra Petch', sans-serif; font-size: clamp(38px, 7vw, 68px); font-weight: 800;
+    color: var(--mint); text-shadow: 0 0 28px rgba(0, 245, 212, 0.5); pointer-events: none;
+  }
+  .crash-mult.busted { color: var(--coral); text-shadow: 0 0 28px rgba(255, 90, 31, 0.6); }
+  .history-bar {
+    position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 6px; overflow: hidden; pointer-events: none;
+  }
+  .hist-pill {
+    padding: 3px 9px; font-size: 11px; font-weight: 800; background: rgba(11, 20, 28, 0.85);
+    border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan);
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hud">
+    <div class="hud-left">
+      <img id="g-thumb" class="game-thumb" src="" alt="" />
+      <div class="game-meta">
+        <div id="g-title" class="game-title">kunj090 Arcade</div>
+        <div class="game-sub">
+          <span id="g-vendor">SELF-HOSTED</span>
+          <span>•</span>
+          <span id="g-engine-badge">LIVE</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button id="mode-toggle" class="mode-btn" type="button">REAL WALLET</button>
+      <div class="bal-pill"><span>৳</span><span id="bal-val">0.00</span></div>
+      <button id="sfx-toggle" class="sfx-btn" type="button" title="Toggle Sound">🔊</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div class="stage-wrap">
+    <div id="stage" class="stage-area"></div>
+  </div>
+  <div id="deck" class="deck"></div>
+</div>
+
+<script>
+(function () {
+  const qs = new URLSearchParams(window.location.search);
+  const SESSION = qs.get("session") || "";
+  const GAME_CODE = qs.get("game") || "aviator";
+  const GAME_NAME = qs.get("name") || GAME_CODE;
+  const VENDOR = qs.get("vendor") || "kunj090";
+  const IMG_URL = qs.get("img") || "";
+  const CAT = qs.get("cat") || "";
+  const API_ORIGIN = (qs.get("api") || "").replace(/\/$/, "");
+
+  document.getElementById("g-title").textContent = GAME_NAME;
+  document.getElementById("g-vendor").textContent = VENDOR.toUpperCase();
+  const thumb = document.getElementById("g-thumb");
+  if (IMG_URL) { thumb.src = IMG_URL; thumb.onerror = () => { thumb.style.display = "none"; }; }
+  else { thumb.style.display = "none"; }
+
+  function detectEngine() {
+    const s = `${GAME_CODE} ${GAME_NAME} ${VENDOR} ${CAT}`.toLowerCase();
+    if (/aviator|jetx|spaceman|space-xy|zeppelin|cricketx|balloon|rocket|crash|limbo|fly/.test(s)) return "crash";
+    if (/chicken|rabbit|road|tower|stair|goal|penalty/.test(s)) return "road";
+    if (/mine|bomb|minesweeper/.test(s)) return "mines";
+    if (/fish|shark|mermaid|ocean|fishing|bombing/.test(s)) return "fishing";
+    if (/roulette/.test(s)) return "roulette";
+    if (/dragon.?tiger|baccarat|blackjack|andar|teen.?patti|poker|sic.?bo|dice|hilo|coin|wheel|plinko/.test(s) || /live|casino/i.test(CAT)) return "table";
+    return "slot";
+  }
+
+  const ENGINE = detectEngine();
+  document.getElementById("g-engine-badge").textContent = ENGINE.toUpperCase() + " FREE ENGINE";
+
+  const state = {
+    mode: "real",
+    realBalance: 0,
+    funBalance: 10000,
+    betAmount: 20,
+    soundOn: true,
+    busy: false,
+  };
+
+  // Synth WebAudio SFX (Zero external audio files needed)
+  let audioCtx = null;
+  function beep(freq = 520, dur = 0.08, type = "sine", vol = 0.08) {
+    if (!state.soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch {}
+  }
+
+  function showToast(msg, kind = "") {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast " + kind;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+  }
+
+  function updateBalanceUI(newBal) {
+    if (typeof newBal === "number" && Number.isFinite(newBal)) {
+      if (state.mode === "real") state.realBalance = newBal;
+      else state.funBalance = newBal;
+    }
+    const activeBal = state.mode === "real" ? state.realBalance : state.funBalance;
+    document.getElementById("bal-val").textContent = activeBal.toFixed(2);
+    const btn = document.getElementById("mode-toggle");
+    if (state.mode === "fun") {
+      btn.textContent = "FUN PRACTICE";
+      btn.classList.add("fun-active");
+    } else {
+      btn.textContent = "REAL WALLET";
+      btn.classList.remove("fun-active");
+    }
+    if (state.mode === "real" && typeof newBal === "number") {
+      try { window.parent.postMessage({ type: "kunj090:balance-updated", balance: state.realBalance }, "*"); } catch {}
+    }
+  }
+
+  async function apiCall(path, method = "GET", body = null) {
+    const res = await fetch(`${API_ORIGIN}${path}`, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        "x-game-session": SESSION,
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) {
+      const msg = data.msg || data.message || `Request failed (${res.status})`;
+      if (/insufficient/i.test(msg) && state.mode === "real") {
+        showToast("৳0 real balance — switched cleanly to Fun Practice (৳10,000)!", "win");
+        state.mode = "fun";
+        if (state.funBalance < 10) state.funBalance = 10000;
+        updateBalanceUI();
+      }
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  function deductFun(amt) {
+    if (state.funBalance < amt) state.funBalance = 10000;
+    state.funBalance = Number((state.funBalance - amt).toFixed(2));
+    updateBalanceUI();
+  }
+  function creditFun(amt) {
+    state.funBalance = Number((state.funBalance + amt).toFixed(2));
+    updateBalanceUI();
+  }
+
+  document.getElementById("mode-toggle").addEventListener("click", () => {
+    state.mode = state.mode === "real" ? "fun" : "real";
+    if (state.mode === "fun" && state.funBalance < 10) state.funBalance = 10000;
+    updateBalanceUI();
+    showToast(state.mode === "fun" ? "Fun Practice Mode (৳10,000 demo coins)" : "Real Wallet Mode active");
+  });
+
+  document.getElementById("sfx-toggle").addEventListener("click", (e) => {
+    state.soundOn = !state.soundOn;
+    e.currentTarget.textContent = state.soundOn ? "🔊" : "🔇";
+  });
+
+  function renderBetControls(extraHtml = "", actionId = "main-action", actionLabel = "PLAY") {
+    const deck = document.getElementById("deck");
+    deck.innerHTML = `
+      <div class="bet-box">
+        <button class="chip-btn" data-amt="10">10</button>
+        <button class="chip-btn" data-amt="50">50</button>
+        <button class="chip-btn" data-amt="100">100</button>
+        <input id="bet-input" class="bet-input" type="number" min="1" max="50000" value="${state.betAmount}" />
+        <button class="chip-btn" data-mult="0.5">1/2</button>
+        <button class="chip-btn" data-mult="2">2x</button>
+      </div>
+      ${extraHtml}
+      <button id="${actionId}" class="cta-primary" type="button">${actionLabel}</button>
+    `;
+    deck.querySelectorAll("[data-amt]").forEach(b => {
+      b.onclick = () => { state.betAmount = Number(b.dataset.amt); document.getElementById("bet-input").value = state.betAmount; beep(420, 0.04); };
+    });
+    deck.querySelectorAll("[data-mult]").forEach(b => {
+      b.onclick = () => {
+        state.betAmount = Math.max(1, Math.min(50000, Math.round(state.betAmount * Number(b.dataset.mult))));
+        document.getElementById("bet-input").value = state.betAmount;
+        beep(480, 0.04);
+      };
+    });
+    document.getElementById("bet-input").onchange = (e) => {
+      state.betAmount = Math.max(1, Math.min(50000, Number(e.target.value) || 10));
+      e.target.value = state.betAmount;
+    };
+  }
+
+  // ==================== 1. CRASH ENGINE ====================
+  function initCrash() {
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `
+      <div class="canvas-card">
+        <div id="crash-hist" class="history-bar"></div>
+        <canvas id="crash-canvas"></canvas>
+        <div id="crash-mult" class="crash-mult">1.00x</div>
+      </div>
+    `;
+    renderBetControls(
+      `<div class="bet-box"><span style="font-size:11px;color:#22d3ee;padding:0 6px;font-weight:700;">AUTO</span><input id="auto-cash" class="bet-input" style="width:60px" type="number" step="0.1" min="1.1" value="2.0" /></div>`,
+      "crash-btn",
+      "PLACE BET"
+    );
+
+    const canvas = document.getElementById("crash-canvas");
+    const ctx = canvas.getContext("2d");
+    const multEl = document.getElementById("crash-mult");
+    const histEl = document.getElementById("crash-hist");
+    const btn = document.getElementById("crash-btn");
+
+    let activeRound = null;
+    let flying = false;
+    let startTs = 0;
+    let currMult = 1.0;
+    let tickTimer = null;
+    let rafId = null;
+    const history = [1.85, 3.42, 1.14, 7.60, 2.18];
+
+    function renderHistory() {
+      histEl.innerHTML = history.slice(0, 7).map(v =>
+        `<span class="hist-pill" style="color:${v >= 2 ? "#00f5d4" : "#ff5a1f"}">${v.toFixed(2)}x</span>`
+      ).join("");
+    }
+    renderHistory();
+
+    function drawFlight() {
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== rect.width || canvas.height !== rect.height) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Cyber grid lines
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      const elapsed = flying ? (Date.now() - startTs) / 1000 : 0;
+      const prog = Math.min(0.88, elapsed / 12);
+      const px = 40 + prog * (w - 110);
+      const py = h - 38 - Math.pow(prog, 1.35) * (h - 90);
+
+      // Curve
+      if (elapsed > 0) {
+        ctx.beginPath();
+        ctx.moveTo(40, h - 38);
+        ctx.quadraticCurveTo(40 + prog * (w - 110) * 0.55, h - 38, px, py);
+        ctx.strokeStyle = flying ? "#22d3ee" : "#ff5a1f";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Jet Craft Triangle
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(-0.32);
+        ctx.fillStyle = "#ff5a1f";
+        ctx.beginPath();
+        ctx.moveTo(22, 0); ctx.lineTo(-14, -11); ctx.lineTo(-8, 0); ctx.lineTo(-14, 11);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#22d3ee";
+        ctx.beginPath(); ctx.arc(4, 0, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function stopFlight(crashedAt) {
+      flying = false;
+      clearInterval(tickTimer);
+      cancelAnimationFrame(rafId);
+      multEl.textContent = crashedAt.toFixed(2) + "x";
+      multEl.classList.add("busted");
+      btn.textContent = "PLACE BET";
+      btn.classList.remove("cta-cyan");
+      btn.disabled = false;
+      history.unshift(crashedAt);
+      renderHistory();
+      drawFlight();
+    }
+
+    async function doCashout() {
+      if (!flying || !activeRound) return;
+      btn.disabled = true;
+      const roundRef = activeRound;
+      const snapMult = currMult;
+      try {
+        const res = await apiCall("/inhouse-game/round/cashout", "POST", { roundId: roundRef, clientMultiplier: snapMult });
+        if (res.crashed) {
+          beep(180, 0.25, "sawtooth");
+          showToast(`Crashed at ${res.crashPoint}x!`, "err");
+          stopFlight(res.crashPoint);
+          return;
+        }
+        if (state.mode === "fun") creditFun(Number((state.betAmount * res.multiplier).toFixed(2)));
+        else updateBalanceUI(res.balance);
+        beep(880, 0.14, "triangle", 0.12);
+        showToast(`CASHED OUT ${res.multiplier}x (+৳${(state.betAmount * res.multiplier).toFixed(2)})`, "win");
+        activeRound = null;
+        stopFlight(res.crashPoint || res.multiplier);
+      } catch (err) {
+        showToast(err.message, "err");
+        btn.disabled = false;
+      }
+    }
+
+    function animate() {
+      if (!flying) return;
+      const elapsed = (Date.now() - startTs) / 1000;
+      currMult = Number(Math.pow(Math.E, 0.068 * elapsed).toFixed(2));
+      multEl.textContent = currMult.toFixed(2) + "x";
+      btn.textContent = `CASHOUT ৳${(state.betAmount * currMult).toFixed(0)}`;
+      const autoVal = Number(document.getElementById("auto-cash").value);
+      if (autoVal >= 1.1 && currMult >= autoVal && !btn.disabled) {
+        doCashout();
+        return;
+      }
+      drawFlight();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    btn.onclick = async () => {
+      if (flying) return doCashout();
+      btn.disabled = true;
+      try {
+        const res = await apiCall("/inhouse-game/round/start", "POST", {
+          mode: state.mode, engineType: "crash", betAmount: state.betAmount
+        });
+        if (state.mode === "fun") deductFun(state.betAmount);
+        else updateBalanceUI(res.balance);
+        activeRound = res.roundId;
+        startTs = Date.now();
+        currMult = 1.0;
+        flying = true;
+        multEl.classList.remove("busted");
+        btn.classList.add("cta-cyan");
+        btn.disabled = false;
+        beep(540, 0.1);
+        tickTimer = setInterval(async () => {
+          if (!flying || !activeRound) return;
+          try {
+            const t = await apiCall("/inhouse-game/round/tick", "POST", { roundId: activeRound });
+            if (t.crashed && flying) {
+              activeRound = null;
+              beep(170, 0.25, "sawtooth");
+              showToast(`Flew away at ${Number(t.crashPoint).toFixed(2)}x!`, "err");
+              stopFlight(Number(t.crashPoint));
+            }
+          } catch {}
+        }, 650);
+        animate();
+      } catch (err) {
+        showToast(err.message, "err");
+        btn.disabled = false;
+      }
+    };
+    drawFlight();
+  }
+
+  // ==================== 2. MINES ENGINE ====================
+  function initMines() {
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;font-weight:700;color:#22d3ee;" id="mines-info">Select Mines & Start</div>
+      <div id="mines-grid" class="mines-grid"></div>
+    `;
+    renderBetControls(
+      `<div class="bet-box"><span style="font-size:11px;color:#22d3ee;padding:0 6px;font-weight:700;">MINES</span>
+        <select id="mines-cnt" class="chip-btn" style="font-weight:800;"><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option><option value="15">15</option></select>
+      </div>`,
+      "mines-btn",
+      "START ROUND"
+    );
+
+    const grid = document.getElementById("mines-grid");
+    const btn = document.getElementById("mines-btn");
+    const info = document.getElementById("mines-info");
+    let roundId = null, currMult = 1.0;
+
+    function buildGrid(disabled = true) {
+      grid.innerHTML = "";
+      for (let i = 0; i < 25; i++) {
+        const t = document.createElement("button");
+        t.className = "mine-tile";
+        t.disabled = disabled;
+        t.textContent = "❖";
+        t.onclick = () => revealTile(i, t);
+        grid.appendChild(t);
+      }
+    }
+    buildGrid(true);
+
+    async function revealTile(idx, el) {
+      if (!roundId || el.disabled) return;
+      el.disabled = true;
+      try {
+        const res = await apiCall("/inhouse-game/round/step", "POST", { roundId, tile: idx });
+        if (res.busted) {
+          beep(160, 0.28, "sawtooth");
+          const all = grid.children;
+          (res.mines || []).forEach(m => { all[m].textContent = "💣"; all[m].classList.add("bomb"); });
+          Array.from(all).forEach(b => b.disabled = true);
+          info.textContent = "BOOM! Mine Hit — Start New Round";
+          showToast("Hit a Mine!", "err");
+          roundId = null;
+          btn.textContent = "START ROUND";
+          btn.classList.remove("cta-cyan");
+          return;
+        }
+        el.textContent = "💎";
+        el.classList.add("gem");
+        currMult = res.multiplier;
+        beep(660 + res.revealed.length * 40, 0.08);
+        info.textContent = `Current Multiplier: ${currMult.toFixed(2)}x (Win: ৳${(state.betAmount * currMult).toFixed(2)})`;
+        btn.textContent = `CASHOUT ৳${(state.betAmount * currMult).toFixed(2)}`;
+      } catch (err) {
+        el.disabled = false;
+        showToast(err.message, "err");
+      }
+    }
+
+    btn.onclick = async () => {
+      if (roundId) {
+        if (currMult <= 1.0) return showToast("Uncover at least 1 diamond first!", "err");
+        btn.disabled = true;
+        try {
+          const res = await apiCall("/inhouse-game/round/cashout", "POST", { roundId });
+          if (state.mode === "fun") creditFun(res.winAmount);
+          else updateBalanceUI(res.balance);
+          const all = grid.children;
+          (res.mines || []).forEach(m => { if (!all[m].classList.contains("gem")) { all[m].textContent = "💣"; all[m].style.opacity = "0.55"; } });
+          Array.from(all).forEach(b => b.disabled = true);
+          beep(880, 0.16, "triangle");
+          showToast(`WON ৳${res.winAmount.toFixed(2)} (${res.multiplier}x)!`, "win");
+          roundId = null;
+          btn.textContent = "START ROUND";
+          btn.classList.remove("cta-cyan");
+        } catch (err) { showToast(err.message, "err"); }
+        finally { btn.disabled = false; }
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const minesCount = Number(document.getElementById("mines-cnt").value);
+        const res = await apiCall("/inhouse-game/round/start", "POST", {
+          mode: state.mode, engineType: "mines", betAmount: state.betAmount, minesCount
+        });
+        if (state.mode === "fun") deductFun(state.betAmount);
+        else updateBalanceUI(res.balance);
+        roundId = res.roundId;
+        currMult = 1.0;
+        buildGrid(false);
+        info.textContent = `Pick Safe Diamonds (${minesCount} Mines Hidden)`;
+        btn.textContent = "CASHOUT";
+        btn.classList.add("cta-cyan");
+      } catch (err) { showToast(err.message, "err"); }
+      finally { btn.disabled = false; }
+    };
+  }
+
+  // ==================== 3. ROAD STEPPER ENGINE ====================
+  function initRoad() {
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `
+      <div id="road-status" style="font-weight:800;color:#22d3ee;margin-bottom:10px;">Cross the Lanes — Dodge Hazards!</div>
+      <div id="road-board" class="road-board"></div>
+    `;
+    renderBetControls(
+      `<div class="bet-box"><span style="font-size:11px;color:#22d3ee;padding:0 6px;font-weight:700;">RISK</span>
+        <select id="road-risk" class="chip-btn"><option value="easy">EASY</option><option value="medium" selected>MEDIUM</option><option value="hard">HARD</option></select>
+      </div>`,
+      "road-btn",
+      "START RUN"
+    );
+
+    const board = document.getElementById("road-board");
+    const statusEl = document.getElementById("road-status");
+    const btn = document.getElementById("road-btn");
+    let roundId = null, currStep = 0, currMult = 1.0, cols = 4, totalLanes = 7;
+
+    function drawLanes(trapsMap = null) {
+      board.innerHTML = "";
+      for (let l = 0; l < totalLanes; l++) {
+        const laneDiv = document.createElement("div");
+        laneDiv.className = "road-lane" + (roundId && l === currStep ? " active-lane" : "");
+        laneDiv.style.gridTemplateColumns = `56px repeat(${cols}, 1fr)`;
+        const multTag = document.createElement("div");
+        const safeRatio = cols / (cols - (document.getElementById("road-risk").value === "hard" ? 2 : 1));
+        const laneMult = (0.96 * Math.pow(safeRatio, l + 1)).toFixed(2);
+        multTag.style.cssText = "font-size:12px;font-weight:800;color:#00f5d4;";
+        multTag.textContent = laneMult + "x";
+        laneDiv.appendChild(multTag);
+
+        for (let c = 0; c < cols; c++) {
+          const pad = document.createElement("button");
+          pad.className = "road-pad";
+          pad.disabled = !roundId || l !== currStep;
+          if (trapsMap && trapsMap[l] && trapsMap[l].includes(c)) {
+            pad.classList.add("trap");
+            pad.textContent = "🚧";
+          } else {
+            pad.textContent = l < currStep ? "🐾" : "→";
+            if (l < currStep) pad.classList.add("safe");
+          }
+          pad.onclick = () => stepLane(l, c, pad);
+          laneDiv.appendChild(pad);
+        }
+        board.appendChild(laneDiv);
+      }
+    }
+    drawLanes();
+
+    async function stepLane(lane, col, padEl) {
+      if (!roundId) return;
+      try {
+        const res = await apiCall("/inhouse-game/round/step", "POST", { roundId, lane, col });
+        if (res.busted) {
+          beep(150, 0.25, "sawtooth");
+          drawLanes(res.laneTraps);
+          statusEl.textContent = "CRASHED ON HAZARD! Try Again";
+          showToast("Road Hazard Hit!", "err");
+          roundId = null;
+          btn.textContent = "START RUN";
+          btn.classList.remove("cta-cyan");
+          return;
+        }
+        currStep = res.step;
+        currMult = res.multiplier;
+        beep(600 + currStep * 60, 0.08);
+        statusEl.textContent = `Safe Hop! Multiplier: ${currMult}x`;
+        btn.textContent = `CASHOUT ৳${(state.betAmount * currMult).toFixed(2)}`;
+        drawLanes();
+        if (res.autoWon) btn.click();
+      } catch (err) { showToast(err.message, "err"); }
+    }
+
+    btn.onclick = async () => {
+      if (roundId) {
+        if (currMult <= 1.0) return showToast("Advance at least 1 lane!", "err");
+        btn.disabled = true;
+        try {
+          const res = await apiCall("/inhouse-game/round/cashout", "POST", { roundId });
+          if (state.mode === "fun") creditFun(res.winAmount);
+          else updateBalanceUI(res.balance);
+          drawLanes(res.laneTraps);
+          beep(900, 0.15, "triangle");
+          showToast(`CASHOUT +৳${res.winAmount.toFixed(2)} (${res.multiplier}x)!`, "win");
+          roundId = null;
+          btn.textContent = "START RUN";
+          btn.classList.remove("cta-cyan");
+        } catch (err) { showToast(err.message, "err"); }
+        finally { btn.disabled = false; }
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const risk = document.getElementById("road-risk").value;
+        const res = await apiCall("/inhouse-game/round/start", "POST", {
+          mode: state.mode, engineType: "road", betAmount: state.betAmount, risk
+        });
+        if (state.mode === "fun") deductFun(state.betAmount);
+        else updateBalanceUI(res.balance);
+        roundId = res.roundId;
+        currStep = 0; currMult = 1.0; cols = res.cols; totalLanes = res.totalLanes;
+        drawLanes();
+        statusEl.textContent = "Pick a lane column on Row 1!";
+        btn.textContent = "CASHOUT";
+        btn.classList.add("cta-cyan");
+      } catch (err) { showToast(err.message, "err"); }
+      finally { btn.disabled = false; }
+    };
+  }
+
+  // ==================== 4. 5x3 VIDEO SLOT ENGINE ====================
+  function initSlot() {
+    const SYM_META = {
+      WILD: { emoji: "⚡", label: "WILD", color: "#22d3ee" },
+      SCAT: { emoji: "🌀", label: "FREE", color: "#ff5a1f" },
+      KING: { emoji: "🐲", label: "EMPEROR", color: "#00f5d4" },
+      GEM:  { emoji: "💠", label: "DIAMOND", color: "#38bdf8" },
+      GOLD: { emoji: "🪙", label: "COIN", color: "#fbbf24" },
+      STAR: { emoji: "★", label: "STAR", color: "#e2e8f0" },
+      CHIP: { emoji: "♦", label: "ACE", color: "#94a3b8" },
+    };
+
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `
+      <div class="slot-machine">
+        <div class="slot-banner-bar">
+          <span style="font-weight:800;color:#22d3ee;font-size:13px;" id="slot-status">${GAME_NAME.toUpperCase()} — 5 PAYLINES</span>
+          <span style="font-size:11px;color:#00f5d4;font-weight:700;" id="free-spins-badge">FREE SPINS: 0</span>
+        </div>
+        <div id="slot-grid" class="slot-grid"></div>
+      </div>
+    `;
+    renderBetControls(
+      `<button id="turbo-btn" class="chip-btn" style="padding:8px 12px;">⚡ TURBO</button>`,
+      "spin-btn",
+      "SPIN"
+    );
+
+    const gridEl = document.getElementById("slot-grid");
+    const statusEl = document.getElementById("slot-status");
+    const fsBadge = document.getElementById("free-spins-badge");
+    const spinBtn = document.getElementById("spin-btn");
+    let turbo = false;
+    let freeSpins = 0;
+
+    document.getElementById("turbo-btn").onclick = (e) => {
+      turbo = !turbo;
+      e.currentTarget.style.borderColor = turbo ? "#ff5a1f" : "";
+      e.currentTarget.style.color = turbo ? "#ff5a1f" : "";
+    };
+
+    const initGrid = Array.from({ length: 5 }, () => ["KING", "GEM", "GOLD"]);
+    function drawGrid(matrix, winRows = new Set(), spinningCols = new Set()) {
+      gridEl.innerHTML = "";
+      for (let c = 0; c < 5; c++) {
+        const colDiv = document.createElement("div");
+        colDiv.className = "reel-col";
+        for (let r = 0; r < 3; r++) {
+          const id = matrix[c][r];
+          const meta = SYM_META[id] || SYM_META.CHIP;
+          const cell = document.createElement("div");
+          cell.className = "slot-cell" + (winRows.has(`${c}-${r}`) ? " win-hit" : "") + (spinningCols.has(c) ? " spinning" : "");
+          cell.innerHTML = `<span style="color:${meta.color}">${meta.emoji}</span><span class="lbl">${meta.label}</span>`;
+          colDiv.appendChild(cell);
+        }
+        gridEl.appendChild(colDiv);
+      }
+    }
+    drawGrid(initGrid);
+
+    spinBtn.onclick = async () => {
+      if (state.busy) return;
+      state.busy = true;
+      spinBtn.disabled = true;
+      const isFree = freeSpins > 0;
+      if (isFree) freeSpins--;
+      fsBadge.textContent = `FREE SPINS: ${freeSpins}`;
+
+      beep(380, 0.08);
+      drawGrid(initGrid, new Set(), new Set([0,1,2,3,4]));
+      statusEl.textContent = isFree ? "FREE SPIN IN PROGRESS..." : "REELS SPINNING...";
+
+      try {
+        const res = await apiCall("/inhouse-game/instant", "POST", {
+          mode: isFree ? "fun" : state.mode,
+          engineType: "slot",
+          betAmount: state.betAmount,
+        });
+        const spinDelay = turbo ? 180 : 650;
+        await new Promise(r => setTimeout(r, spinDelay));
+
+        if (!isFree) {
+          if (state.mode === "fun") {
+            deductFun(state.betAmount);
+            creditFun(res.winAmount);
+          } else {
+            updateBalanceUI(res.balance);
+          }
+        } else if (res.winAmount > 0 && state.mode === "real") {
+          creditFun(res.winAmount); // free bonus practice topup
+        }
+
+        const lines = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+        const winSet = new Set();
+        (res.winningLines || []).forEach(w => {
+          for (let c = 0; c < w.count; c++) winSet.add(`${c}-${lines[w.line][c]}`);
+        });
+        drawGrid(res.grid, winSet, new Set());
+
+        if (res.freeSpinsAwarded > 0) {
+          freeSpins += res.freeSpinsAwarded;
+          fsBadge.textContent = `FREE SPINS: ${freeSpins}`;
+        }
+
+        if (res.winAmount > 0) {
+          beep(780, 0.14, "triangle", 0.12);
+          statusEl.textContent = `WIN +৳${res.winAmount.toFixed(2)} (${res.multiplier}x)!`;
+          showToast(`NICE WIN +৳${res.winAmount.toFixed(2)}!`, "win");
+        } else {
+          statusEl.textContent = `${GAME_NAME.toUpperCase()} — SPIN AGAIN`;
+        }
+      } catch (err) {
+        statusEl.textContent = err.message;
+        showToast(err.message, "err");
+      } finally {
+        state.busy = false;
+        spinBtn.disabled = false;
+      }
+    };
+  }
+
+  // ==================== 5. ARCADE FISHING CANNON ENGINE ====================
+  function initFishing() {
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `
+      <div class="canvas-card" style="max-width:860px;height:100%;max-height:480px;">
+        <canvas id="fish-canvas"></canvas>
+      </div>
+    `;
+    renderBetControls(
+      `<button id="autofire-btn" class="chip-btn" style="padding:8px 12px;">🎯 AUTO FIRE</button>`,
+      "fire-btn",
+      "FIRE CANNON"
+    );
+
+    const canvas = document.getElementById("fish-canvas");
+    const ctx = canvas.getContext("2d");
+    const SPECIES = [
+      { name: "Neon Tetra", mult: 2, r: 16, speed: 1.7, color: "#22d3ee" },
+      { name: "Cyber Puffer", mult: 4, r: 22, speed: 1.4, color: "#38bdf8" },
+      { name: "Manta Ray", mult: 8, r: 28, speed: 1.25, color: "#00f5d4" },
+      { name: "Armor Boss", mult: 20, r: 34, speed: 1.0, color: "#ff5a1f" },
+      { name: "Golden Shark", mult: 40, r: 42, speed: 0.85, color: "#fbbf24" },
+    ];
+
+    const fishes = Array.from({ length: 14 }, (_, i) => spawnFish(i, true));
+    const bullets = [];
+    const bursts = [];
+    let aimAngle = -Math.PI / 2;
+    let autoFire = false;
+
+    function spawnFish(id, initialSpread = false) {
+      const sp = SPECIES[Math.floor(Math.random() * SPECIES.length)];
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      return {
+        id: id + "-" + Math.random(),
+        ...sp,
+        dir,
+        x: initialSpread ? 70 + Math.random() * 680 : (dir === 1 ? -40 - Math.random() * 90 : 880 + Math.random() * 90),
+        y: 55 + Math.random() * 290,
+      };
+    }
+
+    async function shootAt(tx, ty) {
+      const w = canvas.width, h = canvas.height;
+      const ox = w / 2, oy = h - 22;
+      aimAngle = Math.atan2(ty - oy, tx - ox);
+      bullets.push({ x: ox, y: oy, vx: Math.cos(aimAngle) * 11, vy: Math.sin(aimAngle) * 11 });
+      beep(920, 0.04, "square", 0.04);
+
+      // Find nearest target fish along ray or closest to tap
+      let target = fishes[0];
+      let bestDist = Infinity;
+      for (const f of fishes) {
+        const d = Math.hypot(f.x - tx, f.y - ty);
+        if (d < bestDist) { bestDist = d; target = f; }
+      }
+      if (!target || bestDist > target.r + 58) return;
+
+      try {
+        const res = await apiCall("/inhouse-game/instant", "POST", {
+          mode: state.mode, engineType: "fishing", betAmount: state.betAmount, choice: { targetMult: target.mult }
+        });
+        if (state.mode === "fun") {
+          deductFun(state.betAmount);
+          creditFun(res.winAmount);
+        } else updateBalanceUI(res.balance);
+        if (res.hit) {
+          beep(1040, 0.12, "triangle", 0.1);
+          bursts.push({ x: target.x, y: target.y, text: `+৳${res.winAmount.toFixed(0)}`, life: 45, color: "#00f5d4" });
+          const idx = fishes.indexOf(target);
+          if (idx !== -1) fishes[idx] = spawnFish(idx);
+        } else {
+          bursts.push({ x: target.x, y: target.y, text: "•", life: 16, color: "#ff5a1f" });
+        }
+      } catch (err) {
+        autoFire = false;
+        showToast(err.message, "err");
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (ev) => {
+      const r = canvas.getBoundingClientRect();
+      shootAt(ev.clientX - r.left, ev.clientY - r.top);
+    });
+    document.getElementById("fire-btn").onclick = () => {
+      const target = fishes[Math.floor(Math.random() * fishes.length)];
+      if (target) shootAt(target.x, target.y);
+    };
+    document.getElementById("autofire-btn").onclick = (e) => {
+      autoFire = !autoFire;
+      e.currentTarget.style.borderColor = autoFire ? "#ff5a1f" : "";
+    };
+    setInterval(() => {
+      if (autoFire && fishes.length) {
+        const f = fishes[Math.floor(Math.random() * fishes.length)];
+        shootAt(f.x, f.y);
+      }
+    }, 650);
+
+    function loop() {
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== rect.width || canvas.height !== rect.height) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = "#040d15";
+      ctx.fillRect(0, 0, w, h);
+
+      // Update & draw fish
+      for (let i = 0; i < fishes.length; i++) {
+        const f = fishes[i];
+        f.x += f.dir * f.speed;
+        if (f.dir === 1 && f.x > w + 70) fishes[i] = spawnFish(i);
+        if (f.dir === -1 && f.x < -70) fishes[i] = spawnFish(i);
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.scale(f.dir, 1);
+        ctx.fillStyle = f.color;
+        ctx.beginPath(); ctx.ellipse(0, 0, f.r, f.r * 0.62, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-f.r + 4, 0); ctx.lineTo(-f.r - 12, -f.r * 0.45); ctx.lineTo(-f.r - 12, f.r * 0.45); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#070d12"; ctx.beginPath(); ctx.arc(f.r * 0.45, -f.r * 0.12, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#fff"; ctx.font = "700 10px Chakra Petch"; ctx.textAlign = "center";
+        ctx.fillText(f.mult + "x", f.x, f.y + f.r + 12);
+      }
+
+      // Bullets & bursts
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.x += b.vx; b.y += b.vy;
+        ctx.fillStyle = "#ff5a1f"; ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, Math.PI * 2); ctx.fill();
+        if (b.x < 0 || b.x > w || b.y < 0 || b.y > h) bullets.splice(i, 1);
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const p = bursts[i]; p.y -= 0.7; p.life--;
+        ctx.fillStyle = p.color; ctx.font = "800 14px Chakra Petch"; ctx.textAlign = "center";
+        ctx.fillText(p.text, p.x, p.y);
+        if (p.life <= 0) bursts.splice(i, 1);
+      }
+
+      // Turret
+      ctx.save();
+      ctx.translate(w / 2, h - 14);
+      ctx.rotate(aimAngle);
+      ctx.fillStyle = "#22d3ee";
+      ctx.fillRect(0, -6, 36, 12);
+      ctx.restore();
+      ctx.fillStyle = "#ff5a1f";
+      ctx.beginPath(); ctx.arc(w / 2, h - 14, 18, Math.PI, 0); ctx.fill();
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  // ==================== 6. ROULETTE & TABLE GAMES ====================
+  function initTableOrRoulette() {
+    const isRoulette = ENGINE === "roulette";
+    const stage = document.getElementById("stage");
+    let selectedPick = isRoulette ? "red" : "left";
+
+    if (isRoulette) {
+      stage.innerHTML = `
+        <div class="table-panel">
+          <div id="rlt-wheel" style="width:128px;height:128px;margin:0 auto 12px;border-radius:50%;border:6px solid #22d3ee;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;background:#070d12;">0</div>
+          <div id="rlt-res" style="color:#22d3ee;font-weight:700;margin-bottom:8px;">PICK POCKET & SPIN ROULETTE</div>
+          <div class="pick-row">
+            <button class="pick-card selected" data-pick="red">RED (1.94x)</button>
+            <button class="pick-card" data-pick="black">BLACK (1.94x)</button>
+            <button class="pick-card" data-pick="even">EVEN (1.94x)</button>
+            <button class="pick-card" data-pick="odd">ODD (1.94x)</button>
+            <button class="pick-card" data-pick="green">ZERO 0 (35x)</button>
+          </div>
+        </div>
+      `;
+    } else {
+      stage.innerHTML = `
+        <div class="table-panel">
+          <div id="tbl-res" style="color:#22d3ee;font-weight:800;margin-bottom:6px;">${GAME_NAME.toUpperCase()} — PLACE YOUR HAND</div>
+          <div class="card-duel">
+            <div><div style="font-size:11px;color:#22d3ee;margin-bottom:6px;">DRAGON / PLAYER</div><div id="card-l" class="play-card">?</div></div>
+            <div style="font-size:20px;font-weight:800;color:#ff5a1f;">VS</div>
+            <div><div style="font-size:11px;color:#ff5a1f;margin-bottom:6px;">TIGER / BANKER</div><div id="card-r" class="play-card">?</div></div>
+          </div>
+          <div class="pick-row">
+            <button class="pick-card selected" data-pick="left">DRAGON / PLAYER (1.95x)</button>
+            <button class="pick-card" data-pick="tie">TIE (8x)</button>
+            <button class="pick-card" data-pick="right">TIGER / BANKER (1.95x)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    stage.querySelectorAll(".pick-card").forEach(c => {
+      c.onclick = () => {
+        stage.querySelectorAll(".pick-card").forEach(x => x.classList.remove("selected"));
+        c.classList.add("selected");
+        selectedPick = c.dataset.pick;
+        beep(440, 0.04);
+      };
+    });
+
+    renderBetControls("", "tbl-spin", isRoulette ? "SPIN WHEEL" : "DEAL CARDS");
+    const btn = document.getElementById("tbl-spin");
+
+    btn.onclick = async () => {
+      btn.disabled = true;
+      beep(500, 0.08);
+      try {
+        const res = await apiCall("/inhouse-game/instant", "POST", {
+          mode: state.mode, engineType: isRoulette ? "roulette" : "table", betAmount: state.betAmount, choice: { pick: selectedPick }
+        });
+        if (state.mode === "fun") { deductFun(state.betAmount); creditFun(res.winAmount); }
+        else updateBalanceUI(res.balance);
+
+        if (isRoulette) {
+          const w = document.getElementById("rlt-wheel");
+          w.textContent = res.number;
+          w.style.borderColor = res.color === "red" ? "#ef4444" : res.color === "green" ? "#10b981" : "#22d3ee";
+          document.getElementById("rlt-res").textContent = `LANDED ON ${res.number} (${res.color.toUpperCase()})`;
+        } else {
+          const cl = document.getElementById("card-l"), cr = document.getElementById("card-r");
+          cl.textContent = res.leftCard; cr.textContent = res.rightCard;
+          cl.className = "play-card" + (/♥|♦/.test(res.leftCard) ? " red-suit" : "");
+          cr.className = "play-card" + (/♥|♦/.test(res.rightCard) ? " red-suit" : "");
+          document.getElementById("tbl-res").textContent = `RESULT: ${res.winner === "left" ? "DRAGON / PLAYER" : res.winner === "right" ? "TIGER / BANKER" : "TIE"} WINS`;
+        }
+
+        if (res.winAmount > 0) {
+          beep(880, 0.14, "triangle");
+          showToast(`WON +৳${res.winAmount.toFixed(2)} (${res.multiplier}x)!`, "win");
+        } else {
+          showToast("No win this round — try again!", "err");
+        }
+      } catch (err) { showToast(err.message, "err"); }
+      finally { btn.disabled = false; }
+    };
+  }
+
+  // Boot State & Route to Selected Interactive Game Engine
+  (async function boot() {
+    try {
+      const s = await apiCall(`/inhouse-game/state?cat=${encodeURIComponent(CAT)}`);
+      state.realBalance = Number(s.balance || 0);
+      if (state.realBalance <= 0) state.mode = "fun";
+      updateBalanceUI();
+    } catch {
+      state.mode = "fun";
+      updateBalanceUI();
+    }
+
+    if (ENGINE === "crash") initCrash();
+    else if (ENGINE === "mines") initMines();
+    else if (ENGINE === "road") initRoad();
+    else if (ENGINE === "fishing") initFishing();
+    else if (ENGINE === "roulette" || ENGINE === "table") initTableOrRoulette();
+    else initSlot();
+  })();
+})();
+</script>
+</body>
+</html>

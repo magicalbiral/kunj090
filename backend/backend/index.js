@@ -52,6 +52,7 @@ const verifyToken = require("./middleware/auth");
 const { getGameLaunchUrl, huidiCallback } = require("./GumiSoftApi");
 const { processValidReferral } = require("./processValidReferral");
 const { oroplayBalance, oroplayTransaction, oroplayBatchTransactions, getGameLaunchUrlOroPlay, getVendorsListOroPlay, getGamesListOroPlay, getGameDetailOroPlay, getAllCategoriesWithGamesOroPlay, getBettingHistoryByIdOroPlay, getBettingHistoryByDateOroPlay, getBettingDetailPageUrlOroPlay, getAgentBalanceOroPlay, setUserRtpOroPlay, getUserRtpOroPlay, resetUsersRtpOroPlay, setUsersRtpBulkOroPlay, getActiveUsersOroPlay, sendCallOroPlay, cancelCallOroPlay, getCallHistoriesOroPlay, oroplayAuthMiddleware } = require("./OroPlayGame");
+const { gameAuthMiddleware, getInHouseState, playInstantRound, startMultiStepRound, stepMultiStepRound, tickCrashRound, cashoutMultiStepRound } = require("./InHouseArcade");
 
 if (!config.developer && cluster.isMaster) {
   console.log(`Number of CPUs is ${totalCPUs}`);
@@ -70,11 +71,9 @@ if (!config.developer && cluster.isMaster) {
 } else {
   // See the react auth blog in which cors is required for access
   server.use((req, res, next) => {
-    // res.setHeader('Access-Control-Allow-Origin', 'http://localhost:3004');
     res.setHeader(
       "Access-Control-Allow-Headers",
-      "Content-type,Authorization",
-      "Access-Control-Allow-Origin",
+      "Content-type,Authorization,x-game-session",
     );
     next();
   });
@@ -92,6 +91,7 @@ if (!config.developer && cluster.isMaster) {
     cors({
       origin: "*",
       credentials: true,
+      allowedHeaders: ["Content-Type", "Authorization", "x-game-session"],
     }),
   );
   // setup viewEngine
@@ -4458,6 +4458,14 @@ LEFT JOIN bet_stats bs ON bs.uid = rt.id;
   server.post("/sendCallOroPlay", sendCallOroPlay);
   server.post("/cancelCallOroPlay", cancelCallOroPlay);
   server.post("/getCallHistoriesOroPlay", getCallHistoriesOroPlay);
+
+  // Self-Hosted In-House Arcade & Casino Engine Routes ($0 external provider required)
+  server.get("/inhouse-game/state", gameAuthMiddleware, getInHouseState);
+  server.post("/inhouse-game/instant", gameAuthMiddleware, playInstantRound);
+  server.post("/inhouse-game/round/start", gameAuthMiddleware, startMultiStepRound);
+  server.post("/inhouse-game/round/step", gameAuthMiddleware, stepMultiStepRound);
+  server.post("/inhouse-game/round/tick", gameAuthMiddleware, tickCrashRound);
+  server.post("/inhouse-game/round/cashout", gameAuthMiddleware, cashoutMultiStepRound);
 
   /**
    * Start App

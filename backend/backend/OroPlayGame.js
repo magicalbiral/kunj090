@@ -1,6 +1,7 @@
 const axios = require("axios");
 const pg = require("./General/Model");
 const { processValidReferral } = require("./processValidReferral");
+const { signGameSession } = require("./InHouseArcade");
 
 /**
  * OroPlay Integration API Configuration
@@ -919,33 +920,86 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
       gameCode = gameCode.replace("AG_PRAGMATIC_", "");
     }
 
+    const reqOrigin = req.headers.origin;
+    const frontendOrigin =
+      reqOrigin && /^https?:\/\//i.test(reqOrigin)
+        ? reqOrigin.replace(/\/$/, "")
+        : (process.env.FRONTEND_URL || "https://kunj090.up.railway.app").replace(/\/$/, "");
+    const proto = (req.headers["x-forwarded-proto"] || req.protocol || "https").split(",")[0].trim();
+    const apiOrigin = `${proto}://${req.get("host")}`;
+
+    const resolvedGameCode = String(gameCode || req.body.gameId || "aviator");
+    const resolvedGameName = String(req.body.gameName || resolvedGameCode);
+    const resolvedVendor = String(req.body.vendorCode || vendorCode || "kunj090");
+
+    const buildFreeInHouseLaunchUrl = () => {
+      const sessionToken = signGameSession({
+        uid: user.id,
+        gameCode: resolvedGameCode,
+        gameName: resolvedGameName,
+        vendorCode: resolvedVendor,
+      });
+      const qs = new URLSearchParams({
+        session: sessionToken,
+        game: resolvedGameCode,
+        name: resolvedGameName,
+        vendor: resolvedVendor,
+        api: apiOrigin,
+        img: req.body.icon ? String(req.body.icon) : "",
+        cat: req.body.category ? String(req.body.category) : "",
+      });
+      return `${frontendOrigin}/games/engine.html?${qs.toString()}`;
+    };
+
+    // Free self-hosted game engine is default when no paid/whitelisted external aggregator is enabled
+    if (process.env.USE_OROPLAY_EXTERNAL !== "true") {
+      const inhouseUrl = buildFreeInHouseLaunchUrl();
+      return res.json({
+        success: true,
+        providerMode: "inhouse-free",
+        data: { gameUrl: inhouseUrl },
+        gameUrl: inhouseUrl,
+        url: inhouseUrl,
+        message: inhouseUrl,
+        activeCurrency,
+        balance: currentBalance.toFixed(2),
+      });
+    }
+
     const launchPayload = {
       vendorCode: vendorCode || "slot-pragmatic",
-      gameCode: gameCode,
+      gameCode: resolvedGameCode,
       userCode: String(user.id),
       language: req.body.language || "en",
-      lobbyUrl: req.body.lobbyUrl || req.headers.origin || process.env.FRONTEND_URL || "https://kunj090.up.railway.app",
+      lobbyUrl: req.body.lobbyUrl || frontendOrigin,
       theme: req.body.theme || 1,
     };
 
     console.log(`🚀 [OroPlay Launch] Launching game for user ${user.id} (${activeCurrency}):`, launchPayload);
 
-    const response = await requestOroPlayWithAuth("POST", "/game/launch-url", launchPayload, 15000);
-
-    console.log(response.data);
-
-    const launchUrl = response.data?.message;
+    let launchUrl = null;
+    try {
+      const response = await requestOroPlayWithAuth("POST", "/game/launch-url", launchPayload, 15000);
+      launchUrl = response.data?.message;
+    } catch (extErr) {
+      if (process.env.FREE_INHOUSE_FALLBACK !== "false") {
+        console.warn("⚠️ External OroPlay unavailable; falling back to free in-house arcade:", extErr.message);
+        launchUrl = buildFreeInHouseLaunchUrl();
+      } else {
+        throw extErr;
+      }
+    }
 
     if (!launchUrl || typeof launchUrl !== "string" || !launchUrl.startsWith("http")) {
-      console.error("❌ Invalid OroPlay launch response:", response.data);
-      return res.status(502).json({
-        code: 1,
-        msg: response.data?.message && typeof response.data.message === "string"
-          ? response.data.message
-          : "Failed to generate game launch URL from provider",
-        error: "Failed to generate game launch URL from provider",
-        details: response.data,
-      });
+      if (process.env.FREE_INHOUSE_FALLBACK !== "false") {
+        launchUrl = buildFreeInHouseLaunchUrl();
+      } else {
+        return res.status(502).json({
+          code: 1,
+          msg: "Failed to generate game launch URL from provider",
+          error: "Failed to generate game launch URL from provider",
+        });
+      }
     }
 
     // Return in format fully compatible with both OroPlay and existing frontend
