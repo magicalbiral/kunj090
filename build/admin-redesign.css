@@ -1,0 +1,134 @@
+/* kunj090 Admin — Warm Ivory × Obsidian Right Rail × Crimson-Coral & Cyan Redesign */
+
+html,
+body,
+#root {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif !important;
+}
+
+body {
+  background-color: #fffbf5 !important;
+}
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background-color: #070d12 !important;
+}
+
+h1, h2, h3, h4,
+th,
+button,
+.font-bold {
+  font-family: 'Chakra Petch', 'Space Grotesk', sans-serif !important;
+}
+
+/* Explicit Admin Login Portal Obsidian × Cyan & Coral Styling */
+.kunj-admin-login-wrap {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 90, 31, 0.12) 0%, transparent 45%),
+    linear-gradient(145deg, #070d12 0%, #0d1a24 55%, #070d12 100%) !important;
+}
+
+.kunj-admin-login-card {
+  background: rgba(16, 29, 39, 0.96) !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.35) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(34, 211, 238, 0.06) !important;
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  color: #f8fafc !important;
+}
+
+.kunj-admin-login-card h1 {
+  color: #ffffff !important;
+}
+
+.kunj-admin-login-card p,
+.kunj-admin-login-card .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+.kunj-admin-login-input {
+  background-color: #0b141c !important;
+  border: 1px solid rgba(34, 211, 238, 0.28) !important;
+  color: #f8fafc !important;
+  border-radius: 3px !important;
+}
+
+.kunj-admin-login-input::placeholder {
+  color: #64748b !important;
+}
+
+.kunj-admin-login-input:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.22) !important;
+}
+
+.kunj-admin-login-btn {
+  background: linear-gradient(135deg, #ff5a1f 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+  cursor: pointer;
+}
+
+.kunj-admin-login-btn:disabled {
+  background: #475569 !important;
+  cursor: not-allowed !important;
+}
+
+.kunj-admin-login-card .bg-white.shadow.border {
+  background-color: #162936 !important;
+  border-color: rgba(34, 211, 238, 0.25) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Chamfered Signature Cyber Buttons across Admin Portal */
+button:not(.rounded-full):not([aria-label="Notifications"]) {
+  border-radius: 2px !important;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  letter-spacing: 0.03em;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease !important;
+}
+
+button:not(.rounded-full):not([aria-label="Notifications"]):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Right-Side Admin Rail Scrollbar & Active Link */
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.28) !important;
+}
+
+.sb-link:not([style*="background: rgba(255, 90, 31"]):hover {
+  background: rgba(34, 211, 238, 0.1) !important;
+  color: #22d3ee !important;
+}
+
+/* Warm ivory canvas & top bar refinement */
+.kunj-admin-shell {
+  background-color: #fffbf5 !important;
+}
+
+.kunj-admin-shell header {
+  background: linear-gradient(90deg, #fffdf9 0%, #fff7ed 100%) !important;
+  border-bottom: 2px solid #fed7aa !important;
+}
+
+html.dark .kunj-admin-shell,
+html.dark main {
+  background-color: #0b141c !important;
+}
+
+/* SweetAlert2 Cyber Theme Overrides */
+.swal2-popup {
+  font-family: 'Space Grotesk', sans-serif !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(34, 211, 238, 0.35) !important;
+}
+.swal2-confirm {
+  background: linear-gradient(135deg, #ff5a1f 0%, #ea580c 100%) !important;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border-radius: 0 !important;
+}

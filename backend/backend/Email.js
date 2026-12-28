@@ -50,35 +50,35 @@ const sendWelcomeEmail = async (uid) => {
             <table width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                 <td align="center" style="padding:40px 10px;">
-                    <table width="100%" max-width="600" cellpadding="0" cellspacing="0" style="background:linear-gradient(90deg, rgb(246, 211, 101), rgb(244, 185, 66), rgb(227, 138, 47));border-radius:8px;">
+                    <table width="100%" max-width="600" cellpadding="0" cellspacing="0" style="background:#0b141c;border:1px solid #22d3ee;border-radius:6px;overflow:hidden;">
                     
                     <!-- Header -->
                     <tr>
-                        <td style="background:#16a34a;padding:24px;text-align:center;">
-                        <h1 style="color:#ffffff;margin:0;">Welcome to kunj090 🎉</h1>
+                        <td style="background:linear-gradient(135deg,#070d12 0%,#101d27 100%);border-bottom:2px solid #22d3ee;padding:24px;text-align:center;">
+                        <h1 style="color:#22d3ee;margin:0;letter-spacing:1px;">Welcome to kunj090</h1>
                         </td>
                     </tr>
 
                     <!-- Content -->
                     <tr>
-                        <td style="padding:32px;color:#333;">
-                        <h2 style="margin-top:0;">We’re glad you’re here!</h2>
-                        <p style="font-size:15px;line-height:1.6;">
+                        <td style="padding:32px;color:#e2e8f0;background:#101d27;">
+                        <h2 style="margin-top:0;color:#ffffff;">We’re glad you’re here!</h2>
+                        <p style="font-size:15px;line-height:1.6;color:#cbd5e1;">
                             Your account has been successfully created.  
                             You can now explore everything kunj090 has to offer.
                         </p>
 
                         <!-- Button -->
                         <div style="text-align:center;margin:30px 0;">
-                            <a href="${process.env.FRONTEND_URL || "https://kunj090.bet"}/login" 
-                            style="background:#16a34a;color:#ffffff;text-decoration:none;
-                                    padding:14px 28px;border-radius:6px;
-                                    display:inline-block;font-weight:bold;">
+                            <a href="${process.env.FRONTEND_URL || "https://kunj090.up.railway.app"}/login" 
+                            style="background:linear-gradient(135deg,#ff5a1f 0%,#ea580c 100%);color:#ffffff;text-decoration:none;
+                                    padding:14px 28px;border-radius:2px;
+                                    display:inline-block;font-weight:bold;letter-spacing:1px;">
                             Go to Dashboard
                             </a>
                         </div>
 
-                        <p style="font-size:14px;color:#555;">
+                        <p style="font-size:14px;color:#94a3b8;">
                             Need help? Just reply to this email — we’re always happy to help.
                         </p>
                         </td>
@@ -86,8 +86,8 @@ const sendWelcomeEmail = async (uid) => {
 
                     <!-- Footer -->
                     <tr>
-                        <td style="background:#f9fafb;padding:20px;text-align:center;font-size:12px;color:#888;">
-                        © 2026 kunj090 · Made with ❤️
+                        <td style="background:#070d12;padding:20px;text-align:center;font-size:12px;color:#94a3b8;">
+                        © 2026 kunj090 · All rights reserved
                         </td>
                     </tr>
 
@@ -137,26 +137,28 @@ const sendResetEmail = async (to, resetLink) => {
             padding: 20px;
           }
           .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: linear-gradient(135deg, #070d12 0%, #101d27 100%);
+            border-bottom: 2px solid #22d3ee;
+            color: #22d3ee;
             padding: 20px;
             text-align: center;
-            border-radius: 10px 10px 0 0;
+            border-radius: 6px 6px 0 0;
           }
           .content {
-            background: #f9f9f9;
+            background: #0b141c;
+            color: #e2e8f0;
             padding: 30px;
-            border-radius: 0 0 10px 10px;
-            border: 1px solid #ddd;
+            border-radius: 0 0 6px 6px;
+            border: 1px solid #162936;
             border-top: none;
           }
           .button {
             display: inline-block;
             padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ff5a1f 0%, #ea580c 100%);
             color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 2px;
             margin: 20px 0;
             font-weight: bold;
           }
@@ -237,13 +239,13 @@ const sendOtpEmail = async (toEmail, otp, purpose = "register") => {
     to: toEmail,
     subject,
     html: `
-      <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #1a0648; color: #ffffff; border-radius: 12px; padding: 28px; text-align: center;">
-        <h2 style="margin: 0 0 10px; color: #D3ACFF;">${heading}</h2>
-        <p style="margin: 0 0 20px; font-size: 14px; color: #e2d8f3;">${subtext}</p>
-        <div style="display: inline-block; background: #2d0b78; border: 1px solid #D560FF; border-radius: 10px; padding: 14px 28px; font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #ffffff;">
+      <div style="font-family: 'Space Grotesk', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #070d12; color: #ffffff; border: 1px solid #22d3ee; border-radius: 4px; padding: 28px; text-align: center;">
+        <h2 style="margin: 0 0 10px; color: #22d3ee;">${heading}</h2>
+        <p style="margin: 0 0 20px; font-size: 14px; color: #cbd5e1;">${subtext}</p>
+        <div style="display: inline-block; background: #101d27; border: 1px solid #ff5a1f; border-radius: 4px; padding: 14px 28px; font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #ffffff;">
           ${otp}
         </div>
-        <p style="margin: 20px 0 0; font-size: 12px; color: #b3bec1;">
+        <p style="margin: 20px 0 0; font-size: 12px; color: #94a3b8;">
           This OTP expires in 10 minutes. If you did not request this, please ignore this email.
         </p>
       </div>
