@@ -36,59 +36,286 @@ const ERROR_CODES = {
 };
 
 /**
- * In-memory token cache for OroPlay API bearer tokens
- * Rate limit policy: max 5 requests per 30 seconds for token generation.
- * Caching avoids unnecessary token generation calls.
+ * Persistent (PostgreSQL) + in-memory token cache for OroPlay API bearer tokens.
+ * Cloudflare/OroPlay restricts POST /auth/createtoken to max 1 request per 10s.
+ * Mutex locking, DB persistence, cooldown enforcement, and 429 Retry-After backoff
+ * prevent duplicate token requests from causing 429 quota exhaustion.
  */
+const CREATETOKEN_COOLDOWN_MS = 11000;
+const AUTH_REJECT_COOLDOWN_MS = 30000;
 let tokenCache = { token: null, expiration: 0 };
+let tokenFetchPromise = null;
+let lastTokenRequestAt = 0;
+let lastIpRejectError = null;
+let lastIpRejectUntil = 0;
+let cachedOutboundIp = null;
+let tokenTableReady = false;
+
+function normalizeExpiration(rawExp, nowSec) {
+  if (typeof rawExp === "number" && Number.isFinite(rawExp) && rawExp > 0) {
+    if (rawExp > 1e12) return Math.floor(rawExp / 1000);
+    if (rawExp < 1e8) return nowSec + Math.floor(rawExp);
+    return Math.floor(rawExp);
+  }
+  if (typeof rawExp === "string" && rawExp.trim()) {
+    const asNum = Number(rawExp);
+    if (Number.isFinite(asNum) && asNum > 0) return normalizeExpiration(asNum, nowSec);
+    const parsedMs = Date.parse(rawExp);
+    if (Number.isFinite(parsedMs) && parsedMs > 0) return Math.floor(parsedMs / 1000);
+  }
+  return nowSec + 3600;
+}
+
+async function ensureTokenCacheTable() {
+  if (tokenTableReady) return;
+  try {
+    await pg.query(`
+      CREATE TABLE IF NOT EXISTS oroplay_token_cache (
+        cache_key TEXT PRIMARY KEY,
+        token TEXT NOT NULL,
+        expiration BIGINT NOT NULL,
+        updated_at TIMESTAMP DEFAULT NOW()
+      )
+    `);
+    tokenTableReady = true;
+  } catch (err) {
+    console.warn("⚠️ Could not ensure oroplay_token_cache table:", err.message);
+  }
+}
+
+async function readDbTokenCache(nowSec) {
+  try {
+    await ensureTokenCacheTable();
+    const cacheKey = `${credentials.clientId || "default"}:${CURRENCY_CODE || "BDT"}`;
+    const res = await pg.query(
+      "SELECT token, expiration FROM oroplay_token_cache WHERE cache_key = $1",
+      [cacheKey]
+    );
+    const row = res.rows[0];
+    if (row && row.token && Number(row.expiration) > nowSec + 60) {
+      return { token: row.token, expiration: Number(row.expiration) };
+    }
+  } catch (err) {
+    console.warn("⚠️ Failed reading OroPlay token from DB:", err.message);
+  }
+  return null;
+}
+
+async function writeDbTokenCache(token, expiration) {
+  try {
+    await ensureTokenCacheTable();
+    const cacheKey = `${credentials.clientId || "default"}:${CURRENCY_CODE || "BDT"}`;
+    await pg.query(
+      `INSERT INTO oroplay_token_cache (cache_key, token, expiration, updated_at)
+       VALUES ($1, $2, $3, NOW())
+       ON CONFLICT (cache_key) DO UPDATE SET token = $2, expiration = $3, updated_at = NOW()`,
+      [cacheKey, token, expiration]
+    );
+  } catch (err) {
+    console.warn("⚠️ Failed persisting OroPlay token to DB:", err.message);
+  }
+}
+
+async function clearOroPlayTokenCache() {
+  tokenCache = { token: null, expiration: 0 };
+  try {
+    await ensureTokenCacheTable();
+    const cacheKey = `${credentials.clientId || "default"}:${CURRENCY_CODE || "BDT"}`;
+    await pg.query("DELETE FROM oroplay_token_cache WHERE cache_key = $1", [cacheKey]);
+  } catch {}
+}
+
+async function detectOutboundIp() {
+  if (cachedOutboundIp) return cachedOutboundIp;
+  try {
+    const res = await axios.get("https://api.ipify.org?format=json", { timeout: 2500 });
+    if (res.data?.ip) {
+      cachedOutboundIp = res.data.ip;
+      return cachedOutboundIp;
+    }
+  } catch {}
+  return "unknown";
+}
+
+function buildOroPlayAuthError(message, httpStatus = 503, oroErrorCode = 401) {
+  const err = new Error(message);
+  err.httpStatus = httpStatus;
+  err.oroErrorCode = oroErrorCode;
+  err.isOroPlayAuthError = true;
+  return err;
+}
 
 /**
- * Helper to get Bearer token for OroPlay API
+ * Helper to get Bearer token for OroPlay API (rate-limit safe & concurrency locked)
  */
-async function getOroPlayToken() {
+async function getOroPlayToken(forceRefresh = false) {
+  if (process.env.OROPLAY_STATIC_TOKEN) {
+    return process.env.OROPLAY_STATIC_TOKEN;
+  }
+
   const now = Math.floor(Date.now() / 1000);
 
-  // Return cached token if valid with at least 60s buffer
-  if (tokenCache.token && tokenCache.expiration > now + 60) {
+  if (!forceRefresh && tokenCache.token && tokenCache.expiration > now + 60) {
     return tokenCache.token;
   }
 
+  if (!forceRefresh) {
+    const dbCached = await readDbTokenCache(now);
+    if (dbCached) {
+      tokenCache = dbCached;
+      return dbCached.token;
+    }
+  }
+
+  // If another request is already fetching the token, coalesce onto the same promise
+  if (tokenFetchPromise) {
+    return tokenFetchPromise;
+  }
+
+  if (Date.now() < lastIpRejectUntil && lastIpRejectError) {
+    throw lastIpRejectError;
+  }
+
+  tokenFetchPromise = (async () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const waitMs = CREATETOKEN_COOLDOWN_MS - (Date.now() - lastTokenRequestAt);
+      if (waitMs > 0 && waitMs <= 12000) {
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+
+      lastTokenRequestAt = Date.now();
+      try {
+        const response = await axios.post(
+          `${API_URL}/auth/createtoken`,
+          {
+            clientId: credentials.clientId,
+            clientSecret: credentials.clientSecret,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "*/*",
+            },
+            timeout: 10000,
+          }
+        );
+
+        if (response.data && response.data.token) {
+          const expSec = normalizeExpiration(response.data.expiration, Math.floor(Date.now() / 1000));
+          tokenCache = { token: response.data.token, expiration: expSec };
+          lastIpRejectUntil = 0;
+          lastIpRejectError = null;
+          await writeDbTokenCache(tokenCache.token, tokenCache.expiration);
+          return tokenCache.token;
+        }
+
+        const errCode = response.data?.errorCode;
+        console.error(`❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) rejected [errorCode=${errCode}]:`, response.data);
+
+        if (errCode === 401) {
+          const ip = await detectOutboundIp();
+          const authErr = buildOroPlayAuthError(
+            `Game provider authorization failed: server IP (${ip}) is not whitelisted in OroPlay Agent Dashboard.`,
+            503,
+            401
+          );
+          lastIpRejectError = authErr;
+          lastIpRejectUntil = Date.now() + AUTH_REJECT_COOLDOWN_MS;
+          throw authErr;
+        }
+
+        throw buildOroPlayAuthError(
+          `OroPlay token generation rejected (code ${errCode || "unknown"}).`,
+          502,
+          errCode || 500
+        );
+      } catch (err) {
+        if (err.isOroPlayAuthError) throw err;
+
+        const status = err.response?.status;
+        const errData = err.response?.data;
+        console.error(`❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:`, errData || err.message);
+
+        if (status === 429 && attempt === 0) {
+          const retryAfterRaw = Number(err.response?.headers?.["retry-after"]);
+          const delayMs = Math.min(Math.max((Number.isFinite(retryAfterRaw) ? retryAfterRaw + 1 : 10) * 1000, 2000), 12000);
+          console.warn(`⏳ OroPlay createtoken 429 rate-limited; waiting ${delayMs}ms before single retry...`);
+          lastTokenRequestAt = Date.now();
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+          continue;
+        }
+
+        if (status === 401) {
+          const ip = await detectOutboundIp();
+          const authErr = buildOroPlayAuthError(
+            `Game provider IP whitelist required for server IP (${ip}).`,
+            503,
+            401
+          );
+          lastIpRejectError = authErr;
+          lastIpRejectUntil = Date.now() + AUTH_REJECT_COOLDOWN_MS;
+          throw authErr;
+        }
+
+        if (status === 429) {
+          throw buildOroPlayAuthError(
+            "Game server token rate limit active. Please wait 10 seconds and try again.",
+            503,
+            429
+          );
+        }
+
+        throw err;
+      }
+    }
+  })();
+
   try {
-    const response = await axios.post(
-      `${API_URL}/auth/createtoken`,
-      {
-        clientId: credentials.clientId,
-        clientSecret: credentials.clientSecret,
-      },
-      {
+    return await tokenFetchPromise;
+  } finally {
+    tokenFetchPromise = null;
+  }
+}
+
+/**
+ * Execute an authenticated OroPlay operator API call with automatic retry on stale token (401) or transient 429.
+ */
+async function requestOroPlayWithAuth(method, endpoint, data = undefined, timeoutMs = 15000) {
+  let token = await getOroPlayToken(false);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await axios({
+        method,
+        url: `${API_URL}${endpoint}`,
+        data,
         headers: {
           "Content-Type": "application/json",
-          "Accept": "*/*",
+          Authorization: `Bearer ${token}`,
         },
-        timeout: 10000,
+        timeout: timeoutMs,
+      });
+
+      if (response.data && response.data.success === false && response.data.errorCode === 401 && attempt === 0) {
+        await clearOroPlayTokenCache();
+        token = await getOroPlayToken(true);
+        continue;
       }
-    );
-
-    if (response.data && response.data.token) {
-      tokenCache = {
-        token: response.data.token,
-        expiration: response.data.expiration || (now + 86400),
-      };
-      return response.data.token;
+      return response;
+    } catch (err) {
+      const status = err.response?.status;
+      if (status === 401 && attempt === 0) {
+        await clearOroPlayTokenCache();
+        token = await getOroPlayToken(true);
+        continue;
+      }
+      if (status === 429 && attempt === 0) {
+        const retrySec = Number(err.response?.headers?.["retry-after"]) || 2;
+        const delayMs = Math.min(Math.max(retrySec * 1000, 1500), 6000);
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        continue;
+      }
+      throw err;
     }
-
-    console.log("❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:", response);
-
-    throw new Error("Invalid token response from OroPlay");
-  } catch (err) {
-    console.log(err)
-    const status = err.response?.status;
-    const errData = err.response?.data;
-    console.error(`❌ OroPlay getOroPlayToken (${CURRENCY_CODE}) failed [HTTP ${status}]:`, errData || err.message);
-    if (status === 401) {
-      console.error("⚠️ Note: OroPlay requires IP whitelisting for token generation. Ensure this server IP is whitelisted in OroPlay agent dashboard.");
-    }
-    throw err;
   }
 }
 
@@ -692,38 +919,30 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
       gameCode = gameCode.replace("AG_PRAGMATIC_", "");
     }
 
-    const token = await getOroPlayToken();
-
     const launchPayload = {
       vendorCode: vendorCode || "slot-pragmatic",
       gameCode: gameCode,
       userCode: String(user.id),
       language: req.body.language || "en",
-      lobbyUrl: req.body.lobbyUrl || process.env.FRONTEND_URL || "https://kunj090.bet",
+      lobbyUrl: req.body.lobbyUrl || req.headers.origin || process.env.FRONTEND_URL || "https://kunj090.up.railway.app",
       theme: req.body.theme || 1,
     };
 
     console.log(`🚀 [OroPlay Launch] Launching game for user ${user.id} (${activeCurrency}):`, launchPayload);
 
-    const response = await axios.post(
-      `${API_URL}/game/launch-url`,
-      launchPayload,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        timeout: 15000,
-      }
-    );
+    const response = await requestOroPlayWithAuth("POST", "/game/launch-url", launchPayload, 15000);
 
-    console.log(response.data)
+    console.log(response.data);
 
     const launchUrl = response.data?.message;
 
     if (!launchUrl || typeof launchUrl !== "string" || !launchUrl.startsWith("http")) {
       console.error("❌ Invalid OroPlay launch response:", response.data);
-      return res.status(500).json({
+      return res.status(502).json({
+        code: 1,
+        msg: response.data?.message && typeof response.data.message === "string"
+          ? response.data.message
+          : "Failed to generate game launch URL from provider",
         error: "Failed to generate game launch URL from provider",
         details: response.data,
       });
@@ -742,11 +961,17 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
       balance: currentBalance.toFixed(2),
     });
   } catch (err) {
-    const status = err.response?.status;
+    const status = err.httpStatus || err.response?.status;
     const errData = err.response?.data;
+    const msg = err.isOroPlayAuthError
+      ? err.message
+      : (errData?.message || err.message || "Game launch failed");
     console.error("🔥 OroPlay Launch Error:", errData || err.message);
 
-    return res.status(status || 500).json({
+    return res.status(status === 429 ? 503 : (status || 500)).json({
+      code: 1,
+      msg,
+      message: msg,
       error: "Game launch failed",
       details: errData?.message || err.message,
     });
@@ -758,15 +983,11 @@ const getGameLaunchUrlOroPlay = async (req, res) => {
  */
 const getVendorsListOroPlay = async (req, res) => {
   try {
-    const token = await getOroPlayToken();
-    const response = await axios.get(`${API_URL}/vendors/list`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    console.log(response.data)
+    const response = await requestOroPlayWithAuth("GET", "/vendors/list");
     return res.json(response.data);
   } catch (err) {
     console.error("Error fetching vendors:", err.response?.data || err.message);
-    return res.status(500).json({ error: "Failed to fetch vendors", details: err.message });
+    return res.status(err.httpStatus || 500).json({ error: "Failed to fetch vendors", details: err.message });
   }
 };
 
@@ -778,16 +999,11 @@ const getGamesListOroPlay = async (req, res) => {
     const vendorCode = req.query.vendorCode || req.body.vendorCode;
     const language = req.query.language || req.body.language || "en";
 
-    const token = await getOroPlayToken();
-    const response = await axios.post(
-      `${API_URL}/games/list`,
-      { vendorCode, language },
-      { headers: { Authorization: `Bearer ${token}` } }
-    );
+    const response = await requestOroPlayWithAuth("POST", "/games/list", { vendorCode, language });
     return res.json(response.data);
   } catch (err) {
     console.error("Error fetching games list:", err.response?.data || err.message);
-    return res.status(500).json({ error: "Failed to fetch games list", details: err.message });
+    return res.status(err.httpStatus || 500).json({ error: "Failed to fetch games list", details: err.message });
   }
 };
 
@@ -797,16 +1013,11 @@ const getGamesListOroPlay = async (req, res) => {
 const getGameDetailOroPlay = async (req, res) => {
   try {
     const { vendorCode, gameCode } = req.body;
-    const token = await getOroPlayToken();
-    const response = await axios.post(
-      `${API_URL}/game/detail`,
-      { vendorCode, gameCode },
-      { headers: { Authorization: `Bearer ${token}` } }
-    );
+    const response = await requestOroPlayWithAuth("POST", "/game/detail", { vendorCode, gameCode });
     return res.json(response.data);
   } catch (err) {
     console.error("Error fetching game detail:", err.response?.data || err.message);
-    return res.status(500).json({ error: "Failed to fetch game detail", details: err.message });
+    return res.status(err.httpStatus || 500).json({ error: "Failed to fetch game detail", details: err.message });
   }
 };
 
@@ -815,30 +1026,25 @@ const getGameDetailOroPlay = async (req, res) => {
  */
 const getAllCategoriesWithGamesOroPlay = async (req, res) => {
   try {
-    const token = await getOroPlayToken();
-    const vendorRes = await axios.get(`${API_URL}/vendors/list`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const vendorRes = await requestOroPlayWithAuth("GET", "/vendors/list");
 
     const vendors = vendorRes.data?.message || [];
-    const results = await Promise.all(
-      vendors.map(async (v) => {
-        try {
-          const gRes = await axios.post(
-            `${API_URL}/games/list`,
-            { vendorCode: v.vendorCode, language: "en" },
-            { headers: { Authorization: `Bearer ${token}` } }
-          );
-          return {
-            vendorCode: v.vendorCode,
-            vendorName: v.name,
-            games: gRes.data?.message || [],
-          };
-        } catch (e) {
-          return { vendorCode: v.vendorCode, vendorName: v.name, games: [] };
-        }
-      })
-    );
+    const results = [];
+    for (const v of vendors) {
+      try {
+        const gRes = await requestOroPlayWithAuth("POST", "/games/list", {
+          vendorCode: v.vendorCode,
+          language: "en",
+        });
+        results.push({
+          vendorCode: v.vendorCode,
+          vendorName: v.name,
+          games: gRes.data?.message || [],
+        });
+      } catch {
+        results.push({ vendorCode: v.vendorCode, vendorName: v.name, games: [] });
+      }
+    }
 
     return res.json({
       success: true,
@@ -847,7 +1053,7 @@ const getAllCategoriesWithGamesOroPlay = async (req, res) => {
     });
   } catch (err) {
     console.error("Error in getAllCategoriesWithGames:", err.response?.data || err.message);
-    return res.status(500).json({ error: "Failed to fetch categories with games" });
+    return res.status(err.httpStatus || 500).json({ error: "Failed to fetch categories with games", details: err.message });
   }
 };
 
